@@ -64,7 +64,7 @@ const tetes=[],gT=new T.BoxGeometry(.18,.3,.18),mT=new T.MeshBasicMaterial({colo
 const layar=dt=>{wT+=dt;tetes.forEach((m,i)=>{const u=(wT*.8+i*.137)%1,a=i%12*Math.PI/6,r=.2+u*(i<48?3.2:1.6);m.position.set(120+Math.cos(a)*r,i<48?5.2+u*5-u*u*8.8:5.3+u*7-u*u*8,70+Math.sin(a)*r)});for(const m of mobilJ)m.g.visible=false;air.offset.y=(air.offset.y+dt*.35)%1;ps+=dt*5;const[x,z,r]=titikRute(ps);kapal.position.set(x,0,z);kapal.rotation.y=r;mj+=dt*.35;for(const m of mobilJ){const z2=m.z0+m.a*(1-Math.cos(mj))*9;m.g.position.set(120,tinggi(120,z2),z2);m.g.rotation.y=(Math.sin(mj)*m.a>0)?0:Math.PI}};
 // tempat interaksi
 const titik=(x,z,r,label,f)=>TITIK.push(['taman',x,z,r,label,f]);
-titik(93,50,2.6,'⛵ Naik perahu wisata',()=>{naik=5;ps=203;H.pesan('Selamat menikmati wisata sungai!')});
+titik(93,50,2.6,'⛵ Naik perahu wisata',()=>{raih('perahu');naik=5;ps=203;H.pesan('Selamat menikmati wisata sungai!')});
 const mesin=(x,z)=>{B(1.2,2.2,.9,0xd62828,x,1.1,z,true);B(.9,1.1,.06,0x9fd4ee,x,1.4,z+.47);titik(x,z+1.6,2.4,'🥤 Mesin minuman',H.air)};mesin(94,11);mesin(118,131);
 for(let i=0;i<4;i++)titik(80+i*7,132.5,2.6,['🍎 Beli di kios buah','🍞 Beli roti di kios','🍌 Beli pisang','🧃 Beli jus'][i],H.toko);
 titik(107,11,3,'🏪 Belanja di Minimarket',H.mini);titik(120,77,4,'⛲ Lempar harapan',()=>H.pesan('Harapanku: aku mau menjalankan kewajiban sebelum meminta hak.'));

@@ -444,9 +444,9 @@ const AC=[['sampah','🧹','Sahabat Kebersihan','Biarkan Beni dan Sari memungut 
 ['atur','🧸','Teknisi Cilik','Buka menu pengaturan.'],
 ['keliling','🏫','Petualang Sejati','Kunjungi semua menu.'],
 ['profil','🗣️','Cerita Tentangku','Isi deskripsi profilmu.'],['waktu','⚖️','Sadar Waktu','Sentuh jam untuk melihat tanggal.'],
-
+['hadir','🎒','Anak Sekolah','Ikut pelajaran di sekolah (kelas buka 07.00–15.00).'],['perahu','🎉','Pelaut Cilik','Naik perahu wisata.'],['klinik','🤝','Peduli Sehat','Masuk ke klinik.'],['sapa','🙋','Anak Ramah','Sapa seorang warga.'],['akrab','🤝','Teman Semua','Sapa warga 5 kali dalam satu petualangan.'],
 ['bekal','🍎','Bekal Sehat','Makan atau minum dari tas saat berpetualang.'],['pelari','⚽','Pelari Cilik','Berlari total 10 detik dalam satu permainan.'],['lompat','🛝','Si Pelompat','Melompat 20 kali saat berpetualang.'],
-['ayun','🎉','Terbang Berayun','Naik ayunan saat berpetualang.'],['peta','🎯','Pembaca Peta','Buka peta saat berpetualang.'],['aman','📚','Penjaga Data','Simpan datamu.'],
+['rumah','🏫','Pulang ke Rumah','Masuk ke dalam rumah.'],['cuci','🧹','Tangan Bersih','Cuci tangan di rumah.'],['siram','🧸','Perawat Taman','Siram bunga di taman.'],['ayun','🎉','Terbang Berayun','Naik ayunan saat berpetualang.'],['peta','🎯','Pembaca Peta','Buka peta saat berpetualang.'],['aman','📚','Penjaga Data','Simpan datamu.'],
 ['belanja','🧺','Pelanggan Setia','Beli 5 barang di Warung Bu Wati.'],['harapan','🎉','Pemandang Bintang','Malam hari, lihat ke atas dan buat harapan saat bintang jatuh.'],['harapan3','🏆','Tiga Harapan','Buat 3 harapan pada bintang jatuh.']];
 I['🦋']='<path d="M50 46C30 18 14 28 22 44q6 10 28 4zM50 46c20-28 36-18 28-2q-6 10-28 4z" fill="#f783ac"/><path d="M50 52C26 50 24 78 42 74zM50 52c24-2 26 26 8 22z" fill="#ffd43b"/><path d="M50 36v40M50 36l-9-14M50 36l9-14" fill="none"/>';
 I['🐦']='<ellipse cx="46" cy="54" rx="24" ry="17" fill="#74c0fc"/><circle cx="66" cy="42" r="12" fill="#74c0fc"/><path d="M76 39l12 5-12 6z" fill="#f59f00"/><path d="M24 54L12 42v22zM36 50q10-30 28-18-4 16-16 22z" fill="#4dabf7"/><circle cx="69" cy="39" r="3"/>';
@@ -501,19 +501,18 @@ i.innerHTML=`<b>${f({weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 $('info').onclick=()=>$('info').hidden=true;
 // simpan & muat
 let lahirku='',deskku='';
-const bersih=p=>Object.fromEntries(Object.entries(p||{}).filter(([k])=>AC.some(a=>a[0]==k)));
-const data=()=>({n:namaku,a:pilihan,d:deskku,l:lahirku,v:2,p:punya,s:skor,b:[...dibaca],u:[...dibuka],k:koin,t:bekal,g:gelar,h:[dibeli,harapan],r:rekor});
+const data=()=>({n:namaku,a:pilihan,d:deskku,l:lahirku,p:punya,s:skor,b:[...dibaca],u:[...dibuka],k:koin,t:bekal,g:gelar,h:[dibeli,harapan],r:rekor});
 const keKode=o=>btoa(encodeURIComponent(JSON.stringify(o)));
 const slot=i=>{try{return localStorage.getItem('hkS'+i)}catch{return null}};
 function muat(kode){let o;try{o=JSON.parse(decodeURIComponent(atob(kode.trim())))}catch{}
 if(!o||typeof o.n!='string'||cekNama(o.n)||kasar(String(o.d||''))||!AV[o.a]){sfx('salah');pesanSm('Data tidak bisa dibaca. Periksa lagi kodenya.');return}
-namaku=o.n;pilihan=o.a;lahirku=/^\d{4}-\d\d-\d\d$/.test(o.l)?o.l:'';punya=bersih(o.p);skor=Object.assign({},o.s);for(const k in skor)skor[k]=Math.min(100,Math.max(0,parseInt(skor[k])||0));(o.b||[]).forEach(x=>dibaca.add(x));(o.u||[]).forEach(x=>dibuka.add(x));simpan();koin=Math.min(9999,Math.max(0,parseInt(o.k)||0));for(const k in bekal)bekal[k]=Math.min(3,Math.max(0,parseInt(o.t?.[k])||0));
-let g=+o.g||0;if(o.v!=2)g=g==7?0:g>7?g-1:g;gelar=TITLE[g]&&TITLE[g][3]()?g:0;dibeli=parseInt(o.h?.[0])||0;harapan=parseInt(o.h?.[1])||0;
+namaku=o.n;pilihan=o.a;lahirku=/^\d{4}-\d\d-\d\d$/.test(o.l)?o.l:'';punya=Object.assign({},o.p);skor=Object.assign({},o.s);for(const k in skor)skor[k]=Math.min(100,Math.max(0,parseInt(skor[k])||0));(o.b||[]).forEach(x=>dibaca.add(x));(o.u||[]).forEach(x=>dibuka.add(x));simpan();koin=Math.min(9999,Math.max(0,parseInt(o.k)||0));for(const k in bekal)bekal[k]=Math.min(3,Math.max(0,parseInt(o.t?.[k])||0));
+gelar=TITLE[o.g]&&TITLE[o.g][3]()?+o.g:0;dibeli=parseInt(o.h?.[0])||0;harapan=parseInt(o.h?.[1])||0;
 for(const k in o.r||{}){const a=rekor[k],b=o.r[k];if(b&&typeof b.n=='number'&&(!a||b.n>a.n))rekor[k]={...b,hadiah:{...a?.hadiah,...b.hadiah}};else if(a&&b?.hadiah)a.hadiah={...b.hadiah,...a.hadiah}}tulis_('hkR',rekor);simpanKoin();pulihkan();
 $('nama').value=namaku;$('nama').readOnly=true;$('desk').value=o.d||'';$('lahir').value=lahirku;masuk();halSimpan();pesanSm('Berhasil dimuat. Selamat datang kembali, '+namaku+'!')}
 const pesanSm=t=>{const e=$('psm');if(e)e.textContent=t};
 function halSimpan(){const el=$('sm');el.innerHTML=`<p><b>Cara pakai:</b> tekan <b>Simpan</b> di salah satu slot. Saat main lagi, tekan <b>Muat</b> pada slot itu.</p><div id="slot"></div><p>Pindah HP? Salin kode, lalu tempel di HP lain.</p><textarea id="kode" rows="2" placeholder="Tempel kode di sini" aria-label="Kode simpanan"></textarea><div><button id="salin">📋 Buat & salin kode</button> <button id="pakaiKode">📂 Muat kode</button></div><p id="psm" role="status"></p>`;
-[1,2,3].forEach(i=>{let o;try{o=JSON.parse(decodeURIComponent(atob(slot(i))))}catch{}const r=document.createElement('div');r.innerHTML=`<span></span><button>💾 Simpan</button><button>📂 Muat</button><button aria-label="Hapus simpanan">✖</button>`;r.firstChild.textContent=`Slot ${i}: ${o&&o.n?o.n+' ('+Object.keys(bersih(o.p)).length+' pencapaian)':'kosong'}`;const [s,l,x]=r.querySelectorAll('button');x.disabled=!slot(i);
+[1,2,3].forEach(i=>{let o;try{o=JSON.parse(decodeURIComponent(atob(slot(i))))}catch{}const r=document.createElement('div');r.innerHTML=`<span></span><button>💾 Simpan</button><button>📂 Muat</button><button aria-label="Hapus simpanan">✖</button>`;r.firstChild.textContent=`Slot ${i}: ${o&&o.n?o.n+' ('+Object.keys(o.p||{}).length+' pencapaian)':'kosong'}`;const [s,l,x]=r.querySelectorAll('button');x.disabled=!slot(i);
 x.onclick=()=>{if(x.textContent=='✖'){x.textContent='Hapus?';sfx('klik');return}try{localStorage.removeItem('hkS'+i)}catch{}sfx('kembali');halSimpan();pesanSm('Slot '+i+' sudah dihapus.')};
 s.onclick=()=>{if(!namaku){pesanSm('Buat avatar dulu sebelum menyimpan.');return}raih('aman');try{localStorage.setItem('hkS'+i,keKode(data()));sfx('benar');halSimpan();pesanSm('Tersimpan di slot '+i+'.')}catch{pesanSm('HP ini tidak bisa menyimpan. Pakai kode saja.')}};
 l.disabled=!o;l.onclick=()=>muat(slot(i));$('slot').append(r)});
@@ -524,7 +523,7 @@ $('muatAwal').onclick=()=>{$('daftar').hidden=true;go('simpan')};
 const n_=()=>Object.keys(punya).length,ada=(...k)=>()=>k.every(x=>punya[x]);
 const TITLE=[['Warga Baru','Mudah','Terbuka sejak awal.',()=>true],['Sahabat Bersih','Mudah','Biarkan Beni dan Sari memungut sampah.',ada('sampah')],['Penyapa Ramah','Mudah','Buka identitas pembuat dan pengaturan.',ada('kenal','atur')],
 ['Kutu Buku','Sedang','Baca semua halaman materi.',ada('baca')],['Teman Satwa','Sedang','Sentuh kupu-kupu dan burung di beranda.',ada('kupu','burung')],['Juragan Warung','Sedang','Beli 5 barang di warung.',ada('belanja')],
-['Juara Kuis','Sulit','Nilai 100 di kuis dan permainan.',ada('juara','teliti')],
+['Juara Kuis','Sulit','Nilai 100 di kuis dan permainan.',ada('juara','teliti')],['Penjelajah Sejati','Sulit','Masuk rumah, klinik, dan naik perahu.',ada('rumah','klinik','perahu')],
 ['Pengamat Bintang Jatuh','Langka','Buat 1 harapan saat bintang jatuh.',ada('harapan')],['Penjaga Bintang','Sangat Langka','Buat 3 harapan pada bintang jatuh.',ada('harapan3')],['Legenda Taman','Super Langka','Kumpulkan 30 pencapaian.',()=>n_()>=30]];
 var gelar=0;const namaTitle=()=>TITLE[gelar][0];
 function tampilTitle(){const e=$('profil').querySelector('em');if(e)e.textContent='🏷️ '+namaTitle()}

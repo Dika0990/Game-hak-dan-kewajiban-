@@ -177,19 +177,19 @@ let wc=null;const titikWC=[[-504,-3,'Siram kloset'],[-501.5,-.5,'Sikat lantai'],
 const panelWC=()=>{let d=q('#wcTugas');if(!d){d=document.createElement('div');d.id='wcTugas';d.style.cssText='position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:5;background:#fff;color:#23345c;border:2px solid #ff922b;border-radius:10px;padding:5px 10px;font-size:13px;white-space:nowrap;pointer-events:none';el.append(d)}d.hidden=!wc;if(wc)d.textContent='🧽 Bersihkan WC sekolah: '+wc.size+'/4'};
 const belajar=()=>{if(wc)return pesan('Selesaikan dulu tugas membersihkan WC.');if(baca('hkSekolah')==hari)return pesan('Pelajaran hari ini sudah selesai.');const h=void 0??jam(),m=void 0!=null?0:new Date().getMinutes();if(h<7||h>=15)return pesan('Kelas buka pukul 07.00–15.00.');
 if(h>7||m>30){wc=null;panelWC();return kotak('Bu Guru: Kamu terlambat. Tugasmu membersihkan WC sekolah.',[['Siap, Bu',()=>pesan('Pergi ke toilet di lorong sekolah.')]])}
-simpan('hkSekolah',hari);c.tambahKoin(8);pesan('Tepat waktu! Selamat belajar. +8 koin')};
+raih('hadir');simpan('hkSekolah',hari);c.tambahKoin(8);pesan('Tepat waktu! Selamat belajar. +8 koin')};
 const dekat=(x,z,r)=>Math.hypot(pos.x-x,pos.z-z)<r;
 const periksa=()=>{if(!daftar)return pesan('Daftar dulu di meja resepsionis.');const s=(demam?'demam':air<30?'kurang minum':'sehat')+', kesehatan '+Math.round(c.hp());const tunggu=Math.ceil((rawat-waktu)/1);if(tunggu>0)return pesan('Perawatan berikutnya '+tunggu+' dtk lagi.');if(!demam&&air>=30&&c.hp()>=100)return pesan('Dokter: kamu sehat.');const biaya=Math.min(10,koin());kotak('Dokter: kondisimu '+s+'. Biaya rawat '+biaya+' koin.',[['Rawat',()=>{c.tambahKoin(-biaya);demam=false;simpan('hkDemam',0);air=100;c.nyawa(30);rawat=waktu+90;daftar=false;pesan('Perawatan selesai, kondisimu membaik.')}],['Batal']])};
 return{posisi:()=>pos,boleh,minum(){air=Math.min(100,air+45)},
 pintu:()=>!!aksiPintu,aksi(){if(aksiPintu)return null;if(naik)return naik.diam>0?['⬇️ Turun bus',()=>{const[x,z,a]=titik(naik.s,naik.r);naik=null;c.pakai(null);c.P.visible=true;pos.set(x-Math.cos(a)*5.5,0,z+Math.sin(a)*5.5)}]:null;
-{const a=c.area();if(a=='wc'&&wc){const i=titikWC.findIndex(([x,z],n)=>!wc.has(n)&&dekat(x,z,1.3));if(i>=0)return['🧽 '+titikWC[i][2],()=>{wc.add(i);c.sfx('benar');if(wc.size<4){panelWC();return pesan('Bagus, lanjutkan!')}wc=null;panelWC();simpan('hkSekolah',hari);c.tambahKoin(2);kotak('WC sudah bersih! Kamu boleh melanjutkan kegiatan sekolah. +2 koin',[['Oke',()=>{}]])}]}
+{const a=c.area();if(a=='wc'&&wc){const i=titikWC.findIndex(([x,z],n)=>!wc.has(n)&&dekat(x,z,1.3));if(i>=0)return['🧽 '+titikWC[i][2],()=>{wc.add(i);c.sfx('benar');if(wc.size<4){panelWC();return pesan('Bagus, lanjutkan!')}wc=null;panelWC();simpan('hkSekolah',hari);c.tambahKoin(2);raih('hadir');kotak('WC sudah bersih! Kamu boleh melanjutkan kegiatan sekolah. +2 koin',[['Oke',()=>{}]])}]}
 if(a=='kelas4'||a=='kelas5'||a=='kelas6'){const[x,u]={kelas4:[-540,-312],kelas5:[-580,-292],kelas6:[-620,-287]}[a];return dekat(x,7.2,2)?['🚪 Ke lorong',()=>{c.pindah('lorong');pos.set(u,0,2.4);c.pijak()}]:null}
 if(a=='lorong'){for(const[x,t,r]of PINTU_L)if(dekat(x,-3,1.8))return['🚪 '+t,()=>{if(r=='sekolah'||r=='wc')return c.pindah(r);pesan(r=='guru'?'Ruang guru hanya untuk guru.':'Maaf, ini bukan kelasmu!')}];for(const[x,n]of[[-312,4],[-292,5],[-287,6]])if(dekat(x,3.6,1.6))return['🚪 KELAS '+n,()=>c.pindah('kelas'+n)];if(dekat(-300,3.6,1.8))return['🚪 Keluar sekolah',()=>c.pindah('taman')];return null}
 if(a=='guru'||a=='kelas1'||a=='kelas2'||a=='wc'){const[x,d]={guru:[-360,8],kelas1:[-420,8],kelas2:[-460,8],wc:[-500,5]}[a];return dekat(x,d-.8,2)?['🚪 Ke lorong',()=>c.pindah('lorong')]:null}}
 if(c.area()=='sekolah')return dekat(-200,-9,3.5)?['📚 Ikut pelajaran',belajar]:undefined;
 if(c.area()!='taman')return;
 for(const v of V)if(v.m=='jalan'&&v.diam>0&&(v.jenis=='bus'||v.jenis=='sekolah')&&dekat(v.g.position.x,v.g.position.z,8))return['🚌 Naik bus',()=>{naik=v;c.pakai({j:'bus',x:pos.x,z:pos.z});c.P.visible=false}];
-if(!dalam&&dekat(-24,98.6,3))return['🚪 Masuk klinik',()=>bukaPintu(true)];
+if(!dalam&&dekat(-24,98.6,3))return['🚪 Masuk klinik',()=>{raih('klinik');bukaPintu(true)}];
 if(dalam&&dekat(-24,101.6,2.2))return['🚪 Keluar klinik',()=>bukaPintu(false)];
 if(dalam&&dekat(-30,104.5,3))return['📋 Daftar',()=>{daftar=true;pesan('Terdaftar. Silakan temui dokter.')}];
 if(dalam&&dekat(dokter.position.x,dokter.position.z,3.5))return['🩺 Konsultasi',periksa];},
