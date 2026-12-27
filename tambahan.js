@@ -19,7 +19,7 @@ function catat(id,n,ekstra={}){const r=rekor[id]||{kali:0};r.kali++;if(r.n==null
 // nilai lama dipindahkan sekali
 for(const k in skor)if(!rekor[k])catat(k,skor[k]);
 const selesai0=selesai;selesai=function(el,key,ulang){catat(key,skor[key]);selesai0(el,key,ulang);el.querySelector('p').textContent+=' · Nilai terbaik '+rekor[key].n};
-const NAMA=[['g','Permainan Memilah'],['kMudah','Kuis Mudah'],['kSedang','Kuis Sedang'],['kSulit','Kuis Sulit'],...MISI.map(m=>['m_'+m[0],m[2]]),['tes','Tes Kemampuan']];
+const NAMA=[['g','Permainan Memilah'],['kMudah','Kuis Mudah'],['kSedang','Kuis Sedang'],['kSulit','Kuis Sulit'],['tes','Tes Kemampuan']];
 hasil=function(){const ada_=NAMA.filter(([k])=>rekor[k]),t=rekor.tes;$('h').innerHTML=`<p><b>Selesai ${ada_.length} dari ${NAMA.length} kegiatan</b> · Rata-rata nilai terbaik ${ada_.length?Math.round(ada_.reduce((a,[k])=>a+rekor[k].n,0)/ada_.length):0} · 🪙 ${koin}</p>
 <div class="petak rapor">${NAMA.map(([k,n])=>{const r=rekor[k];return`<p class="${r?'sudah':''}"><b>${n}</b><br>${r?`Nilai ${r.n} ${'⭐'.repeat(r.n>=85?3:r.n>=70?2:1)}<br><small>✅ Selesai · ${r.tgl}</small>`:'<small>Belum dikerjakan</small>'}</p>`}).join('')}</div>${t?`<p><b>Rincian Tes Kemampuan (nilai terbaik)</b><br>${t.tgl} · Benar ${t.benar} · Salah ${t.salah} · Dikerjakan ${t.kali} kali<br>Hadiah: ${HADIAH.filter(h=>t.hadiah?.[h[0]]).map(h=>h[2]).join(', ')||'-'}</p>`:''}`};
 // ---------- Tes Kemampuan ----------
