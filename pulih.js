@@ -1,0 +1,6 @@
+(()=>{const asli=window.mulai3D;window.mulai3D=id=>{window.MISI_AKHIR=id;let tahap='membuat scene';const awal=LOG.length;
+const gagal=sebab=>{catatLog('dunia3d',tahap+': '+sebab);try{G3?.tutup()}catch(e){catatLog('js',e);const m=$('m3d');m.hidden=true;m.innerHTML='';$('bg').style.display=''}
+document.getElementById('pulih')?.remove();const o=document.createElement('div');o.id='pulih';o.style.cssText='position:fixed;inset:5%;z-index:500;background:#fff;color:#23345c;border:4px solid #e03131;border-radius:16px;padding:16px;overflow:auto;font:15px sans-serif';
+o.innerHTML='<b>Dunia 3D gagal dibuka</b><p></p><button>Coba lagi</button> <button>Ulang halaman</button> <button>Kembali</button>';o.querySelector('p').textContent=tahap+': '+sebab;const[a,b,c]=o.querySelectorAll('button');a.onclick=()=>{o.remove();mulai3D(id)};b.onclick=()=>location.reload();c.onclick=()=>o.remove();document.body.append(o)};
+try{asli(id)}catch(e){return gagal(e.message)}
+tahap='render frame pertama';const t0=Date.now();(function cek(){if(!G3)return;if(G3.info().draw>0&&!LOG.slice(awal).some(x=>x.k=='js'))return catatLog('info','Dunia siap');const err=LOG.slice(awal).find(x=>x.k=='js');if(err)return gagal(err.m);if(Date.now()-t0>8000&&!document.hidden)return gagal('tidak ada gambar setelah 8 detik');setTimeout(cek,250)})()}})();

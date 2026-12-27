@@ -1,0 +1,13 @@
+// saringan nama & deskripsi: tahan angka pengganti huruf, spasi sisipan, dan huruf berulang
+const saring=(()=>{
+const DALAM='kontol kontl memek memeq meki ngentot ngentod entot ngewe ngocok coli pepek jembut peler bangsat bajingan bajigur goblok goblog tolol kampret keparat brengsek lonte pelacur sundal bencong anjing anjrit anjink monyet idiot bego budek jancok jancuk dancok diancuk asem matamu ndasmu gathel jembot cukimai cukimak pukimak pukimai kimak pantek pantat kunyuk sialan bedebah jablay bokep porno bugil telanjang colmek sange nenen toket tetek henceut heunceut kehed belegug sia anying bodat ancuk lancau kanciang palui telaso sundala kafir yahudi komunis teroris aseng chink nigger nigga negro kike faggot retard fuck fucker motherfuck bitch bastard asshole dickhead pussy penis vagina whore slut cunt wanker bollocks puta puto mierda pendejo cabron maricon joder gilipollas putain merde salope connard scheisse arschloch fotze kurwa blyat cyka pizda kusoyaro bakayaro chinpo manko kisama shibal ssibal gaesaekki byungsin caonima wocao shabi tamade putangina tangina gago tarantado ulol pukinang chutiya madarchod bhenchod kussomak sharmuta'.split(' ').filter(x=>x!='sia'&&x!='asem');
+const UTUH='asu tai taik babi setan iblis anjir anjay cok cuk itil pelir titit kntl mmk pler jmbt ngntd ngntt ngtd anjg ajg anj bgst bngst jncok jnck gblk tlol kmprt pki sara cina negro jawir ass anus sex seks shit cum dick cock fuk fck fcku wtf stfu kkk nazi hitler puki pepe bodoh gila sinting edan kunti jalang perek banci homo lesbi maho sipit kuntul picek budeg ndhas celeng wedus sampah'.split(' ').filter(x=>x!='sampah'&&x!='sara');
+const PETA={0:'o',1:'i',2:'z',3:'e',4:'a',5:'s',6:'g',7:'t',8:'b',9:'g','@':'a','$':'s','а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','к':'k','м':'m'};
+const r=s=>s.replace(/(.)\1+/g,'$1');
+const persis=w=>UTUH.includes(w)||DALAM.includes(w)||(r(w)!=w&&(DALAM.includes(r(w))||(r(w)!='as'&&UTUH.includes(r(w)))));
+const memuat=w=>persis(w)||DALAM.some(x=>x.length>3&&(w.includes(x)||(r(x).length>3&&r(w).includes(r(x)))));
+return v=>{const dasar=String(v).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/!(?=[a-z0-9])/g,'i').replace(/\|/g,'i');
+return ['i','l','buang'].some(mode=>{const kata=dasar.split(/[^a-z0-9@$а-я]+/).map(t=>{if(!/[a-zа-я]/.test(t))return'';return t.replace(/[0-9@$а-я]/g,c=>mode=='buang'&&/\d/.test(c)?'':c=='1'&&mode=='l'?'l':PETA[c]||'')}).filter(Boolean);
+if(kata.some(memuat))return true;
+let eja='';for(const k of[...kata,'  ']){if(k.length<3&&k!='  '){eja+=k;continue}if(eja.length>2&&memuat(eja))return true;eja=''}
+return kata.some((_,i)=>[2,3,4].some(n=>i+n<=kata.length&&persis(kata.slice(i,i+n).join(''))))})}})();
