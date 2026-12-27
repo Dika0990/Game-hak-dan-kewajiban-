@@ -1,12 +1,5 @@
 // Mini Game 3D
 const MISI=[
-['rapi','🧸','Rapikan Rumah','Di rumah: masukkan 6 mainan ke kotak mainan.','rumah'],
-['piket','🧹','Piket Kelas','Di sekolah: pungut 6 sampah ke tong kelas.','sekolah'],
-['pilah','🧺','Kurir Hak & Kewajiban','Di sekolah: antar kartu ke pos HAK atau KEWAJIBAN.','sekolah'],
-['bantu','🤝','Teman Penolong','Di sekolah: bantu 4 teman menjawab soal.','sekolah'],
-['bersih','🗑️','Pahlawan Kebersihan','Di taman: pungut 6 sampah, buang ke tong hijau.','taman'],
-['hak','🍎','Pemburu Hak','Di taman: ambil 6 bola HAK. Hindari kewajiban!','taman'],
-['bintang','🎯','Panjat Bintang','Di taman: lompati balok sampai ke bintang.','taman'],
 ['jelajah','🏫','Jelajah Bebas','Kunjungi rumah, sekolah, lapangan, dan taman.','taman']];
 const DUNIA={taman:{x:0,z:52,w:66,d:108},rumah:{x:200,z:0,w:12,d:9},sekolah:{x:-200,z:0,w:15,d:11},lorong:{x:-300,z:0,w:16,d:4},guru:{x:-360,z:0,w:12,d:8},kelas1:{x:-420,z:0,w:12,d:8},kelas2:{x:-460,z:0,w:12,d:8},kelas4:{x:-540,z:0,w:12,d:8},kelas5:{x:-580,z:0,w:12,d:8},kelas6:{x:-620,z:0,w:12,d:8},wc:{x:-500,z:0,w:8,d:5}};
 function daftarMini(){$('mn').innerHTML='<div style="text-align:left;background:#e7f5ff;border:4px solid #23345c;border-radius:24px;padding:16px 26px;margin-bottom:14px;line-height:1.45"><b>🌏 Apa itu Berpetualang?</b><br>Berpetualang adalah mode 3D untuk menjelajahi kota bersama avatarmu. Kamu bisa berjalan, berlari, dan melompat, mengunjungi rumah, sekolah, klinik, serta warung, lalu sambil belajar tentang <b>hak dan kewajiban</b>.<br>🕹️ Geser tombol bulat untuk berjalan, dan jaga ❤️ nyawa, ⚡ energi, serta 💧 minummu.</div><div class="opsi misi"></div>';const w=$('mn').lastChild;
@@ -194,7 +187,7 @@ kotak(2.6,1.1,1.3,0x1c7ed6,22,.85,27);[-1,1].forEach(d=>tabung(.45,.45,.2,0x2334
 const npcKerja=[];[['mekanik',48,-10],['pedagang',22,25.6],['kebersihan',5,7],['petani',-26,16],['polisi',23,-4],['pemadam',-34,-19],['koki',-33,17],['guru',-196,-8.6],['astronaut',39,33],['badut',-5,-8]].forEach(([peran,x,z],i)=>{const g=orang([i%4,i%3,(i*3+1)%8,i%4,0,i%6,0,peran],1.1);g.position.set(x,0,z);g.kerja=peran;g.asal=x;npcKerja.push(g)});
 if(!malam)[[-14,9,0],[-12.4,9,1],[20,-12,0],[21.6,-12,1],[3,33,0],[4.6,33,1]].forEach(([x,z,s],i)=>{const g=orang([(i+1)%4,(i+2)%3,(i*5+2)%8,(i+1)%4,[0,1,3,2,9,8][i],(i+3)%6],i<2?.85:1.15);g.position.set(x,0,z);g.rotation.y=s?-1.57:1.57;g.kerja='bincang';npcKerja.push(g)});
 // balok panjat
-const balok=[];if(misi=='bintang')[[5,-6,1],[2,-10,2],[-2,-12,3],[-6,-11,4],[-7,-7,5]].forEach(([x,z,h],i)=>{kotak(3,h,3,warna[i],x,h/2,z);balok.push({x,z,h})});
+const balok=[];
 // tabrakan: semua benda setinggi badan menjadi penghalang
 const halang=[];const ZS=ZONA_SEKOLAH(T,sc,RMH,halang);const KB=KOTA_BARU(T,sc,halang,BANGKU_B,TITIK_B,{pesan:t=>pesan(t),toko:()=>bukaToko(),mini:()=>bukaMini(),air:()=>ambilBekal('air','Air')});sc.updateMatrixWorld(true);
 for(const a of [...sc.children]){if(a===P||a.isLight||a.userData.orang||a.userData.bebas)continue;const b=new T.Box3().setFromObject(a);if(b.isEmpty())continue;const c_=b.getCenter(new T.Vector3());if(c_.z>57&&c_.z<200&&Math.abs(c_.x)<100&&b.max.y<30)sc.remove(a)}const diam=[];
@@ -213,11 +206,9 @@ let salahku=0;
 // tugas
 const benda=[];let skor=0,target=0,bawa=null,jeda=0,selesai_=false;
 let area=MISI.find(x=>x[0]==misi)[4];
-const D=DUNIA[area],SPOT={taman:[[-10,4],[10,4],[-13,-4],[13,-4],[-6,9],[6,9],[20,-6],[-22,5],[5,-14],[-16,-6],[24,12],[-9,16]],rumah:[[193,-2],[196,1],[205,-3],[208,-1],[204,4],[195,6],[199,-5],[207,6]],sekolah:[[-210,-5],[-204,-5],[-197,-5],[-191,-6],[-210,-1],[-203,2],[-195,1],[-190,5]]};
-let antre=[];const acakPos=()=>{if(!antre.length)antre=[...SPOT[area]].sort(()=>Math.random()-.5);return lega(...antre.pop())};
+const D=DUNIA[area];
 const pesan=t=>{const p=el.querySelector('#pesan');p.textContent=t;p.style.opacity=1;clearTimeout(pesan.t);pesan.t=setTimeout(()=>p.style.opacity=0,3000)};
 const tugas=()=>el.querySelector('#tugas').textContent=true?'':`${MISI.find(m=>m[0]==misi)[2]}: ${skor}/${target}${bawa?' · membawa "'+bawa.teks+'"':''}${area!=MISI.find(x=>x[0]==misi)[4]&&misi!='jelajah'?' · kembali ke '+MISI.find(x=>x[0]==misi)[4]:''} · 🪙 ${koin}`;
-function menang(){return;selesai_=true;sfx('benar');raih('m_'+misi);koin+=20;simpanKoin();const nilai=Math.max(60,100-salahku*10);catat('m_'+misi,nilai);tugas();const t=el.querySelector('#tanya');t.hidden=false;t.innerHTML=`<div>🎉 Tugas selesai!<br>Nilai ${nilai} · 🪙 +20 koin<br><button>Main lagi</button><button>Menu Berpetualang</button></div>`;const [a,b]=t.querySelectorAll('button');a.onclick=()=>{tutup();mulai3D(misi)};b.onclick=()=>{tutup();go('mini')}}
 const tambah=(mesh,d)=>{benda.push({mesh,...d})};
 let lawan=null;
 function bukaVideo(){const v=document.querySelector('video'),asal=v.parentNode,lagu=kini,d=el.querySelector('#nobar');lari=false;jx=jy=0;musik('');d.hidden=false;d.innerHTML='<button>↩️ Kembali</button>';d.prepend(v);atur();v.play().catch(()=>{});
@@ -228,21 +219,6 @@ d.innerHTML='<div class="kepala"><b></b><button aria-label="Tutup dialog">✖</b
 tombol_.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;d.querySelector('.pilihan').append(b)})}
 function sapa(w){const nama=['Rani','Bayu','Sinta','Dodi','Lala','Roni','Maya','Tono'][Math.max(0,[...npc,...jalanan].indexOf(w))%8],[a,b]=acak(['Halo! Jangan lupa antre, ya.','Hai! Sudah bantu orang tua hari ini?','Selamat bermain! Jaga kebersihan, ya.','Halo teman! Kamu berhak bermain.']);
 w.rotation.y=Math.atan2(pos.x-w.position.x,pos.z-w.position.z);sfx('klik');dialog(nama,a,[['Lanjut ➡️',()=>{sfx('lanjut');dialog(nama,b,[['Selesai',tutupDialog]],w)}]],w)}
-const poin=()=>{skor++;sfx('benar');tugas();if(skor>=target)menang()};
-const HAK=['Bermain','Belajar','Disayangi','Makan sehat','Dirawat','Berpendapat','Tempat aman','Istirahat'],WAJIB=['Piket','Antre','Hormat orang tua','Kerjakan PR','Buang sampah','Taat aturan','Rapikan mainan','Bantu teman'];
-if(['bersih','piket','rapi'].includes(misi)){target=6;const rm=misi=='rapi',tz=area=='taman'?-9:D.z-4,tong=rm?kotak(2.4,1.4,1.6,0x6bb8ee,D.x,.7,tz):tabung(.8,.6,1.6,0x3f9957,D.x,.8,tz);label(rm?'KOTAK MAINAN':'TONG SAMPAH','#b2f2bb',D.x,2.4,tz);
-for(let i=0;i<6;i++){const [x,z]=acakPos();tambah(M(rm?(i%2?new T.BoxGeometry(.7,.7,.7):new T.SphereGeometry(.42,12,8)):new T.DodecahedronGeometry(.45),rm?warna[i]:i%2?0xffffff:0xf57373,x,.45,z),{ambil(o){if(bawa)return;bawa={teks:rm?'mainan':'sampah'};sc.remove(o.mesh);o.mati=1;sfx('klik');tugas()}})}
-tambah(tong,{tetap:1,ambil(){if(bawa){bawa=null;poin()}}})}
-if(misi=='hak'){target=6;acak(HAK).slice(0,6).map(t=>[t,1]).concat(acak(WAJIB).slice(0,4).map(t=>[t,0])).forEach(([t,h])=>{const [x,z]=acakPos(),g=new T.Group();g.position.set(x,0,z);sc.add(g);bola(.55,0xffd43b,0,.8,0,g);label(t,'#fff',0,2,0,g,.8);
-tambah(g,{ambil(o){sc.remove(g);o.mati=1;if(h)poin();else{salahku++;nyawa(-15);pesan(`"${t}" itu KEWAJIBAN, bukan hak.`)}}})})}
-if(misi=='pilah'){target=6;[['POS HAK',D.x-9,0x6bb8ee],['POS KEWAJIBAN',D.x+9,0xf58a4b]].forEach(([n,x,c],i)=>{const m=tabung(1.8,1.8,.3,c,x,.15,D.z+4);label(n,'#ffe066',x,3,D.z+4,sc,1.3);tambah(m,{tetap:1,ambil(){if(!bawa)return;if(bawa.h==(i==0)){bawa=null;poin()}else{salahku++;sfx('salah');pesan('Bukan di pos ini. Coba pos satunya!')}}})});
-acak(acak(HAK).slice(0,3).map(t=>[t,true]).concat(acak(WAJIB).slice(0,3).map(t=>[t,false]))).forEach(([t,h])=>{const [x,z]=acakPos(),g=new T.Group();g.position.set(x,0,z);sc.add(g);kotak(.9,.9,.2,0xffffff,0,.8,0,g);label(t,'#d0ebff',0,1.9,0,g,.8);
-tambah(g,{ambil(o){if(bawa)return;bawa={teks:t,h};sc.remove(g);o.mati=1;sfx('klik');tugas()}})})}
-if(misi=='bantu'){target=4;acak(Q.Mudah.concat(Q2.Sedang,Q2.Sulit)).slice(0,4).forEach(([,t,o,a],i)=>{const g=orang([i%4,i%3,(i+1)%8,i%4,0,(i+2)%6],malam?1.2:.85),[x,z]=acakPos();g.position.set(x,0,z);const l=label('❓ Tolong aku','#ffe066',0,3.5,0,g,.8);
-const nama=['Rani','Bayu','Sinta','Dodi'][i];tambah(g,{tetap:1,bicara:1,ambil(obj){const tanya=()=>dialog(nama,t,acak(o).map(x=>[x,()=>{tutupDialog();jeda=2;if(x==o[a]){obj.sudah=1;g.remove(l);poin()}else{salahku++;nyawa(-10);sfx('salah');pesan('Belum tepat, ajak bicara lagi ya.')}}]),g);
-sfx('klik');dialog(nama,'Hai! Maukah kamu membantuku menjawab soal?',[['Lanjut ➡️',()=>{sfx('lanjut');tanya()}]],g)}})})}
-if(misi=='jelajah'){target=4;}
-if(misi=='bintang'){target=1;const st=M(new T.OctahedronGeometry(.6),0xffd43b,-7,6,-7);tambah(st,{ambil(o){if(pos.y<4.5)return;sc.remove(st);o.mati=1;poin()}})}
 // buah di taman untuk mengisi tas
 const tasku=bekal,tunggu={};const ambilBekal=(k,n)=>{if(tasku[k]>=3)return pesan(n+' di tas sudah penuh.');if(Date.now()<(tunggu[k]||0))return pesan('Tunggu sebentar, ya.');tunggu[k]=Date.now()+4000;tasku[k]++;sfx('klik');pesan(n+' masuk ke tas.')};
 // pemain
@@ -297,7 +273,7 @@ const TITIK=[['taman',-10,-12,3.5,'🍎 Petik apel',()=>ambilBekal('apel','Apel'
 ['rumah',193,4,2.5,'🧼 Cuci tangan',isi('Tangan bersih. Menjaga kesehatan itu penting!',0,0)],['rumah',207,-6,3,'🛋️ Istirahat',isi('Istirahat itu hakmu.',0,15)],['sekolah',-188,-4,3,'📖 Baca buku',isi('Belajar adalah hak dan kewajiban murid.',0,0)],['sekolah',-200,-9,3,'✏️ Baca papan',isi('Piket, antre, dan hormati guru.',0,0)],['taman',8,13,3,'💦 Siram bunga',isi('Bunga segar! Merawat tanaman itu kewajiban.',0,0)],['taman',-18,-3,3,'🛝 Meluncur',()=>{pakai={j:'seluncur',x:-18,z:-2,t:0};sfx('lanjut')}]];
 const sudah={};function perabot(t){if(sudah[t])return;sudah[t]=1;const R=DUNIA[t],b=new T.Box3();sc.updateMatrixWorld(true);sc.traverse(o=>{if(!o.isMesh)return;for(let p=o;p&&p!==sc;p=p.parent)if(p.userData.orang||p.userData.label||p.tangan||!p.visible||p===P||window.SCN?.userData.int?.userData.org?.some(n=>n.g===p))return;b.setFromObject(o);const w=b.max.x-b.min.x,d=b.max.z-b.min.z,x=(b.min.x+b.max.x)/2,z=(b.min.z+b.max.z)/2;if(Math.abs(x-R.x)>R.w||Math.abs(z-R.z)>R.d||b.min.y>1.2||b.max.y<.55||w<.3||d<.3||w>6||d>6)return;if(!halang.some(h=>x>h.min.x&&x<h.max.x&&z>h.min.z&&z<h.max.z))halang.push(b.clone())})}
 function pindah(t){const dari=area;if(t=='sekolah'&&dari=='taman'||t=='taman'&&dari=='sekolah')t='lorong';area=t;if(t=='taman')pos.set(dari=='rumah'?-42:42,0,dari=='rumah'?-23:-30);if(t=='taman'&&dari!='rumah')for(let i=0;i<30&&kena(pos.x,pos.z,0);i++)pos.z+=.1;if(t=='taman'&&dari!='rumah')P.rotation.y=0;else if(t!='taman')pos.set(DUNIA[t].x,0,DUNIA[t].z+DUNIA[t].d-4);else P.rotation.y=0;if(dari=='taman'){camLuar=[yaw,pitch];yaw=0;pitch=.45}else{[yaw,pitch]=camLuar||[0,.55]}if(t!='taman')for(let i=0;i<12&&kena(pos.x,pos.z,pos.y);i++)pos.x+=(i%2?-1:1)*(i+1)*.5;vy=0;puncak=pos.y;g0=null;fokus=null;if(t!='taman')setTimeout(()=>perabot(t),600);sfx('lanjut');kunjung(t);tugas()}
-function kunjung(t){if(misi!='jelajah'||dikunjungi.has(t))return;dikunjungi.add(t);pesan('Kamu mengunjungi '+t+'!');poin()}
+function kunjung(t){if(misi!='jelajah'||dikunjungi.has(t))return;dikunjungi.add(t);pesan('Kamu mengunjungi '+t+'!')}
 let aksiKini=null;q('#bAksi').onclick=e=>{e.currentTarget.blur();if(aksiKini&&!anim)aksiKini[1]()};
 function jatuhKe(j){anim={j,t:0};pakai=null;sfx('salah');nyawa(j=='tenggelam'?-20:-8);pesan({tenggelam:'Byur! Kecebur ke kolam!',peleset:'Aduh, terpeleset!',jatuh:'Aduh, terjatuh!'}[j])}
 function animasi(dt,t){anim.t+=dt;const a=anim,[L,R_]=P.tangan;
