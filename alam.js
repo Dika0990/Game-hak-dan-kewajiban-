@@ -67,7 +67,7 @@ setInterval(()=>{const G=window.SCN?.userData.alam,T=window.THREE;if(!G||G.userD
 const R=[[-56,56,68,76],[-56,56,136,144],[48,56,76,136],[-56,-48,76,136],[-4,4,76,136],[26.4,32.8,1.3,68],[32.8,47.7,1.3,7.7],[56,76,68,76],[76,164,16,24],[76,164,116,124],[76,84,24,116],[156,164,24,116]];
 const lain=(x,z,i,m=0)=>R.some((r,j)=>j!=i&&x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m);
 const V={0x4b4f58:[],0xf4f4f0:[],0xd9d6cf:[]},kotak=(c,x0,x1,z0,z1,y)=>V[c].push(x0,y,z0,x0,y,z1,x1,y,z1,x0,y,z0,x1,y,z1,x1,y,z0);
-const ZEBRA=[[80,70],[160,70],[120,20],[120,120],[29.6,23],[42,4.5]];
+const PT3=[[80,72,"NSW"],[52,72,"WES"],[0,72,"ES"],[0,140,"WEN"]];const ZEBRA=[...PT3.flatMap(([x,z,d])=>[...d].map(a=>[x+({W:-6,E:6}[a]||0),z+({N:-6,S:6}[a]||0)])),[160,70],[120,20],[120,120],[29.6,23],[42,4.5]];
 const TK=[[-52,72,1,1],[-52,140,1,-1],[52,140,-1,-1],[80,20,1,1],[160,20,-1,1],[80,120,1,-1],[160,120,-1,-1],[29.6,4.5,1,1,3.2,6]].map(([x,z,sx,sz,w=4,c=7])=>({x,z,sx,sz,w,c,k:[Math.min(x-sx*w,x+sx*c),Math.max(x-sx*w,x+sx*c),Math.min(z-sz*w,z+sz*c),Math.max(z-sz*w,z+sz*c)]}));
 const diTK=(x,z)=>TK.some(({k})=>x>k[0]&&x<k[1]&&z>k[2]&&z<k[3]);
 const potong=r=>TK.reduce((L,{k})=>L.flatMap(([a,b,e,f])=>{const u=Math.max(a,k[0]),v=Math.min(b,k[1]),s=Math.max(e,k[2]),t=Math.min(f,k[3]);return v-u<.01||t-s<.01?[[a,b,e,f]]:[[a,u,e,f],[v,b,e,f],[u,v,e,s],[u,v,t,f]].filter(q=>q[1]-q[0]>.01&&q[3]-q[2]>.01)}),[r]);
@@ -78,6 +78,7 @@ for(let u=a+1;u+2<b;u+=4){const x=h?u+1:c,z=h?c:u+1;if(!diTK(x,z)&&!lain(x,z,i,1
 for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=1){const v=Math.min(b,u+1),m=(u+v)/2;if(!diTK(h?m:e-s*.45,h?e-s*.45:m)&&!lain(h?m:e+s*.1,h?e+s*.1:m,i)&&!window.TROTOAR(h?m:e+s*.1,h?e+s*.1:m))h?kotak(0xf4f4f0,u,v,e-s*.45-.07,e-s*.45+.07,.1):kotak(0xf4f4f0,e-s*.45-.07,e-s*.45+.07,u,v,.1)}
 for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=.8){const v=Math.min(b,u+.8),m=(u+v)/2,x=h?m:e+s*.25,z=h?e+s*.25:m;
 if(diTK(h?m:e-s*.25,h?e-s*.25:m)||lain(x,z,i)||window.TROTOAR(x,z))continue;const p=Math.min(e,e+s*.45),q=Math.max(e,e+s*.45);h?kotak(0xd9d6cf,u,v,p,q,.11):kotak(0xd9d6cf,p,q,u,v,.11)}});
+for(const[x,z,d]of PT3)for(const a of d)for(let i=-3;i<=3;i+=1.15){const dx={W:-6,E:6}[a]||0,dz={N:-6,S:6}[a]||0;dx?kotak(0xf4f4f0,x+dx-1.3,x+dx+1.3,z+i-.28,z+i+.28,.115):kotak(0xf4f4f0,x+i-.28,x+i+.28,z+dz-1.3,z+dz+1.3,.115)}
 for(const c in V){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V[c],3));g.computeVertexNormals();G.add(new T.Mesh(g,new T.MeshLambertMaterial({color:+c,side:T.DoubleSide})))}},900);
 // rel dari ujung ke ujung: di barat memutar di belakang rumah, di timur lewat stasiun
 window.REL_Z=x=>x<=50?166:x>=70?149:166-17*(1-Math.cos((x-50)/20*Math.PI))/2;
@@ -102,3 +103,45 @@ B(.6,6,5.6,0x15161a,x+s*.6,3,z);for(const u of[-3.4,3.4])B(2,6.4,1.4,0xb9b4a8,x,
 for(const s of[-1,1])window.HAL.push(new T.Box3(new T.Vector3(-132,1.6,166+s*2.1-.1),new T.Vector3(-66,4,166+s*2.1+.1)));
 // buang collider pohon manual yang tertinggal di aspal
 const H=window.HAL;for(let i=H.length;i--;){const b=H[i];if(b.max.x-b.min.x<1.3&&b.max.z-b.min.z<1.3&&DIJALAN((b.min.x+b.max.x)/2,(b.min.z+b.max.z)/2))H.splice(i,1)}},1000);
+
+// patung kuda, papan informasi 3D, dan lampu hias alun-alun (menyala menurut jam asli)
+setInterval(()=>{const G=window.SCN?.userData.alam,T=window.THREE,H=window.HAL;if(!G||!H||G.userData.hias)return;G.userData.hias=1;
+const L=c=>new T.MeshLambertMaterial({color:c}),S=c=>new T.MeshBasicMaterial({color:c}),kubus=new T.BoxGeometry(1,1,1),M={};
+const B=(w,h,d,c,x,y,z,p=G)=>{const m=new T.Mesh(kubus,M[c]||(M[c]=L(c)));m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m};
+const blok=(x,z,rx,rz,h)=>H.push(new T.Box3(new T.Vector3(x-rx,0,z-rz),new T.Vector3(x+rx,h,z+rz)));
+// patung: kuda berdiri dua kaki, disusun dari voxel (satu draw call)
+const PX=104,PZ=88,U=.17,V=new Map(),PUTIH=0xf4efe4,EMAS=0xf1cf7a,KUKU=0xb8862f;
+const kap=(a,b,r0,r1,w)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/(U*.7))+1;for(let i=0;i<=n;i++){const t=i/n,r=r0+(r1-r0)*t,c=[0,1,2].map(k=>a[k]+(b[k]-a[k])*t),m=Math.ceil(r/U);
+for(let x=-m;x<=m;x++)for(let y=-m;y<=m;y++)for(let z=-m;z<=m;z++)if(Math.hypot(x,y,z)*U<=r){const q=[Math.round(c[0]/U)+x,Math.round(c[1]/U)+y,Math.round(c[2]/U)+z];V.set(q.join(),[q,w])}}};
+kap([-.55,1.75,0],[.3,2.75,0],.6,.55,PUTIH);kap([.3,2.75,0],[.8,3.95,0],.42,.25,PUTIH);kap([.8,4.05,0],[1.55,3.6,0],.3,.17,PUTIH);
+for(const s of[-1,1]){kap([-.55,1.6,s*.35],[-.15,.95,s*.38],.3,.16,PUTIH);kap([-.15,.95,s*.38],[-.5,.15,s*.38],.15,.12,PUTIH);kap([-.5,.15,s*.38],[-.42,.05,s*.38],.18,.18,KUKU);
+kap([.5,2.55,s*.35],[1.25,2.45+s*.12,s*.35],.22,.13,PUTIH);kap([1.25,2.45+s*.12,s*.35],[1.35,1.8+s*.15,s*.35],.12,.11,PUTIH);kap([1.35,1.75+s*.15,s*.35],[1.3,1.6+s*.15,s*.35],.17,.17,KUKU);kap([.72,4.3,s*.16],[.72,4.6,s*.2],.11,.05,PUTIH)}
+for(const[a,b]of[[[.8,4.45,0],[.05,4.7,0]],[[.65,4.2,0],[-.25,4.05,0]],[[.45,3.8,0],[-.4,3.45,0]],[[.25,3.35,0],[-.35,2.9,0]]])kap(a,b,.2,.08,EMAS);
+kap([-.95,2,0],[-1.45,1.35,0],.2,.28,EMAS);kap([-1.45,1.35,0],[-1.2,.15,0],.28,.34,EMAS);
+const isi=[...V.values()].filter(([q])=>![[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].every(d=>V.has(q.map((v,i)=>v+d[i]).join())));
+const kuda=new T.InstancedMesh(kubus,L(0xffffff),isi.length),o=new T.Object3D(),C=new T.Color();
+isi.forEach(([q,w],i)=>{o.position.set(q[0]*U,q[1]*U,q[2]*U);o.scale.setScalar(U);o.updateMatrix();kuda.setMatrixAt(i,o.matrix);kuda.setColorAt(i,C.setHex(w).multiplyScalar(.93+((i*37)%11)/100))});
+const P=new T.Group();P.position.set(PX,0,PZ);P.rotation.y=Math.PI*.75;G.add(P);kuda.position.y=1.15;kuda.scale.setScalar(1.15);kuda.frustumCulled=false;P.add(kuda);
+B(4.2,.5,3,0x77736b,0,.25,0,P);B(3.6,.5,2.4,0x9a958a,0,.75,0,P);B(3.8,.12,2.6,0x6fae45,0,1.05,0,P);blok(PX,PZ,2,2,5);
+const mata=S(0x23345c),kilau=new T.MeshBasicMaterial({color:0x5ee7ff,transparent:true,opacity:.35,depthWrite:false});
+const aura=[];for(const s of[-1,1]){const p=[1.04*1.15,4.12*1.15+1.15,s*.33*1.15];const m=new T.Mesh(kubus,mata);m.scale.set(.24,.17,.12);m.position.set(...p);P.add(m);const g=new T.Mesh(new T.SphereGeometry(.24,8,6),kilau);g.position.set(...p);P.add(g);aura.push(g)}
+const cincin=new T.Mesh(new T.RingGeometry(3,3.18,40),S(0xffd98a));cincin.rotation.x=-Math.PI/2;cincin.position.y=.14;P.add(cincin);
+// papan informasi
+const k=document.createElement('canvas');k.width=512;k.height=320;const q=k.getContext('2d');
+q.fillStyle='#fff4dc';q.fillRect(0,0,512,320);q.fillStyle='#1f4d36';q.fillRect(0,0,512,70);q.textAlign='center';q.fillStyle='#fff4dc';q.font='bold 36px sans-serif';q.fillText('PAPAN INFORMASI',256,48);
+for(const[t,x,y,w]of[['Pusat Kota',256,100,'#1c7ed6'],['Alun-alun',256,185,'#2f9e44'],['Kanal',420,185,'#0c8599'],['Pasar & Stasiun',256,270,'#e8590c']]){q.fillStyle=w;q.fillRect(x-85,y-22,170,48);q.fillStyle='#fff';q.font='bold 21px sans-serif';q.fillText(t,x,y+10)}
+q.fillStyle='#8a5a2b';q.fillRect(251,126,10,37);q.fillRect(251,211,10,37);q.fillRect(341,180,0,10);
+const peta=new T.MeshBasicMaterial({map:new T.CanvasTexture(k)});
+for(const u of[-1.3,1.3])B(.22,3,.22,0x6b4a2e,86+u,1.5,27);B(2.6,1.7,.14,0x6b4a2e,86,1.85,27);
+for(const s of[1,-1]){const m=new T.Mesh(new T.PlaneGeometry(2.4,1.5),peta);m.position.set(86,1.85,27+s*.08);m.rotation.y=s>0?0:Math.PI;G.add(m);const a=B(3.1,.12,.55,0xb5573f,86,3.05,27+s*.22);a.rotation.x=s*.4}
+// tiang dan untaian lampu di tepi alun-alun, terputus di jembatan
+const tiang=[],talix=[],bohlam=[];
+for(const[x0,z0,x1,z1]of[[93.5,33.5,146.5,33.5],[93.5,106.5,146.5,106.5],[93.5,33.5,93.5,106.5],[146.5,33.5,146.5,106.5]]){const dx=x1-x0,dz=z1-z0,len=Math.hypot(dx,dz);
+for(const[a,b]of[[0,len/2-5],[len/2+5,len]]){const n=Math.ceil((b-a)/8),at=d=>[x0+dx*d/len,z0+dz*d/len];
+for(let i=0;i<=n;i++){const d=a+(b-a)*i/n;tiang.push(at(d));if(i==n)break;let lama;for(let j=0;j<=8;j++){const[x,z]=at(d+(b-a)/n*j/8),y=3.15-Math.sin(j/8*Math.PI)*.55,p=[x,y,z];if(lama)talix.push(...lama,...p);lama=p;if(j>0&&j<8)bohlam.push([x,y-.14,z])}}}}
+for(const[x,z]of tiang){B(.18,3.2,.18,0x3a3f47,x,1.6,z);B(.34,.3,.34,0xd9b878,x,3.3,z);blok(x,z,.15,.15,3.2)}
+const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(talix,3));G.add(new T.LineSegments(tg,new T.LineBasicMaterial({color:0x2b2b2b})));
+const bm=S(0xffffff),lampu=new T.InstancedMesh(kubus,bm,bohlam.length);
+bohlam.forEach((p,i)=>{o.position.set(...p);o.scale.setScalar(.18);o.updateMatrix();lampu.setMatrixAt(i,o.matrix)});lampu.frustumCulled=false;G.add(lampu);
+let dulu;const jam=()=>{const h=new Date().getHours(),malam=h>=18||h<6;if(malam===dulu)return;dulu=malam;mata.color.setHex(malam?0x8ff6ff:0x23345c);for(const g of aura)g.visible=malam;cincin.visible=malam;
+bohlam.forEach((p,i)=>lampu.setColorAt(i,C.setHex(malam?[0xffe08a,0xff8a65,0x80deea,0xb9f6ca][i%4]:0x8d8a80)));lampu.instanceColor.needsUpdate=true};jam();setInterval(jam,30000)},1100);
