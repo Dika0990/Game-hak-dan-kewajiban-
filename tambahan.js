@@ -96,3 +96,10 @@ ksatria:`${jubah_('#c92a2a')}${baju_('#fab005')}${topi_('#ffd43b',-96)}<path d="
 peri:`<g fill="#d0bfff" opacity=".9" ${K_}><ellipse cx="-86" cy="6" rx="18" ry="50"/><ellipse cx="86" cy="6" rx="18" ry="50"/></g>${mahkota_(24,'#63e6be')}<path d="M62 62l26-52" stroke="#8a4b20" stroke-width="7"/><circle cx="90" cy="6" r="13" fill="#ffd43b"/>`};
 muka=a=>{const p=PERAN[a[7]],i=AV.indexOf(a),corak=p?'':['',`<path d="M-40 40h80M-52 56h104" stroke="#fff" stroke-width="7"/>`,`<path d="M-24 15v50M24 15v50" stroke="#23345c" stroke-width="9"/>`,`<path d="M-20 14L0 40l20-26" fill="#fff"/>`,`<circle cx="-24" cy="44" r="7" fill="#fff"/><circle cx="22" cy="34" r="7" fill="#fff"/><circle cx="6" cy="56" r="7" fill="#fff"/>`][Math.floor(Math.max(i,0)/2)%5];return muka0(a).replace('</svg>',corak+(p||'')+'</svg>')};
 galeri();
+
+// simpan otomatis: kalau halaman dimuat ulang (mis. setelah ditelepon), identitas dan kemajuan kembali
+(()=>{const K='hkAuto';
+const simpanOto=()=>{try{if(namaku)localStorage.setItem(K,JSON.stringify({t:Date.now(),k:keKode(data())}))}catch{}};
+setInterval(simpanOto,3000);addEventListener('pagehide',simpanOto);document.addEventListener('visibilitychange',()=>{if(document.hidden)simpanOto()});
+addEventListener('load',()=>{try{const o=JSON.parse(localStorage.getItem(K));if(!o||Date.now()-o.t>6*3600e3)return;muat(o.k);if(!namaku)return;$('daftar').hidden=true;
+$('start')?.addEventListener('click',()=>{$('daftar').hidden=true})}catch{}})})();
