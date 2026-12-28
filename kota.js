@@ -19,7 +19,7 @@ const lampu={color:{setHex:h=>sinyal.forEach(([m,w])=>m.material.color.setHex(w=
 // trotoar [x0,x1,z0,z1]
 const TR=[[-56,26.4,65,68],[32.8,56,65,68],[-56,56,144,147],[56,59,65,147],[-59,-56,65,147],[-48,-4,76,79],[4,48,76,79],[-48,-4,133,136],[4,48,133,136],[-7,-4,79,133],[4,7,79,133],[-48,-45,79,133],[45,48,79,133],[23.4,26.4,1.3,65],[32.8,35.8,7.7,65],[32.8,47.7,7.7,9.5]];
 const JL=[[-56,56,68,76],[-56,56,136,144],[48,56,76,136],[-56,-48,76,136],[-4,4,76,136],[26.4,32.8,1.3,68],[32.8,47.7,1.3,7.7],[56,76,68,76],[76,164,16,24],[76,164,116,124],[76,84,24,116],[156,164,24,116]];
-for(const[x0,x1,z0,z1]of JL)for(let i=TR.length;i--;){const[a,b,d,e]=TR[i],u=Math.max(a,x0),v=Math.min(b,x1),s=Math.max(d,z0),t=Math.min(e,z1);if(v-u<.01||t-s<.01)continue;
+for(const[x0,x1,z0,z1]of JL.concat([[-56,-45,68,79],[-56,-45,133,144],[45,56,133,144],[76,87,16,27],[153,164,16,27],[76,87,113,124],[153,164,113,124],[26.4,35.6,1.3,10.5]]))for(let i=TR.length;i--;){const[a,b,d,e]=TR[i],u=Math.max(a,x0),v=Math.min(b,x1),s=Math.max(d,z0),t=Math.min(e,z1);if(v-u<.01||t-s<.01)continue;
 TR.splice(i,1,...[[a,u,d,e],[v,b,d,e],[u,v,d,s],[u,v,t,e]].filter(r=>r[1]-r[0]>.01&&r[3]-r[2]>.01));}
 for(const[a,b,d,e]of TR){B(b-a,.18,e-d,0xced4da,(a+b)/2,.09,(d+e)/2);const h=b-a>e-d;for(let i=(h?a:d)+2;i<(h?b:e);i+=2)B(h?.08:b-a,.01,h?e-d:.08,0xadb5bd,h?i:(a+b)/2,.19,h?(d+e)/2:i)}
 // indeks petak 8 m: hasil sama dengan menelusuri seluruh TR, jauh lebih cepat
@@ -201,7 +201,7 @@ status.textContent='💧 '+Math.round(air)+(air<=0?' Dehidrasi':'')+(demam?' · 
 if(false&&jam()>=15&&baca('hkSekolah')!=hari&&baca('hkBolos')!=hari){bolos=true;simpan('hkBolos',hari);c.tambahKoin(-Math.min(5,koin()));pesan('Kamu tidak masuk sekolah hari ini. Koin berkurang.')}
 const fase=waktu%20,merah=fase>13,kuning=fase>11.5&&!merah;lampu.color.setHex(merah?0xe03131:kuning?0xffd43b:0x2f9e44);
 const orangJalan=[pos,...PJ.map(o=>o.g.position),...siswa.filter(o=>o.g.visible).map(o=>o.g.position),...(c.area()=='taman'?c.jalanan.map(g=>g.position):[])];
-for(const Z of ZB)Z.orang=orangJalan.some(p=>diZebra(Z,p.x,p.z));hidupPejalan(dt);
+for(const Z of ZB)Z.orang=orangJalan.some(p=>diZebra(Z,p.x,p.z));if(!window.PEJALAN?.tick(dt,pos))hidupPejalan(dt);
 const maju_=(v,u)=>{const a=v.g.rotation.y,x=u.g.position.x-v.g.position.x,z=u.g.position.z-v.g.position.z,f=x*Math.sin(a)+z*Math.cos(a),l=x*Math.cos(a)-z*Math.sin(a);return f>0&&f<(u.p+v.p)/2+2&&Math.abs(l)<2.2};
 V.forEach((v,iv)=>{const h=jam(),aktif=h>=v.buka[0]&&h<v.buka[1],L=panjang(v.r);let x,z,a,maju=0;
 if(v.m=='jalan'){if(v.diam>0)v.diam-=dt;
