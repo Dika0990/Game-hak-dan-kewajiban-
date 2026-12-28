@@ -234,7 +234,7 @@ svg:not(.main) [style*="--n:ayunan"],svg:not(.main) [style*="--n:jungkit"]{anima
 <script src="kotabaru.js?v=perbaikan1"></script>
 <script src="voxel.js?v=opt2"></script>
 <script src="kota.js?v=perbaikan1"></script>
-<script src="bangunan.js?v=perbaikan1"></script><script src="filter.js?v=opt2"></script><script src="suara.js?v=opt2"></script><script src="lagu.js?v=opt2"></script><script src="anime.js?v=opt2"></script><script src="perf.js?v=rilis1"></script><script src="ui.js?v=opt2"></script>
+<script src="bangunan.js?v=perbaikan1"></script><script src="filter.js?v=opt2"></script><script src="suara.js?v=opt2"></script><script src="lagu.js?v=opt2"></script><script src="anime.js?v=opt2"></script><script src="perf.js?v=opt10"></script><script src="ui.js?v=opt2"></script>
 <script src="mini.js?v=rilis1"></script>
 <script>
 const $=i=>document.getElementById(i),s=$('s');
@@ -301,7 +301,7 @@ b+='<g id="lalu"></g>';
 $('bg').innerHTML=b;fit();
 // seluncur -> jalan ke tangga -> memanjat -> duduk
 const rute=[[0,250,665],[.8,285,675],[1.5,345,745],[2.2,400,850],[2.8,490,890],[3.3,505,915],[6.3,175,915,1],[6.8,245,905,1],[9,245,665,1],[10,250,665]].map(([t,x,y,j])=>[t,x-120,y-80,j]);
-(function gerak(ms){const t=ms/1000%10;let k=1;while(rute[k][0]<t)k++;const [t0,x0,y0]=rute[k-1],[t1,x1,y1,j]=rute[k],p=(t-t0)/(t1-t0),el=$('pelosot');
+(function gerak(ms){if(!$('m3d').hidden){requestAnimationFrame(gerak);return}const t=ms/1000%10;let k=1;while(rute[k][0]<t)k++;const [t0,x0,y0]=rute[k-1],[t1,x1,y1,j]=rute[k],p=(t-t0)/(t1-t0),el=$('pelosot');
 el.setAttribute('transform',`translate(${x0+(x1-x0)*p} ${y0+(y1-y0)*p})`);el.classList.toggle('jalan',!!j);requestAnimationFrame(gerak)})(0);
 const zigzag=(ms,d)=>{const p=ms/d%2;return[p<1?p:2-p,p<1]};
 function jalan(ms){if(!$('m3d').hidden){requestAnimationFrame(jalan);return}
@@ -537,7 +537,7 @@ $('bTitle').onclick=()=>{sfx('klik');bukaTitle()};$('titleTutup').onclick=()=>{s
 <script src="tambahan.js?v=nav1"></script><script src="avatar.js?v=opt2"></script>
 <script src="kendaraan.js?v=opt2"></script><script src="armada.js?v=opt2"></script>
 <script src="ringan.js?v=opt2"></script><script src="capaian.js?v=opt2"></script>
-<script src="alam.js?v=rilis1"></script><script src="padat.js?v=opt2"></script><script src="nav.js?v=4"></script>
+<script src="alam.js?v=rilis1"></script><script src="padat.js?v=opt10"></script><script src="nav.js?v=4"></script>
 <script src="pejalan.js?v=10"></script><script src="pulih.js?v=opt2"></script>
 <script>
 // kembali ke layar penuh pada sentuhan pertama setelah keluar dari game/Chrome

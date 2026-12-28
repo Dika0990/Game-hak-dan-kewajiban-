@@ -53,5 +53,5 @@ if(putar%120==1)for(const a of document.getAnimations())if(!rd.domElement.parent
 if(ganti){rd.setPixelRatio(ganti);ganti=0}window.RINGAN?.(c);const a=performance.now();gambar(s,c);cpu=cpu*.95+(performance.now()-a)*.05;
 if(t-cek>2000&&F.length>30){cek=t;const U=[...F].sort((a,b)=>a-b),q=x=>U[Math.floor((U.length-1)*x)],med=q(.5);
 // resolusi adaptif: turun hanya bila berat, naik lagi bila ringan
-berat=med>22?berat+1:0;ringan=med<17.5?ringan+1:0;const baru=berat>=2?Math.max(Math.min(HP?1.25:1,maks),res-.25):res;if(baru!==res){berat=ringan=0;if(baru<res)kunci=t+60000;res=baru;ganti=res}}};
+berat=med>22?berat+1:0;ringan=med<17.5?ringan+1:0;const baru=res; /* kualitas tidak diturunkan otomatis */if(baru!==res){berat=ringan=0;if(baru<res)kunci=t+60000;res=baru;ganti=res}}};
 return{angka:()=>({cpu:+cpu.toFixed(1),draw:rd.info.render.calls,digabung:asli.size,tri:rd.info.render.triangles,antre:antre.size}),matikan:v=>{mati=v;if(v)for(const o of asli.keys())if(v){for(const o of jauh)o.layers.set(0);jauh.clear();for(const o of asli.keys())o.matrixAutoUpdate=true}akar.visible=!v;for(const o of asli.keys())o.layers.set(v?0:1);if(!v)for(const k of zona.keys())antre.add(k)}}};
