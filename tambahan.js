@@ -116,5 +116,7 @@ const gelap=$('m3d');if(gelap)gelap.style.filter='';
 window.DENAH=(g,n,siap)=>{const im=new Image();im.onload=()=>{g.drawImage(im,0,0,n,n);g.strokeStyle='#23345c';g.lineWidth=n/40;g.strokeRect(n/80,n/80,n-n/40,n-n/40);siap?.()};im.src=window.PETA_IMG};
 window.PAPAN_INFO=()=>{document.getElementById('papanInfo')?.remove();const d=document.createElement('div');d.id='papanInfo';
 d.style.cssText='position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#10261cee';
-const c=document.createElement('canvas');c.width=c.height=1200;c.style.cssText='width:96vmin;height:96vmin';window.DENAH(c.getContext('2d'),1200);
+const c=document.createElement('canvas');c.width=c.height=1200;c.style.cssText='width:96vmin;height:96vmin';
+const daftarLokasi=[['Kantor Polisi',189,32],['Balai Kota',189,70],['Pemadam Kebakaran',189,108]];
+window.DENAH(c.getContext('2d'),1200,()=>{const g=c.getContext('2d');g.save();g.textAlign='center';g.textBaseline='middle';g.font='900 25px sans-serif';g.lineJoin='round';for(const[n,x,z]of daftarLokasi){const u=(192-z)/280*1200,v=Math.min(1160,(x+92)/280*1200);g.lineWidth=7;g.strokeStyle='#111';g.strokeText(n,u,v);g.fillStyle='#fff';g.fillText(n,u,v)}g.restore()});
 const b=document.createElement('button');b.textContent='✖';b.style.cssText='position:absolute;right:12px;top:12px;font-size:20px;padding:6px 14px';b.onclick=()=>d.remove();d.append(c,b);(document.fullscreenElement||document.body).appendChild(d)};
