@@ -357,7 +357,7 @@ const ic=b=>`<svg viewBox="0 0 200 120" stroke="#23345c" stroke-width="5" stroke
 ].forEach(([i,t,b])=>{const e=document.createElement('button');e.innerHTML=ic(b)+'<span>'+t+'</span>';e.onclick=()=>{sfx('klik');go(i)};$('menu').append(e)});
 let ac,mt,n=0,mute=false;
 let vol=1,terang=1,mg;
-const au=()=>{if(!ac){ac=new AudioContext();mg=ac.createDynamicsCompressor();mg.keluar=ac.createGain();mg.keluar.gain.value=vol*1.5;mg.connect(mg.keluar).connect(ac.destination)}if(ac.state=='suspended')ac.resume();return ac};
+const au=()=>{if(!ac){ac=new AudioContext();mg=ac.createDynamicsCompressor();mg.keluar=ac.createGain();mg.keluar.gain.value=vol*1.5;mg.connect(mg.keluar).connect(ac.destination)}if(ac.state=='suspended'&&!document.hidden)ac.resume();return ac};
 function nada(f,t=0,d=.15,v=.15,w='sine',ke){const c=au(),o=c.createOscillator(),g=c.createGain(),s0=c.currentTime+t;o.type=w;o.frequency.value=f;g.gain.setValueAtTime(v,s0);g.gain.exponentialRampToValueAtTime(.001,s0+d);o.connect(g).connect(ke||mg);o.start(s0);o.stop(s0+d)}
 let akhir=0,mbus;
 function sfx(k){const kinik=Date.now();if(mute||kinik-akhir<120)return;akhir=kinik;try{({benar:[523,659,784,1047],salah:[220,165],lanjut:[440,660],kembali:[660,440],klik:[600]})[k].forEach((f,i)=>nada(f,i*.1,k=='salah'?.3:.18,k=='salah'?.1:.24,k=='salah'?'sawtooth':'triangle'))}catch{}}
