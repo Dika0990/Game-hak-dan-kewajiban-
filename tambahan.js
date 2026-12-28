@@ -3,7 +3,7 @@ const baca_=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retu
 // ---------- pengaturan (satu sistem untuk beranda dan 3D) ----------
 {const st=baca_('hkSet',{});terang=Math.min(1.25,Math.max(.6,+st.t||1));vol=Math.min(1,Math.max(0,st.v==null?1:+st.v||0))}
 const geserT=$('slT'),geserV=$('slV');
-atur=function(){s.style.filter=$('m3d').style.filter=terang==1?'':`brightness(${terang})`;geserT.value=Math.round(terang*100);geserV.value=Math.round(vol*100);$('lt').textContent='☀️ Kecerahan: '+geserT.value+'%';$('lv').textContent='🔊 Volume: '+geserV.value+'%';if(mg)mg.keluar.gain.setTargetAtTime(vol*1.5,ac.currentTime,.015);const v=document.querySelector('video');v.volume=vol;v.muted=mute||!vol;tulis_('hkSet',{t:terang,v:vol})};
+atur=function(){s.style.filter=$('m3d').style.filter='';geserT.value=Math.round(terang*100);geserV.value=Math.round(vol*100);$('lt').textContent='☀️ Kecerahan: '+geserT.value+'%';$('lv').textContent=vol?'🔊 Suara: ON':'🔇 Suara: OFF';if(mg)mg.keluar.gain.setTargetAtTime(vol*1.5,ac.currentTime,.015);const v=document.querySelector('video');v.volume=vol;v.muted=mute||!vol;tulis_('hkSet',{t:terang,v:vol})};
 // geser dengan jari: tetap tepat saat layar diputar 90°
 for(const g of [geserT,geserV]){const set=e=>{const r=g.getBoundingClientRect(),p=tegak?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width,pj=g.offsetWidth,j=Math.min(.45,g.offsetHeight/2/pj),q=Math.min(1,Math.max(0,(p-j/2)/(1-j)));g.value=Math.round(+g.min+q*(g.max-g.min));g.oninput()};
 g.onpointerdown=e=>{e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch{}g.dataset.tekan=1;set(e)};g.onpointermove=e=>{if(g.dataset.tekan)set(e)};g.onpointerup=g.onpointercancel=g.onlostpointercapture=()=>{delete g.dataset.tekan};g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
@@ -103,3 +103,9 @@ const simpanOto=()=>{try{if(namaku)localStorage.setItem(K,JSON.stringify({t:Date
 setInterval(simpanOto,3000);addEventListener('pagehide',simpanOto);document.addEventListener('visibilitychange',()=>{if(document.hidden)simpanOto()});
 addEventListener('load',()=>{try{const o=JSON.parse(localStorage.getItem(K));if(!o||Date.now()-o.t>6*3600e3)return;muat(o.k);if(!namaku)return;$('daftar').hidden=true;
 $('start')?.addEventListener('click',()=>{$('daftar').hidden=true})}catch{}})})();
+
+// opsi kecerahan dihapus, volume menjadi tombol ON/OFF, musik dunia 3D dipelankan
+$('lt').hidden=$('slT').hidden=$('slV').hidden=true;terang=1;vol=vol?1:0;
+$('lv').style.cssText='cursor:pointer;border:3px solid #23345c;border-radius:16px;padding:12px;background:#fff';
+$('lv').onclick=()=>{vol=vol?0:1;atur()};
+KERAS.jelajah=.08;

@@ -100,20 +100,21 @@ gabung(G);gabung(ATAS);Object.values(SISI).forEach(gabung);let dalam=false;
 // kendaraan: satu lajur searah mengelilingi jalan
 const R0=[[-52,72],[52,72],[52,140],[-52,140]],R1=[[-52,72],[0,72],[0,140],[-52,140]],R2=[[28.1,68],[28.1,3],[46,3],[46,6],[31.1,6],[31.1,68]];
 const panjang=r=>r.reduce((t,p,i)=>{const n=r[(i+1)%r.length];return t+Math.hypot(n[0]-p[0],n[1]-p[1])},0);
-const titik=(s,r=R0)=>{const L=panjang(r);s=(s%L+L)%L;for(let i=0;;i++){const p=r[i],n=r[(i+1)%r.length],d=Math.hypot(n[0]-p[0],n[1]-p[1]);if(s<=d)return[p[0]+(n[0]-p[0])*s/d,p[1]+(n[1]-p[1])*s/d,Math.atan2(n[0]-p[0],n[1]-p[1])];s-=d}};
+const titik=(s,r=R0)=>{let x=0,z=0;for(let i=-3;i<=3;i++){const p=patah(s+i*2,r);x+=p[0]/7;z+=p[1]/7}const a=patah(s-4,r),b=patah(s+4,r);return[x,z,Math.atan2(b[0]-a[0],b[1]-a[1])]};
+const patah=(s,r)=>{const L=panjang(r);s=(s%L+L)%L;for(let i=0;;i++){const p=r[i],n=r[(i+1)%r.length],d=Math.hypot(n[0]-p[0],n[1]-p[1]);if(s<=d)return[p[0]+(n[0]-p[0])*s/d,p[1]+(n[1]-p[1])*s/d,Math.atan2(n[0]-p[0],n[1]-p[1])];s-=d}};
 const jam=()=>new Date().getHours();
 const buat=(jenis,s,v,dmg,w,h,p,warna,henti,buka)=>{const g=new T.Group();G.add(g);KENDARAAN(jenis,g,w,h,p,warna);return{jenis,s,v,dmg,p,g,henti,buka,diam:0,akhir:-1,r:R0,m:'jalan',k:0}};
 const V=[buat('taksi',60,9,15,2.4,1.6,4.2,0xe03131,[],[5,23]),buat('sport',230,9,15,2.4,1.6,4.2,0x7048e8,[],[6,20]),buat('motor88',150,12,8,.7,.9,2,0x2f9e44,[],[5,23]),buat('skuter',300,11,8,.7,.9,2,0x343a40,[],[6,19]),buat('bus',120,7,25,2.8,3,8,0x1c7ed6,[77,249],[5,22]),buat('sekolah',5,7,25,2.8,3,8,0xfcc419,[22,174,372],[6,17])];
 V[1].r=V[3].r=R1;V[5].r=[[-52,72],[28.1,72],[28.1,3],[46,3],[46,6],[31.1,6],[31.1,72],[52,72],[52,140],[-52,140]];V[1].s=100;V[3].s=220;
 [-36,-24,-15,-8,14,24].forEach((x,i)=>{const v=V[[5,4,1,3,0,2][i]];v.park=x;const h=new Date().getHours();if(h<v.buka[0]||h>=v.buka[1]){v.m='parkir';v.k=1}B(v.jenis=='motor'?4:6,.03,10,0x868e96,x,.05,128)});
-for(const[j,s,r]of[['ambulans',20,R0],['polisi',95,R0],['box',180,R0],['pickup',260,R0],['suv',330,R0],['sedan',34,R1],['biru',170,R1]]){const v=buat(j,s,8,12,2.4,1.8,4.4,0,[],[0,24]);v.r=r;V.push(v)}
+for(const[j,s,r]of[['ambulans',20,R0],['polisi',95,R0],['box',180,R0],['pickup',260,R0],['suv',330,R0],['sedan',34,R1],['biru',170,R1]].filter(a=>!window.HEMAT||!['box','pickup','suv','biru'].includes(a[0]))){const v=buat(j,s,8,12,2.4,1.8,4.4,0,[],[0,24]);v.r=r;V.push(v)}
 const antar=buat('sekolah',2,7,25,2.8,3,8,0xfcc419,[2,79],[0,24]);antar.r=R2;V.push(antar);
 const SUPIR={taksi:52,sport:50,bus:54,sekolah:71,ambulans:37,polisi:41,box:39,pickup:43,suv:58,sedan:60,biru:47};
 V.forEach(v=>{if(v.jenis=='motor88'||v.jenis=='skuter'){const u=new T.Group();AVATAR3D(null,u,v.jenis=='skuter'?55:53,T.Group);u.scale.setScalar(.72);u.position.set(0,.55,-.3);u.kaki.forEach(q_=>q_.rotation.x=-1.25);u.tangan.forEach(q_=>q_.rotation.x=-1);const h_=PEMAHAT(.45);h_.kotak(1.15,.6,1.1,v.jenis=='skuter'?0x343a40:0xe03131,0,2.6,0,u);h_.selesai();v.g.add(u);return}const o=new T.Group(),s=AVATAR3D(null,o,v===antar?70:SUPIR[v.jenis],T.Group),bs=v.jenis=='bus'||v.jenis=='sekolah';o.scale.setScalar(s*.6);o.position.set(.45,bs?1.15:.55,v.jenis=='sekolah'?v.p*.22:bs?v.p/2-1:(v.jenis=='ambulans'||v.jenis=='box'?1.25:0));o.kaki.forEach(q_=>q_.rotation.x=-1.4);o.tangan.forEach(q_=>q_.rotation.x=-1.1);v.g.add(o)});
 const bis=V[5],KAP=8,HENTI={22:0,372:1},ASAL=[[-36,62],[24,150]],HAL=[[-30,63.5],[20,148.5]];
 const titikTunggu=(n,i)=>[HAL[n][0]-2+i*2,HAL[n][1]+(i==2?0:(n?-.6:.6))];
 const siswa=[0,1].flatMap(n=>[0,1,2].map(i=>{const g=warga(i+n,...titikTunggu(n,i),.75);return{g,n,i,m:'tunggu',t:0}}));
-const jalanKe=(o,x,z,dt)=>{const p=o.g.position,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),l=Math.min(d,2.6*dt);if(d>.05){p.x+=dx/d*l;p.z+=dz/d*l;o.g.rotation.y=Math.atan2(dx,dz)}o.g.kaki.forEach((k,j)=>k.rotation.x=d>.05?Math.sin(waktu*9+j*3.14)*.6:0);return d<.3};
+const jalanKe=(o,x,z,dt)=>{const p=o.g.position,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),l=Math.min(d,2.6*dt);if(d>.05){p.x+=dx/d*l;p.z+=dz/d*l;o.g.rotation.y=Math.atan2(dx,dz)}if(window.DEKAT?.(p)??true)o.g.kaki.forEach((k,j)=>k.rotation.x=d>.05?Math.sin(waktu*9+j*3.14)*.6:0);return d<.3};
 const pintu=()=>{const[x,z,a]=titik(bis.s,bis.r);return[x+Math.cos(a)*2,z-Math.sin(a)*2,a]};
 let giliran=0;
 const REM=7,ZB=[{x:-8,z:72,hx:1.6,hz:4.2,lampu:1},...[16,34,50].map(z=>({x:29.6,z,hx:3.6,hz:1.7}))],SP=[{x:0,z:72,hx:5.5,hz:4.5},{x:0,z:140,hx:5,hz:5}];

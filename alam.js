@@ -68,11 +68,16 @@ const R=[[-56,56,68,76],[-56,56,136,144],[48,56,76,136],[-56,-48,76,136],[-4,4,7
 const lain=(x,z,i,m=0)=>R.some((r,j)=>j!=i&&x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m);
 const V={0x4b4f58:[],0xf4f4f0:[],0xd9d6cf:[]},kotak=(c,x0,x1,z0,z1,y)=>V[c].push(x0,y,z0,x0,y,z1,x1,y,z1,x0,y,z0,x1,y,z1,x1,y,z0);
 const ZEBRA=[[80,70],[160,70],[120,20],[120,120],[29.6,23],[42,4.5]];
-R.forEach((r,i)=>{const[x0,x1,z0,z1]=r,h=x1-x0>z1-z0,a=h?x0:z0,b=h?x1:z1,c=h?(z0+z1)/2:(x0+x1)/2;kotak(0x4b4f58,x0,x1,z0,z1,.085+i*.0004);
-for(let u=a+1;u+2<b;u+=4){const x=h?u+1:c,z=h?c:u+1;if(!lain(x,z,i,1.5)&&!ZEBRA.some(([p,q])=>Math.hypot(x-p,z-q)<4.5))h?kotak(0xf4f4f0,u,u+2,c-.12,c+.12,.1):kotak(0xf4f4f0,c-.12,c+.12,u,u+2,.1)}
-for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=1){const v=Math.min(b,u+1),m=(u+v)/2;if(!lain(h?m:e+s*.1,h?e+s*.1:m,i)&&!window.TROTOAR(h?m:e+s*.1,h?e+s*.1:m))h?kotak(0xf4f4f0,u,v,e-s*.45-.07,e-s*.45+.07,.1):kotak(0xf4f4f0,e-s*.45-.07,e-s*.45+.07,u,v,.1)}
+const TK=[[-52,72,1,1],[-52,140,1,-1],[52,140,-1,-1],[80,20,1,1],[160,20,-1,1],[80,120,1,-1],[160,120,-1,-1],[29.6,4.5,1,1,3.2,6]].map(([x,z,sx,sz,w=4,c=7])=>({x,z,sx,sz,w,c,k:[Math.min(x-sx*w,x+sx*c),Math.max(x-sx*w,x+sx*c),Math.min(z-sz*w,z+sz*c),Math.max(z-sz*w,z+sz*c)]}));
+const diTK=(x,z)=>TK.some(({k})=>x>k[0]&&x<k[1]&&z>k[2]&&z<k[3]);
+const potong=r=>TK.reduce((L,{k})=>L.flatMap(([a,b,e,f])=>{const u=Math.max(a,k[0]),v=Math.min(b,k[1]),s=Math.max(e,k[2]),t=Math.min(f,k[3]);return v-u<.01||t-s<.01?[[a,b,e,f]]:[[a,u,e,f],[v,b,e,f],[u,v,e,s],[u,v,t,f]].filter(q=>q[1]-q[0]>.01&&q[3]-q[2]>.01)}),[r]);
+for(const t of TK){const ox=t.x+t.sx*t.c,oz=t.z+t.sz*t.c;const busur=(col,r0,r1,y,putus)=>{const N=18;for(let n=0;n<N;n++){if(putus&&Math.floor(n/3)%2==0)continue;const P=(r,m)=>{const a=m/N*Math.PI/2;return[ox-t.sx*Math.cos(a)*r,y,oz-t.sz*Math.sin(a)*r]};V[col].push(...P(r0,n),...P(r1,n),...P(r1,n+1),...P(r0,n),...P(r1,n+1),...P(r0,n+1))}};
+busur(0x4b4f58,t.c-t.w,t.c+t.w,.09);busur(0xf4f4f0,t.c-.12,t.c+.12,.102,1);for(const s of[-1,1]){const e=t.c+s*(t.w-.45);busur(0xf4f4f0,e-.07,e+.07,.102);const g=t.c+s*(t.w-.22);busur(0xd9d6cf,g-.22,g+.22,.112)}}
+R.forEach((r,i)=>{const[x0,x1,z0,z1]=r,h=x1-x0>z1-z0,a=h?x0:z0,b=h?x1:z1,c=h?(z0+z1)/2:(x0+x1)/2;for(const q of potong(r))kotak(0x4b4f58,...q,.085+i*.0004);
+for(let u=a+1;u+2<b;u+=4){const x=h?u+1:c,z=h?c:u+1;if(!diTK(x,z)&&!lain(x,z,i,1.5)&&!ZEBRA.some(([p,q])=>Math.hypot(x-p,z-q)<4.5))h?kotak(0xf4f4f0,u,u+2,c-.12,c+.12,.1):kotak(0xf4f4f0,c-.12,c+.12,u,u+2,.1)}
+for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=1){const v=Math.min(b,u+1),m=(u+v)/2;if(!diTK(h?m:e-s*.45,h?e-s*.45:m)&&!lain(h?m:e+s*.1,h?e+s*.1:m,i)&&!window.TROTOAR(h?m:e+s*.1,h?e+s*.1:m))h?kotak(0xf4f4f0,u,v,e-s*.45-.07,e-s*.45+.07,.1):kotak(0xf4f4f0,e-s*.45-.07,e-s*.45+.07,u,v,.1)}
 for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=.8){const v=Math.min(b,u+.8),m=(u+v)/2,x=h?m:e+s*.25,z=h?e+s*.25:m;
-if(lain(x,z,i)||window.TROTOAR(x,z))continue;const p=Math.min(e,e+s*.45),q=Math.max(e,e+s*.45);h?kotak(0xd9d6cf,u,v,p,q,.11):kotak(0xd9d6cf,p,q,u,v,.11)}});
+if(diTK(h?m:e-s*.25,h?e-s*.25:m)||lain(x,z,i)||window.TROTOAR(x,z))continue;const p=Math.min(e,e+s*.45),q=Math.max(e,e+s*.45);h?kotak(0xd9d6cf,u,v,p,q,.11):kotak(0xd9d6cf,p,q,u,v,.11)}});
 for(const c in V){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(V[c],3));g.computeVertexNormals();G.add(new T.Mesh(g,new T.MeshLambertMaterial({color:+c,side:T.DoubleSide})))}},900);
 // rel dari ujung ke ujung: di barat memutar di belakang rumah, di timur lewat stasiun
 window.REL_Z=x=>x<=50?166:x>=70?149:166-17*(1-Math.cos((x-50)/20*Math.PI))/2;
