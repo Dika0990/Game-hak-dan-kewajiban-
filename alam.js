@@ -71,15 +71,16 @@ const V={0x4b4f58:[],0xf4f4f0:[],0xd9d6cf:[]},kotak=(c,x0,x1,z0,z1,y)=>V[c].push
 const ZC=[[80,66,'x',4],[80,78,'x',4],[74,72,'z',4],[46,72,'z',4],[58,72,'z',4],[52,78,'x',4],[-6,72,'z',4],[6,72,'z',4],[0,78,'x',4],[-6,140,'z',4],[6,140,'z',4],[0,134,'x',4],[24.4,72,'z',4],[34.8,72,'z',4],[29.6,66,'x',3.2],[29.6,23,'x',3.2],[120,20,'z',4],[120,120,'z',4],[160,70,'x',4]];
 const ZEBRA=ZC.map(([x,z])=>[x,z]);
 const TK=[[-52,72,1,1],[-52,140,1,-1],[52,140,-1,-1],[80,20,1,1],[160,20,-1,1],[80,120,1,-1],[160,120,-1,-1],[29.6,4.5,1,1,3.2,6]].map(([x,z,sx,sz,w=4,c=7])=>({x,z,sx,sz,w,c,k:[Math.min(x-sx*w,x+sx*c),Math.max(x-sx*w,x+sx*c),Math.min(z-sz*w,z+sz*c),Math.max(z-sz*w,z+sz*c)]}));
+const diZC=(x,z)=>ZC.some(([p,q,s,h])=>Math.abs(x-p)<(s=='x'?h:1.7)&&Math.abs(z-q)<(s=='x'?1.7:h));
 const diTK=(x,z)=>TK.some(({k})=>x>k[0]&&x<k[1]&&z>k[2]&&z<k[3]);
 const potong=r=>TK.reduce((L,{k})=>L.flatMap(([a,b,e,f])=>{const u=Math.max(a,k[0]),v=Math.min(b,k[1]),s=Math.max(e,k[2]),t=Math.min(f,k[3]);return v-u<.01||t-s<.01?[[a,b,e,f]]:[[a,u,e,f],[v,b,e,f],[u,v,e,s],[u,v,t,f]].filter(q=>q[1]-q[0]>.01&&q[3]-q[2]>.01)}),[r]);
 for(const t of TK){const ox=t.x+t.sx*t.c,oz=t.z+t.sz*t.c;const busur=(col,r0,r1,y,putus)=>{const N=18;for(let n=0;n<N;n++){if(putus&&Math.floor(n/3)%2==0)continue;const P=(r,m)=>{const a=m/N*Math.PI/2;return[ox-t.sx*Math.cos(a)*r,y,oz-t.sz*Math.sin(a)*r]};V[col].push(...P(r0,n),...P(r1,n),...P(r1,n+1),...P(r0,n),...P(r1,n+1),...P(r0,n+1))}};
 busur(0x4b4f58,t.c-t.w,t.c+t.w,.09);busur(0xf4f4f0,t.c-.12,t.c+.12,.102,1);for(const s of[-1,1]){const e=t.c+s*(t.w-.45);busur(0xf4f4f0,e-.07,e+.07,.102);const g=t.c+s*(t.w-.22);busur(0xd9d6cf,g-.22,g+.22,.112)}}
 R.forEach((r,i)=>{const[x0,x1,z0,z1]=r,h=x1-x0>z1-z0,a=h?x0:z0,b=h?x1:z1,c=h?(z0+z1)/2:(x0+x1)/2;for(const q of potong(r))kotak(0x4b4f58,...q,.085+i*.0004);
-for(let u=a+1;u+2<b;u+=4){const x=h?u+1:c,z=h?c:u+1;if(!diTK(x,z)&&!lain(x,z,i,1.5)&&!ZEBRA.some(([p,q])=>Math.hypot(x-p,z-q)<4.5))h?kotak(0xf4f4f0,u,u+2,c-.12,c+.12,.1):kotak(0xf4f4f0,c-.12,c+.12,u,u+2,.1)}
-for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=1){const v=Math.min(b,u+1),m=(u+v)/2;if(!diTK(h?m:e-s*.45,h?e-s*.45:m)&&!lain(h?m:e+s*.1,h?e+s*.1:m,i)&&!window.TROTOAR(h?m:e+s*.1,h?e+s*.1:m))h?kotak(0xf4f4f0,u,v,e-s*.45-.07,e-s*.45+.07,.1):kotak(0xf4f4f0,e-s*.45-.07,e-s*.45+.07,u,v,.1)}
+for(let u=a+1;u+2<b;u+=4){const x=h?u+1:c,z=h?c:u+1;if(!diTK(x,z)&&!lain(x,z,i,1.5)&&!diZC(x,z)&&!diZC(h?u:c,h?c:u)&&!diZC(h?u+2:c,h?c:u+2))h?kotak(0xf4f4f0,u,u+2,c-.12,c+.12,.1):kotak(0xf4f4f0,c-.12,c+.12,u,u+2,.1)}
+for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=1){const v=Math.min(b,u+1),m=(u+v)/2;if(!diTK(h?m:e-s*.45,h?e-s*.45:m)&&!lain(h?m:e+s*.1,h?e+s*.1:m,i)&&!diZC(h?m:e-s*.45,h?e-s*.45:m))h?kotak(0xf4f4f0,u,v,e-s*.45-.07,e-s*.45+.07,.1):kotak(0xf4f4f0,e-s*.45-.07,e-s*.45+.07,u,v,.1)}
 for(const[e,s]of h?[[z0,-1],[z1,1]]:[[x0,-1],[x1,1]])for(let u=a;u<b-.01;u+=.8){const v=Math.min(b,u+.8),m=(u+v)/2,x=h?m:e+s*.25,z=h?e+s*.25:m;
-if(diTK(h?m:e-s*.25,h?e-s*.25:m)||lain(x,z,i)||window.TROTOAR(x,z))continue;const p=Math.min(e,e+s*.45),q=Math.max(e,e+s*.45);h?kotak(0xd9d6cf,u,v,p,q,.11):kotak(0xd9d6cf,p,q,u,v,.11)}});
+if(diTK(h?m:e-s*.25,h?e-s*.25:m)||lain(x,z,i))continue;const p=Math.min(e,e-s*.44),q=Math.max(e,e-s*.44);h?kotak(0xd9d6cf,u,v,p,q,.112):kotak(0xd9d6cf,p,q,u,v,.112)}});
 for(const[x,z,s,h]of ZC)for(let i=-h+.7;i<=h-.69;i+=(2*h-1.4)/Math.round((2*h-1.4)/1.1))s=='x'?kotak(0xf4f4f0,x+i-.28,x+i+.28,z-1.3,z+1.3,.115):kotak(0xf4f4f0,x-1.3,x+1.3,z+i-.28,z+i+.28,.115);
 // beton: pita 3 m di kedua sisi semua jalan + isi penuh sudut tikungan
 V[0xced4da]=[];V[0xadb5bd]=[];
@@ -122,30 +123,69 @@ const L=c=>new T.MeshLambertMaterial({color:c}),S=c=>new T.MeshBasicMaterial({co
 const B=(w,h,d,c,x,y,z,p=G)=>{const m=new T.Mesh(kubus,M[c]||(M[c]=L(c)));m.scale.set(w,h,d);m.position.set(x,y,z);p.add(m);return m};
 const blok=(x,z,rx,rz,h)=>H.push(new T.Box3(new T.Vector3(x-rx,0,z-rz),new T.Vector3(x+rx,h,z+rz)));
 // patung: kuda berdiri dua kaki, disusun dari voxel (satu draw call)
-const PX=136,PZ=88,U=.17,V=new Map(),PUTIH=0xf4efe4,EMAS=0xf1cf7a,KUKU=0xb8862f;
-const kap=(a,b,r0,r1,w)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/(U*.7))+1;for(let i=0;i<=n;i++){const t=i/n,r=r0+(r1-r0)*t,c=[0,1,2].map(k=>a[k]+(b[k]-a[k])*t),m=Math.ceil(r/U);
-for(let x=-m;x<=m;x++)for(let y=-m;y<=m;y++)for(let z=-m;z<=m;z++)if(Math.hypot(x,y,z)*U<=r){const q=[Math.round(c[0]/U)+x,Math.round(c[1]/U)+y,Math.round(c[2]/U)+z];V.set(q.join(),[q,w])}}};
-kap([-.55,1.75,0],[.3,2.75,0],.6,.55,PUTIH);kap([.3,2.75,0],[.8,3.95,0],.42,.25,PUTIH);kap([.8,4.05,0],[1.55,3.6,0],.3,.17,PUTIH);
-for(const s of[-1,1]){kap([-.55,1.6,s*.35],[-.15,.95,s*.38],.3,.16,PUTIH);kap([-.15,.95,s*.38],[-.5,.15,s*.38],.15,.12,PUTIH);kap([-.5,.15,s*.38],[-.42,.05,s*.38],.18,.18,KUKU);
-kap([.5,2.55,s*.35],[1.25,2.45+s*.12,s*.35],.22,.13,PUTIH);kap([1.25,2.45+s*.12,s*.35],[1.35,1.8+s*.15,s*.35],.12,.11,PUTIH);kap([1.35,1.75+s*.15,s*.35],[1.3,1.6+s*.15,s*.35],.17,.17,KUKU);kap([.72,4.3,s*.16],[.72,4.6,s*.2],.11,.05,PUTIH)}
-for(const[a,b]of[[[.8,4.45,0],[.05,4.7,0]],[[.65,4.2,0],[-.25,4.05,0]],[[.45,3.8,0],[-.4,3.45,0]],[[.25,3.35,0],[-.35,2.9,0]]])kap(a,b,.2,.08,EMAS);
-kap([-.95,2,0],[-1.45,1.35,0],.2,.28,EMAS);kap([-1.45,1.35,0],[-1.2,.15,0],.28,.34,EMAS);
-const isi=[...V.values()].filter(([q])=>![[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].every(d=>V.has(q.map((v,i)=>v+d[i]).join())));
-const kuda=new T.InstancedMesh(kubus,L(0xffffff),isi.length),o=new T.Object3D(),C=new T.Color();
-isi.forEach(([q,w],i)=>{o.position.set(q[0]*U,q[1]*U,q[2]*U);o.scale.setScalar(U);o.updateMatrix();kuda.setMatrixAt(i,o.matrix);kuda.setColorAt(i,C.setHex(w).multiplyScalar(.93+((i*37)%11)/100))});
-const P=new T.Group();P.position.set(PX,0,PZ);P.rotation.y=Math.PI*.75;G.add(P);kuda.position.y=1.15;kuda.scale.setScalar(1.15);kuda.frustumCulled=false;P.add(kuda);
-B(4.2,.5,3,0x77736b,0,.25,0,P);B(3.6,.5,2.4,0x9a958a,0,.75,0,P);B(3.8,.12,2.6,0x6fae45,0,1.05,0,P);blok(PX,PZ,2,2,5);
-const mata=S(0x23345c),kilau=new T.MeshBasicMaterial({color:0x5ee7ff,transparent:true,opacity:.35,depthWrite:false});
-const aura=[];for(const s of[-1,1]){const p=[1.04*1.15,4.12*1.15+1.15,s*.33*1.15];const m=new T.Mesh(kubus,mata);m.scale.set(.24,.17,.12);m.position.set(...p);P.add(m);const g=new T.Mesh(new T.SphereGeometry(.24,8,6),kilau);g.position.set(...p);P.add(g);aura.push(g)}
-const cincin=new T.Mesh(new T.RingGeometry(3,3.18,40),S(0xffd98a));cincin.rotation.x=-Math.PI/2;cincin.position.y=.14;P.add(cincin);
+const PX=136,PZ=88,P=new T.Group();P.position.set(PX,0,PZ);P.rotation.y=Math.PI*.8;G.add(P);
+const H0=new T.Group();H0.position.set(.1,1.05,0);H0.scale.setScalar(1.6);P.add(H0);
+const V3=(a)=>new T.Vector3(...a),wadah={};
+const gabung=(k,g,m)=>{if(m)g.applyMatrix4(m);const n=g.index?g.toNonIndexed():g,w=wadah[k]||(wadah[k]=[[],[]]);w[0].push(...n.attributes.position.array);w[1].push(...n.attributes.normal.array)};
+// tabung halus dengan jari-jari berubah sepanjang lengkungan (R = daftar jari-jari)
+const urat=(k,pts,R,sisi=12,seg=24)=>{const c=new T.CatmullRomCurve3(pts.map(V3)),F=c.computeFrenetFrames(seg,false),P_=[],I=[];
+for(let i=0;i<=seg;i++){const t=i/seg,p=c.getPointAt(t),f=t*(R.length-1),a=Math.min(R.length-2,f|0),r=R[a]+(R[a+1]-R[a])*(f-a);for(let j=0;j<=sisi;j++){const u=j/sisi*Math.PI*2,x=Math.cos(u)*r,y=Math.sin(u)*r,N=F.normals[i],B_=F.binormals[i];P_.push(p.x+N.x*x+B_.x*y,p.y+N.y*x+B_.y*y,p.z+N.z*x+B_.z*y)}}
+for(let i=0;i<seg;i++)for(let j=0;j<sisi;j++){const a=i*(sisi+1)+j,b=a+sisi+1;I.push(a,a+1,b,b,a+1,b+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P_,3));g.setIndex(I);g.computeVertexNormals();gabung(k,g)};
+const bola=(k,x,y,z,a,b,c,rz=0)=>{const g=new T.SphereGeometry(1,18,14),o=new T.Object3D();o.position.set(x,y,z);o.scale.set(a,b,c);o.rotation.z=rz;o.updateMatrix();gabung(k,g,o.matrix)};
+// badan, leher, kepala
+urat('b',[[-.95,1.75,0],[-.6,1.95,0],[-.1,2.3,0],[.35,2.75,0],[.6,3.05,0]],[.25,.66,.56,.66,.3],18,28);
+bola('b',-.65,1.9,0,.66,.64,.58,.7);bola('b',.35,2.75,0,.58,.7,.55,-.5);
+urat('b',[[.3,2.85,0],[.6,3.55,0],[.72,4.15,0],[1.02,4.42,0]],[.52,.34,.26,.2]);
+urat('b',[[.85,4.45,0],[1.15,4.3,0],[1.45,3.95,0],[1.68,3.65,0]],[.26,.29,.16,.14]);
+bola('h',1.7,3.62,0,.17,.14,.15,-.8);
+for(const s of[-1,1]){bola('n',1.83,3.63,s*.09,.045,.06,.04);
+urat('b',[[.86,4.55,s*.16],[.82,4.8,s*.2],[.88,5.02,s*.2]],[.11,.08,.008],8,8);
+// kaki belakang (bertumpu)
+bola('b',-.62,1.78,s*.34,.42,.52,.27,.4);
+const d=s>0?.45:0;urat('b',[[-.65,1.8,s*.34],[-.3+d*.3,1.2,s*.4],[-.75+d,.62,s*.42],[-.62+d,.2,s*.42]],[.36,.17,.11,.085]);
+urat('e',[[-.62+d,.2,s*.42],[-.55+d,.02,s*.42]],[.11,.19],10,4);
+// kaki depan (terangkat)
+const n=s>0?.35:0;bola('b',.55,2.55,s*.34,.36,.45,.24,.6);
+urat('b',[[.45,2.65,s*.36],[1.0,2.3+n*.4,s*.38],[1.45,2.4+n,s*.38]],[.3,.17,.11]);
+urat('b',[[1.45,2.4+n,s*.38],[1.6,1.95+n,s*.38],[1.45,1.62+n,s*.38]],[.12,.085,.08]);
+urat('e',[[1.45,1.64+n,s*.38],[1.35,1.45+n,s*.38]],[.1,.17],10,4)}
+// surai, jambul, dan ekor emas berombak
+for(let i=0;i<30;i++){const t=(i%10)/9,s=(i/10|0)-1,w=Math.sin(i*2.3)*.18,x=1.0-.75*t,y=4.55-1.6*t,z=s*.13,L=.9+.45*Math.sin(t*3.1)+w;
+urat(i%3?'s':'t',[[x,y,z],[x-.45*L,y+.22-.2*t,z*1.9+w*.3],[x-.85*L,y-.15+w,z*2.3],[x-1.25*L,y-.05-.35*t+w,z*2.6+w]],[.1,.12,.07,.006],6,14)}
+urat('s',[[.95,4.6,0],[1.25,4.62,.08],[1.42,4.35,.2],[1.38,4.05,.3]],[.09,.08,.05,.005],6,10);
+for(let i=0;i<14;i++){const a=i*2.4,w=Math.cos(a)*.22,q=Math.sin(a)*.22;urat(i%3?'s':'t',[[-1.15,2.05,w*.3],[-1.7,1.95+q*.5,w],[-1.85+q*.4,1.15,w*1.6],[-1.6+q,.45+Math.abs(q),w*1.4],[-1.95+q,.12+Math.abs(w),w*2]],[.09,.16,.17,.09,.005],6,18)}
+// tanduk berulir
+{const c=new T.ConeGeometry(.1,.85,8,8),p=c.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),a=p.getY(i)*9,k=1+.18*Math.sin(Math.atan2(z,x)*2+a*2);p.setXYZ(i,x*k,p.getY(i),z*k)}c.computeVertexNormals();const o=new T.Object3D();o.position.set(1.4,4.86,0);o.rotation.z=-.72;o.updateMatrix();gabung('g',c,o.matrix)}
+const jadi=(k,m)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(wadah[k][0],3));g.setAttribute('normal',new T.Float32BufferAttribute(wadah[k][1],3));const o=new T.Mesh(g,m);o.frustumCulled=false;H0.add(o);return o};
+const LE=(c,e)=>new T.MeshLambertMaterial({color:c,emissive:e,side:T.DoubleSide});
+const kuda=jadi('b',LE(0xdedbd4,0x0c0c12));jadi('h',L(0xb9aca6));jadi('n',S(0x3a2a2a));jadi('e',LE(0xc99a3e,0x3a2600));jadi('s',LE(0xe6bc5c,0x241a04));jadi('t',LE(0xf6dc97,0x2a2008));jadi('g',S(0xffdf7a));
+const mata=S(0x4fd8ff),aura=[];for(const s of[-1,1]){const m=new T.Mesh(new T.SphereGeometry(.065,10,8),mata);m.position.set(1.27,4.29,s*.262);H0.add(m)}
+const halo=new T.Mesh(new T.SphereGeometry(.2,10,8),new T.MeshBasicMaterial({color:0xffe9a0,transparent:true,opacity:.3,depthWrite:false}));halo.position.set(1.55,5.02,0);H0.add(halo);aura.push(halo);
+// alas batu balok berlumut
+const balok=[],A=(x,y,z,w,h,d,c)=>balok.push([x,y,z,w,h,d,c]),abu=[0x77736b,0x8b877e,0x65615a,0x9a958a];
+for(let x=-2.8;x<=2.81;x+=.4)for(let z=-2;z<=2.01;z+=.4){const n=Math.abs(Math.round(x*17+z*31)),tepi=Math.abs(x)>2.5||Math.abs(z)>1.7;A(x,.35,z,.4,.7,.4,abu[n%4]);A(x,.88,z,.4,tepi&&n%3==0?.22:.36,.4,n%5==0?0x6fae45:abu[(n+1)%4])}
+for(let i=0;i<4;i++)for(let j=0;j<12-i*3;j++)A(-2.5+(j%3)*.34+i*.08,1.18+i*.22,-1.5+(j/3|0)*.34+i*.08,.34,.22,.34,abu[(i+j)%4]);
+for(const[x,z]of[[-2.5,1.6],[2.5,-1.6],[1.5,-1.8],[2.6,.9]])for(let i=0;i<6;i++)A(x+(i%3-1)*.11,1.25+(i%2)*.12,z+(i/3|0)*.14,.06,.4+(i%3)*.14,.06,0x4f9a32);
+const bl=new T.InstancedMesh(kubus,L(0xffffff),balok.length),o=new T.Object3D(),C=new T.Color();balok.forEach(([x,y,z,w,h,d,c],i)=>{o.position.set(x,y,z);o.scale.set(w,h,d);o.updateMatrix();bl.setMatrixAt(i,o.matrix);bl.setColorAt(i,C.setHex(c))});bl.frustumCulled=false;P.add(bl);
+// kristal dan batu bercahaya
+for(const[x,y,z,h,c]of[[2.2,1.3,1.6,.6,0x8ff0ff],[2.45,1.2,1.35,.4,0xc8f6ff],[1.95,1.18,1.7,.35,0xfff0d0],[-2.83,.55,.8,.24,0xffc85a],[-.8,.5,2.22,.24,0xffc85a],[1.6,.4,2.22,.2,0xffc85a],[2.83,.6,-.4,.24,0xffc85a],[-2.3,2,-1.2,.2,0xffe0a0]]){const m=new T.Mesh(kubus,S(c));m.scale.set(.22,h,.22);m.position.set(x,y,z);m.rotation.y=.6;P.add(m)}
+blok(PX,PZ,4.3,4.3,6);
+// lingkaran cahaya dan butiran berkilau
+// pembatas museum: tiang pendek hijau-emas bersudut delapan + rantai menjuntai
+{const T8=[[-2.4,-3.3],[2.4,-3.3],[4,-1.8],[4,1.8],[2.4,3.3],[-2.4,3.3],[-4,1.8],[-4,-1.8]],o=new T.Object3D();
+const deret=(g,c,n,atur)=>{const m=new T.InstancedMesh(g,L(c),n);for(let i=0;i<n;i++){o.position.set(0,0,0);o.rotation.set(0,0,0);atur(i,o);o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.frustumCulled=false;P.add(m)};
+for(const[g,c,y]of[[new T.CylinderGeometry(.3,.38,.18,8),0x1f4d36,.19],[new T.CylinderGeometry(.1,.13,1,8),0x1f4d36,.75],[new T.CylinderGeometry(.16,.16,.1,8),0xd9b878,1.2],[new T.OctahedronGeometry(.2),0xf1cf7a,1.45]])deret(g,c,8,i=>o.position.set(T8[i][0],y,T8[i][1]));
+const mata_=[];T8.forEach(([x0,z0],i)=>{const[x1,z1]=T8[(i+1)%8],n=Math.ceil(Math.hypot(x1-x0,z1-z0)/.17),arah=-Math.atan2(z1-z0,x1-x0);
+for(let k=0;k<n;k++){const t=(k+.5)/n,turun=.42*4*t*(1-t),miring=Math.atan2(-.42*4*(1-2*t),Math.hypot(x1-x0,z1-z0));mata_.push([x0+(x1-x0)*t,1.15-turun,z0+(z1-z0)*t,arah,miring,k%2])}});
+deret(new T.TorusGeometry(.085,.028,5,8),0xc9a55c,mata_.length,(i)=>{const[x,y,z,a,m,g]=mata_[i];o.position.set(x,y,z);o.rotation.order='YZX';o.rotation.set(g*Math.PI/2,a,m);o.scale.set(1.35,1,1)})}
+const titik=[];for(let i=0;i<70;i++){const a=i*2.4,r=1.2+(i%9)*.3;titik.push(Math.cos(a)*r,1.2+(i*.37)%7.5,Math.sin(a)*r)}
+const tg0=new T.BufferGeometry();tg0.setAttribute('position',new T.Float32BufferAttribute(titik,3));const bintang=new T.Points(tg0,new T.PointsMaterial({color:0xffe08a,size:.14}));P.add(bintang);
+const kilau=t=>{if(!P.parent?.parent)return;requestAnimationFrame(kilau);const p=window.CEK?.posisi();if(p&&Math.hypot(p.x-PX,p.z-PZ)<60)bintang.rotation.y=t/4000};requestAnimationFrame(kilau);
 // papan informasi
-const k=document.createElement('canvas');k.width=512;k.height=320;const q=k.getContext('2d');
-q.fillStyle='#fff4dc';q.fillRect(0,0,512,320);q.fillStyle='#1f4d36';q.fillRect(0,0,512,70);q.textAlign='center';q.fillStyle='#fff4dc';q.font='bold 36px sans-serif';q.fillText('PAPAN INFORMASI',256,48);
-for(const[t,x,y,w]of[['Pusat Kota',256,100,'#1c7ed6'],['Alun-alun',256,185,'#2f9e44'],['Kanal',420,185,'#0c8599'],['Pasar & Stasiun',256,270,'#e8590c']]){q.fillStyle=w;q.fillRect(x-85,y-22,170,48);q.fillStyle='#fff';q.font='bold 21px sans-serif';q.fillText(t,x,y+10)}
-q.fillStyle='#8a5a2b';q.fillRect(251,126,10,37);q.fillRect(251,211,10,37);q.fillRect(341,180,0,10);
-const peta=new T.MeshBasicMaterial({map:new T.CanvasTexture(k)});
-for(const u of[-1.3,1.3])B(.22,3,.22,0x6b4a2e,98+u,1.5,65);B(2.6,1.7,.14,0x6b4a2e,98,1.85,65);
-for(const s of[1,-1]){const m=new T.Mesh(new T.PlaneGeometry(2.4,1.5),peta);m.position.set(98,1.85,65+s*.08);m.rotation.y=s>0?0:Math.PI;G.add(m);const a=B(3.1,.12,.55,0xb5573f,98,3.05,65+s*.22);a.rotation.x=s*.4}
+const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d'),tex=new T.CanvasTexture(k);
+window.DENAH(q,1024,()=>tex.needsUpdate=true);const peta=new T.MeshBasicMaterial({map:tex});
+for(const u of[-1.9,1.9])B(.24,4.4,.24,0x6b4a2e,98+u,2.2,65);B(3.6,3.6,.14,0x6b4a2e,98,2.6,65);
+for(const s of[1,-1]){const m=new T.Mesh(new T.PlaneGeometry(3.4,3.4),peta);m.position.set(98,2.6,65+s*.08);m.rotation.y=s>0?0:Math.PI;G.add(m);const a=B(4.3,.12,.6,0xb5573f,98,4.55,65+s*.24);a.rotation.x=s*.4}
 // tong sampah pilah: badan bulat, tutup kubah, corong, label
 const sil=(r0,r1,h,c,x,y,z)=>{const m=new T.Mesh(new T.CylinderGeometry(r0,r1,h,12),L(c));m.position.set(x,y,z);G.add(m);return m};
 for(const[x,c,d,t]of[[115,0x2f9e44,0x1e6b30,'ORGANIK'],[116.2,0xf2b705,0xb8860b,'ANORGANIK']]){sil(.43,.36,.95,c,x,.6,40);sil(.38,.4,.12,0x343a40,x,.08,40);sil(.48,.48,.1,d,x,1.11,40);sil(.18,.46,.26,c,x,1.29,40);sil(.08,.08,.08,0x343a40,x,1.46,40);
@@ -160,5 +200,5 @@ for(const[x,z]of tiang){B(.18,3.2,.18,0x3a3f47,x,1.6,z);B(.34,.3,.34,0xd9b878,x,
 const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(talix,3));G.add(new T.LineSegments(tg,new T.LineBasicMaterial({color:0x2b2b2b})));
 const bm=S(0xffffff),lampu=new T.InstancedMesh(kubus,bm,bohlam.length);
 bohlam.forEach((p,i)=>{o.position.set(...p);o.scale.setScalar(.18);o.updateMatrix();lampu.setMatrixAt(i,o.matrix)});lampu.frustumCulled=false;G.add(lampu);
-let dulu;const jam=()=>{const h=new Date().getHours(),malam=h>=18||h<6;if(malam===dulu)return;dulu=malam;mata.color.setHex(malam?0x8ff6ff:0x23345c);kuda.material.emissive.setHex(malam?0x4a4436:0);for(const g of aura)g.visible=malam;cincin.visible=malam;
+let dulu;const jam=()=>{const h=new Date().getHours(),malam=h>=18||h<6;if(malam===dulu)return;dulu=malam;mata.color.setHex(malam?0x8ff6ff:0x2fb8e8);kuda.material.emissive.setHex(malam?0x55525a:0x0c0c12);
 bohlam.forEach((p,i)=>lampu.setColorAt(i,C.setHex(malam?[0xffe08a,0xff8a65,0x80deea,0xb9f6ca][i%4]:0x8d8a80)));lampu.instanceColor.needsUpdate=true};jam();setInterval(jam,30000)},1100);
