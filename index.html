@@ -1,5 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes">
 <title>Petualangan Hak dan Kewajibanku</title>
 <meta name="claude:search" content="Game edukasi interaktif bertema taman bermain tentang hak dan kewajiban untuk siswa kelas III SD. Berisi materi, video, permainan memilah, kuis, dan hasil belajar.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -228,7 +229,7 @@ svg:not(.main) [style*="--n:ayunan"],svg:not(.main) [style*="--n:jungkit"]{anima
 <div id="m3d" hidden></div>
 <script src="pulih_awal.js?v=opt2"></script><script src="three.min.js"></script><script src="label.js?v=opt2"></script>
 <script src="interior.js?v=opt2"></script>
-<script src="lampu.js?v=opt2"></script><script src="masuk3d.js?v=opt2"></script><script src="zona.js?v=opt2"></script><script src="kawasan.js?v=1"></script>
+<script src="lampu.js?v=opt2"></script><script src="masuk3d.js?v=opt2"></script><script src="zona.js?v=opt2"></script><script src="petugas.js?v=2"></script><script src="kawasan.js?v=3"></script>
 <script src="kotabaru.js?v=11"></script>
 <script src="voxel.js?v=opt2"></script>
 <script src="kota.js?v=10"></script>
@@ -537,4 +538,10 @@ $('bTitle').onclick=()=>{sfx('klik');bukaTitle()};$('titleTutup').onclick=()=>{s
 <script src="ringan.js?v=opt2"></script><script src="capaian.js?v=opt2"></script>
 <script src="alam.js?v=nav5"></script><script src="padat.js?v=opt2"></script><script src="nav.js?v=4"></script>
 <script src="pejalan.js?v=10"></script><script src="pulih.js?v=opt2"></script>
+<script>
+// kembali ke layar penuh pada sentuhan pertama setelah keluar dari game/Chrome
+addEventListener('pointerup',e=>{if(!document.getElementById('start')&&!document.fullscreenElement&&!matchMedia('(display-mode: fullscreen)').matches&&!e.target.closest('#full'))penuh()},true);
+// jarak pandang dipendekkan di kawasan layanan agar lebih ringan
+{const lama=window.RINGAN;window.RINGAN=c=>{lama?.(c);const p=window.PEMAIN?.position;if(!p)return;const dekat=p.x>140&&p.x<215&&p.z>0&&p.z<140;if(dekat&&c.far>130){c.userData.far=c.far;c.far=130;c.updateProjectionMatrix()}else if(!dekat&&c.userData.far){c.far=c.userData.far;delete c.userData.far;c.updateProjectionMatrix()}}}
+</script>
 </body></html>
