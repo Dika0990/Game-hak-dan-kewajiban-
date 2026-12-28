@@ -32,11 +32,11 @@ let it=null;function jaga(){for(let n=0;n<90;n++){if(!it)it=asli.entries();const
 if(beda(o,d)){o.matrixAutoUpdate=true;larang.add(o);asli.delete(o);o.layers.set(0);antre.add(d.k)}else if(v!==d.v){d.v=v;antre.add(d.k);const t=performance.now();d.n=t-d.t<4000?d.n+1:1;d.t=t;if(d.n>=3){larang.add(o);asli.delete(o);o.layers.set(0);o.matrixAutoUpdate=true;const L=zona.get(d.k).isi,i=L.indexOf(o);if(i>=0)L.splice(i,1)}}}}
 const jeda=window.JEDA_2D||(window.JEDA_2D=new Set()),jauh=new Set(),T0=new T.Vector3();let bergerak=[],hit=0;
 function saring(cam){const P=window.PEMAIN,p=P?P.getWorldPosition(T0):cam.position,d=(x,z)=>Math.min(Math.hypot(x-p.x,z-p.z),Math.hypot(x-cam.position.x,z-cam.position.z));
-for(const z of zona.values())for(const m of z.hasil)if(m.userData.kecil){const j=d(...m.userData.pusat)-23;if(j>75)m.visible=false;else if(j<65)m.visible=true}
+for(const z of zona.values())for(const m of z.hasil)if(m.userData.kecil){const j=d(...m.userData.pusat)-23;if(j>55)m.visible=false;else if(j<45)m.visible=true}
 // warga, kendaraan, dan benda kecil yang tidak digabung: hanya gambarnya yang dimatikan, simulasinya tetap jalan
 if(hit++%60==0){bergerak=[];sc.traverse(o=>{if(o.isMesh&&!asli.has(o)&&!o.userData.label&&!o.userData.lod&&o.parent!==akar)bergerak.push(o)})}
 for(const o of bergerak){if(asli.has(o)||o.userData.lod)continue;const e=o.matrixWorld.elements,g=o.geometry;g.boundingSphere||g.computeBoundingSphere();if(g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()>2.5)continue;const j=d(e[12],e[14]);
-if(j>95&&o.layers.mask===1){o.layers.set(2);jauh.add(o)}else if(j<85&&jauh.has(o)){o.layers.set(0);jauh.delete(o)}}}
+if(j>65&&o.layers.mask===1){o.layers.set(2);jauh.add(o)}else if(j<55&&jauh.has(o)){o.layers.set(0);jauh.delete(o)}}}
 // pengukur
 const F=[];let cpu=0,lalu=0,res=rd.getPixelRatio(),maks=res,cek=0,putar=0,berat=0,ringan=0,kunci=0,ganti=0,siap=false,mati=false;
 

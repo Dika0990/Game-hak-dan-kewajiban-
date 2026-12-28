@@ -26,7 +26,7 @@ const info=new WeakMap(),pos=()=>new THREE.Vector3();let t0,pc;
 window.RINGAN=cam=>{const sc=window.SCN;if(!sc)return;n++;t0=t0||pos();pc=pc||pos();cam.getWorldPosition(pc);
 if(n%180==1){warga=[];sc.traverse(o=>{if(o.userData.orang&&o!==window.PEMAIN)warga.push(o)})}
 if(n%6)return;
-for(const[g,v]of V){if(!g.parent){V.delete(g);continue}g.getWorldPosition(t0);const d=Math.hypot(t0.x-pc.x,t0.z-pc.z),j=v.jauhkah?d>65:d>72;if(j!==v.jauhkah&&v.jauh){v.jauhkah=j;v.dekat.visible=!j;v.jauh.visible=j;if(v.kaca)v.kaca.visible=!j;for(const o of v.teks)o.visible=!j}}
+for(const[g,v]of V){if(!g.parent){V.delete(g);continue}g.getWorldPosition(t0);const d=Math.hypot(t0.x-pc.x,t0.z-pc.z),j=v.jauhkah?d>52:d>58;if(j!==v.jauhkah&&v.jauh){v.jauhkah=j;v.dekat.visible=!j;v.jauh.visible=j;if(v.kaca)v.kaca.visible=!j;for(const o of v.teks)o.visible=!j}}
 // paling banyak 2 NPC disiapkan tiap giliran agar tidak tersendat
 let baru=0;for(const o of warga){if(!o.visible||o===window.PEMAIN)continue;o.getWorldPosition(t0);const d=Math.hypot(t0.x-pc.x,t0.z-pc.z);let w=info.get(o);
-if(!w){if(d<46||baru>=2)continue;baru++;info.set(o,w=ringkas(o))}if(!w.imp)continue;const j=w.jauhkah?d>45:d>50;w.jauhkah=j;w.imp.visible=j;for(const m of w.bagian)m.layers.set(j?2:0)}}})();
+if(!w){if(d<32||baru>=1)continue;baru++;info.set(o,w=ringkas(o))}if(!w.imp)continue;const j=w.jauhkah?d>30:d>34;w.jauhkah=j;w.imp.visible=j;for(const m of w.bagian)m.layers.set(j?2:0)}}})();
