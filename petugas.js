@@ -51,18 +51,26 @@ g.userData={bebas:1,orang:1,tembus:1};g.position.set(x,.16,z);g.rotation.y=-Math
 warga(1,175,66);warga(0,175,73.5);
 // armada: [model, x, z, setengah panjang, setengah lebar]
 const V=[[mobil,176,21,2.3,1.1],[motor,176,43,1.1,.4],[damkar,177,102,3.7,1.4],[damkar,177,114,3.7,1.4]].map(([f,x,z,p,l])=>{const box=new T.Box3(new T.Vector3(x-p,0,z-l),new T.Vector3(x+p,3,z+l));halang.push(box);return{g:pasang(f(),x,z,-Math.PI/2,'kendaraan'),x,z,box,asli:box.clone(),jalan:null}});
+// pengendara motor (pose duduk, tangan di setang)
+{const L=[];for(const s of[-1,1])L.push([.22,.24,.62,N,s*.2,1.2,-.3],[.2,.62,.22,N,s*.34,.9,.06,-.35],[.24,.18,.38,H,s*.36,.56,.2],[.15,.16,.72,B1,s*.4,1.62,.16,.38],[.16,.14,.16,KU,s*.45,1.47,.52]);
+L.push([.56,.72,.34,B1,0,1.62,-.42,.22],[.58,.1,.36,H,0,1.3,-.48],[.48,.46,.46,KU,0,2.2,-.28],[.58,.3,.58,W,0,2.46,-.3],[.6,.08,.6,N,0,2.32,-.3],[.4,.1,.04,H,0,2.24,-.04]);
+V[1].sopir=buat(L);V[1].sopir.visible=false;V[1].g.children[0].add(V[1].sopir)}
 const O=[['Pak Polisi Andi',0,173,24,0,'Saya bertugas menjaga ketertiban. Hakmu merasa aman, kewajibanmu menaati aturan.'],['Pak Polisi Budi',0,173,40,1,'Pakai helm dan menyeberang di zebra cross, ya!'],['Petugas Damkar Cakra',1,172,102,2,'Kami memadamkan api dan menolong warga. Jangan bermain korek api!'],['Petugas Damkar Dimas',1,172,114,3,'Pastikan jalan mobil damkar tidak terhalang.']].map(([nama,d,x,z,v,teks])=>({nama,d,v:V[v],teks,g:pasang(orang(d),x,z,-Math.PI/2,'orang')}));
 let ui,tombol,kotak,dekat,lalu=0;
 const el=(t,css,p)=>{const e=document.createElement(t);e.style.cssText=css;p.append(e);return e};
 const gaya='pointer-events:auto;font:800 18px Nunito,sans-serif;border:3px solid #e8d3a0;border-radius:14px;background:#2f5d3a;color:#fff;padding:10px 16px;margin:4px';
 const aksi=(t,f)=>{const b=el('button',gaya,kotak);b.textContent=t;b.onclick=()=>{kotak.style.display='none';f?.()}};
+const mulai=o=>{const v=o.v;if(v.jalan)return;v.petugas=o;o.g.visible=false;v.box.makeEmpty();if(v.sopir)v.sopir.visible=true;const lx=v.z<70?161:159,G=v.z<70?[[171,v.z],[171,32],[166,32]]:[[166,v.z]],z0=G.at(-1)[1];
+const atas=[[52,72],[52,140],[0,140],[0,72],[-52,72],[-52,140],[0,140],[0,72],[52,72]];
+v.jalan=[...G,[lx,z0],[lx,120],[80,120],[80,72],...atas,[80,72],[80,20],[lx,20],[lx,z0],...[...G].reverse(),[v.x,v.z]]};
 const bicara=o=>{kotak.textContent='';kotak.style.display='block';el('b','display:block',kotak).textContent=o.nama;el('p','margin:8px 0',kotak).textContent=o.v.jalan?'Saya sedang bertugas.':o.teks;
-if(!o.v.jalan)aksi(o.d?'🚒 Berangkat tugas':'🚓 Mulai patroli',()=>{const v=o.v;v.petugas=o;o.g.visible=false;v.box.makeEmpty();const lx=v.z<70?161:159;const G=v.z<70?[[171,v.z],[171,32],[166,32]]:[[166,v.z]];v.jalan=[...G,[lx,G.at(-1)[1]],[lx,120],[80,120],[80,20],[lx,20],[lx,G.at(-1)[1]],...[...G].reverse(),[v.x,v.z]]});aksi('Tutup')};
+if(!o.v.jalan)aksi(o.d?'🚒 Berangkat tugas':'🚓 Mulai patroli',()=>mulai(o));aksi('Tutup')};
 const putar=t=>{requestAnimationFrame(putar);const dt=Math.min(.05,(t-lalu)/1000||0);lalu=t;const P=window.PEMAIN,k=document.getElementById('kompas');if(!P||!k)return;
 if(ui?.parentNode!==k.parentNode){ui?.remove();ui=el('div','position:absolute;inset:0;pointer-events:none;z-index:20',k.parentNode);ui.onpointerdown=e=>e.stopPropagation();tombol=el('button',gaya+';position:absolute;left:50%;bottom:18%;transform:translateX(-50%);display:none',ui);kotak=el('div','display:none;pointer-events:auto;position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(440px,70%);background:#fff8e8;color:#23345c;border-radius:18px;padding:14px;text-align:center;font:700 17px Nunito,sans-serif',ui);tombol.onclick=()=>bicara(dekat)}
 const p=P.position;dekat=O.find(o=>o.g.visible&&Math.hypot(o.g.position.x-p.x,o.g.position.z-p.z)<3);tombol.style.display=dekat?'block':'none';if(dekat)tombol.textContent='💬 Bicara: '+dekat.nama;
+O.forEach((o,i)=>{if(o.v.jalan)return;o.v.tunggu??=4+i*12;if(!(dekat===o)&&(o.v.tunggu-=dt)<=0){o.v.tunggu=30+i*5;mulai(o)}});
 for(const v of V){if(!v.jalan)continue;const[x,z]=v.jalan[0],q=v.g.position,dx=x-q.x,dz=z-q.z,d=Math.hypot(dx,dz),l=(v.jalan.length>1?9:4)*dt;
 const u=p.x-q.x,w=p.z-q.z,f=d?(u*dx+w*dz)/d:0;if(f>0&&f<7&&Math.abs(u*dz-w*dx)/(d||1)<2)continue; // beri jalan pada pemain
-if(d<=l){q.x=x;q.z=z;v.jalan.shift();if(!v.jalan.length){v.jalan=null;v.g.rotation.y=-Math.PI/2;v.petugas.g.visible=true;v.box.copy(v.asli)}}else{q.x+=dx/d*l;q.z+=dz/d*l;v.g.rotation.y=Math.atan2(dx,dz)}}};
+if(d<=l){q.x=x;q.z=z;v.jalan.shift();if(!v.jalan.length){v.jalan=null;v.g.rotation.y=-Math.PI/2;v.petugas.g.visible=true;if(v.sopir)v.sopir.visible=false;v.box.copy(v.asli)}}else{q.x+=dx/d*l;q.z+=dz/d*l;v.g.rotation.y=Math.atan2(dx,dz)}}};
 requestAnimationFrame(putar);
 };

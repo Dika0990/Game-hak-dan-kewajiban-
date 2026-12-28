@@ -7,13 +7,20 @@ const pohon=(x,z)=>{B(.45,2.2,.45,KAYU,x,1.1,z,true);bentuk('p',1.5,1.2,1.5,0x4e
 const semak=(x,z)=>{bentuk('p',.55,.55,.55,0x4e8c3a,x,.45,z);bentuk('p',.38,.38,.38,0x9ccc5f,x-.35,.6,z+.25);bentuk('p',.35,.35,.35,HIJAU,x-.3,.4,z-.4)};
 const lampu=(x,z)=>{B(.18,4.6,.18,0x5b6068,x,2.3,z,true);B(.8,.14,.14,0x5b6068,x-.35,4.6,z);B(.5,.22,.4,0xfff1b8,x-.75,4.5,z)};
 const bendera=(x,z)=>{B(1,.4,1,0xd6d2c8,x,.2,z,true);B(.16,8,.16,0xdde1e4,x,4,z);B(.06,.7,2,0xd32f2f,x,7.6,z+1.05);B(.06,.7,2,0xffffff,x,6.9,z+1.05)};
-const bangku=(x,z)=>{for(const d of[-.27,0,.27])B(.22,.1,2.6,0xb9783f,x+d,.65,z);for(const h of[.95,1.25])B(.1,.22,2.6,0xb9783f,x+.45,h,z);for(const q of[-1.15,1.15]){B(.8,.1,.14,HITAM,x,.56,z+q);for(const d of[-.3,.4])B(.12,d>0?1.4:.6,.14,HITAM,x+d,d>0?.7:.3,z+q)}B(.9,.7,2.6,KAYU,x,.35,z,true)};
+const bangku=(x,z)=>{const P=0xe0a35a,I=0x1d2126;for(const d of[-.34,-.03,.28])B(.25,.09,2.6,P,x+d,.66,z);for(const[h,d]of[[.98,.47],[1.3,.55]])B(.09,.22,2.6,P,x+d,h,z);
+for(const q of[-1.2,0,1.2]){for(const d of[-.38,.34])B(.11,.6,.11,I,x+d,.31,z+q);B(.84,.08,.11,I,x,.57,z+q);B(.1,.85,.11,I,x+.56,1.02,z+q)}
+for(const q of[-1.3,1.3]){B(.8,.09,.14,I,x,.98,z+q);B(.11,.34,.11,I,x-.36,.8,z+q)}halang.push(new T.Box3(new T.Vector3(x-.45,0,z-1.3),new T.Vector3(x+.6,2.4,z+1.3)))};
 const orang=(x,z,baju,topi)=>{for(const s of[-.15,.15])B(.25,.8,.22,HITAM,x,.4,z+s);B(.4,.8,.62,baju,x,1.2,z);B(.45,.45,.45,0xe0ac82,x,1.85,z);B(.52,.18,.52,topi||0x2b1d14,x,2.14,z)};
 const roda=(x,z,dx,dz)=>{for(const a of[-dx,dx])for(const b of[-dz,dz])B(.75,.75,.35,HITAM,x+a,.4,z+b)};
 // kendaraan parkir, panjang searah sumbu x
 const polisi=(x,z)=>{B(4.4,.8,2.2,BIRU,x,.85,z,true);B(1.8,.85,2.24,PUTIH,x+.2,.85,z);B(2.2,.75,2,PUTIH,x+.3,1.6,z);B(2.25,.45,2.04,KACA,x+.3,1.65,z);B(.5,.25,.7,0xe03131,x+.3,2.1,z-.4);B(.5,.25,.7,0x1c7ed6,x+.3,2.1,z+.4);roda(x,z,1.4,1)};
 const damkar=(x,z)=>{B(7.4,1.7,2.9,MERAH,x,1.4,z,true);B(2.2,1.3,2.9,MERAH,x-2.6,2.9,z);B(.1,.9,2.6,KACA,x-3.72,2.95,z);B(7.45,.25,2.95,PUTIH,x,1.55,z);for(const s of[-.7,.7])B(5.4,.15,.15,0xd0d4d8,x+.9,2.75,z+s);for(let i=-1.6;i<3.6;i+=.6)B(.12,.12,1.4,0xd0d4d8,x+i,2.75,z);B(.6,.3,1.8,0xff6b6b,x-2.6,3.7,z);B(.3,.4,2.8,0xd0d4d8,x-3.8,.8,z);roda(x,z,2.4,1.35)};
-const air=(x,z)=>{bentuk('s',2.1,.6,2.1,0xe4dfd2,x,.3,z);bentuk('s',1.75,.12,1.75,0x2fb4ee,x,.66,z);bentuk('s',.35,1.5,.35,0xe4dfd2,x,1.3,z);bentuk('s',.9,.2,.9,0xe4dfd2,x,2.05,z);bentuk('s',.12,.9,.12,0xbfe9ff,x,2.6,z);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){bentuk('p',.14,.2,.14,0xbfe9ff,x+a*.6,2.6,z+b*.6);bentuk('p',.11,.16,.11,0xbfe9ff,x+a*1,1.9,z+b*1)}halang.push(new T.Box3(new T.Vector3(x-1.8,0,z-1.8),new T.Vector3(x+1.8,2.4,z+1.8)))};
+const AIR_M=[],air=(x,z)=>{bentuk('s',2.1,.6,2.1,0xe4dfd2,x,.3,z);bentuk('s',1.75,.12,1.75,0x2fb4ee,x,.66,z);bentuk('s',.35,1.5,.35,0xe4dfd2,x,1.3,z);bentuk('s',.9,.2,.9,0xe4dfd2,x,2.05,z);AIR_M.push([x,z]);halang.push(new T.Box3(new T.Vector3(x-1.8,0,z-1.8),new T.Vector3(x+1.8,2.4,z+1.8)))};
+// patung dada bertekstur batu, satu mesh per patung
+let batu;const patung=(x,z)=>{if(!batu){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.fillStyle='#c9c4b6';q.fillRect(0,0,128,128);for(let i=0;i<900;i++){q.fillStyle=['#8f8a7e','#e8e4d8','#a9a497'][i%3];q.fillRect((i*53)%128,(i*97+i%7*11)%128,2+i%3,2)}q.strokeStyle='#8f8a7e';for(let i=0;i<5;i++){q.beginPath();q.moveTo(0,i*29);q.bezierCurveTo(40,i*29+25,80,i*29-20,128,i*29+8);q.stroke()}batu=new T.MeshLambertMaterial({map:new T.CanvasTexture(c)})}
+const P=[],N=[],U=[],tambah=(g,px,py,pz)=>{g=g.toNonIndexed();g.translate(px,py,pz);P.push(...g.attributes.position.array);N.push(...g.attributes.normal.array);U.push(...g.attributes.uv.array)},K=(w,h,d,px,py,pz)=>tambah(new T.BoxGeometry(w,h,d),px,py,pz),C=(a,b,h,py)=>tambah(new T.CylinderGeometry(a,b,h,12),0,py,0);
+K(1.5,.25,1.5,0,.12,0);K(1.1,.95,1.1,0,.72,0);K(1.35,.18,1.35,0,1.28,0);C(.4,.55,.3,1.52);K(.55,.6,1.25,0,1.95,0);K(.06,.5,.12,-.3,1.95,0);for(const s of[-1,1])K(.5,.14,.4,0,2.3,s*.42);C(.2,.62,.22,2.3);C(.15,.17,.2,2.48);tambah(new T.SphereGeometry(.34,14,10),0,2.84,0);K(.52,.24,.56,.02,3.16,0);K(.1,.16,.14,-.34,2.8,0);for(const s of[-1,1]){K(.06,.07,.09,-.31,2.9,s*.13);K(.1,.2,.08,0,2.82,s*.34)}K(.08,.05,.18,-.32,2.68,0);
+const g=new T.BufferGeometry();[['position',P,3],['normal',N,3],['uv',U,2]].forEach(([n,a,k])=>g.setAttribute(n,new T.Float32BufferAttribute(a,k)));const m=new T.Mesh(g,batu);m.position.set(x,0,z);root.add(m);B(.06,.32,.7,0x8a6a2a,x-.57,.78,z);halang.push(new T.Box3(new T.Vector3(x-.75,0,z-.75),new T.Vector3(x+.75,3.3,z+.75)))};
 const bunga=(x,z)=>{B(2,.3,4.8,0x5a3a24,x,.2,z,true);for(const d of[-1.1,1.1])B(.2,.55,5.2,0xc99a63,x+d,.28,z);for(const d of[-2.5,2.5])B(2.4,.55,.2,0xc99a63,x,.28,z+d);for(let i=0;i<10;i++){const q=x+(i%2?.5:-.5),r=z-2+i*.44,c=[0xff4f8b,0xffd43b,0xffffff,0xff6b1a][i%4];B(.07,.55,.07,0x2f7d32,q,.6,r);bentuk('p',.25,.1,.25,0x4caf50,q,.55,r);bentuk('p',.3,.18,.3,c,q,.95,r);bentuk('p',.1,.14,.1,0xffc107,q,1.08,r)}};
 // alas & pagar belakang
 B(37,.16,132,0xced4da,182.5,.08,70);for(let z=6;z<=136;z+=4)B(3,.01,.08,0xadb5bd,165.5,.165,z);B(.08,.01,132,0xadb5bd,167,.165,70);B(5,.04,132,HIJAU,197.5,.18,70);for(let z=16;z<=124;z+=9)pohon(198,z);
@@ -46,7 +53,7 @@ B(.15,1.7,1.7,0xffffff,181.35,11,70);B(.2,.65,.14,HITAM,181.3,11.25,70);B(.2,.14
 B(.15,3.6,2.4,KAYU,182.95,1.8,70);for(let i=0;i<3;i++)B(1,.25*(3-i),11-i*.4,0xd6d2c8,178.6+i,.125*(3-i),70);
 tulis('BALAI KOTA','#f4ecd8','#3a2f22',8,180.65,8.8,70);
 bendera(172,70);for(const s of[-1,1]){air(174,70+s*9);bunga(170,70+s*11);bangku(177.5,70+s*11);pohon(180,70+s*15);
-B(1.2,1,1.2,0xd6d2c8,179,.5,70+s*7,true);bentuk('p',.6,.75,.6,0xc9c4b8,179,1.7,70+s*7);bentuk('p',.4,.4,.4,0xc9c4b8,178.7,2.6,70+s*7)}
+patung(179,70+s*7)}
 
 // ---- PEMADAM KEBAKARAN (selatan) ----
 B(12,10,24,MERAH,189,5,108,true);B(12.6,.5,24.6,PUTIH,189,5.4,108);B(12.8,.6,24.8,PUTIH,189,10.2,108);B(11.6,.2,23.6,ABU,189,10.6,108);
@@ -60,4 +67,7 @@ B(.6,1,.6,0xe03131,169,.5,93,true);bentuk('p',.4,.3,.4,0xe03131,169,1.15,93);
 // hiasan pemisah & tepi jalan
 for(const z of[51,89]){pohon(175,z);pohon(184,z);pohon(191,z);bangku(170,z);semak(172.5,z-.8);semak(172.5,z+.8)}
 for(const z of[15,50,90,125])lampu(168.3,z);B(.8,1.2,.8,0x6c757d,169,.6,57,true);
+// air mancur bergerak: satu InstancedMesh, dihitung hanya bila pemain dekat
+{const n=72,m=new T.InstancedMesh(new T.IcosahedronGeometry(.09,0),new T.MeshBasicMaterial({color:0xcdefff}),n*AIR_M.length),o=new T.Object3D();m.frustumCulled=false;root.add(m);let awal=true;
+const gerak=t=>{requestAnimationFrame(gerak);const p=window.PEMAIN?.position;if(!awal&&p&&!AIR_M.some(([x,z])=>Math.hypot(x-p.x,z-p.z)<45))return;awal=false;let k=0;for(const[x,z]of AIR_M)for(let i=0;i<n;i++){const f=(t/1100+i/n*5)%1,a=(i%8)*Math.PI/4,r=.1+f*1.35;o.position.set(x+Math.cos(a)*r,2.15+3.2*f-4.6*f*f,z+Math.sin(a)*r);o.scale.setScalar(1.2-f*.5);o.updateMatrix();m.setMatrixAt(k++,o.matrix)}m.instanceMatrix.needsUpdate=true};requestAnimationFrame(gerak)}
 };

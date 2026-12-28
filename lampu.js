@@ -23,5 +23,7 @@ pasang(x,z,n,terang){const b=cache[n]||(cache[n]=bentuk(n)),o=new T.Group();o.po
 for(const[hx,hy]of b.H){const s=new T.Sprite(halo);s.position.set(hx,hy,0);s.scale.set(2.2,2.2,1);o.add(s);cahaya.push(s)}
 const l=new T.Mesh(new T.PlaneGeometry(6,6),lantai);l.rotation.x=-Math.PI/2;l.position.y=.09;o.add(l);cahaya.push(l);
 if(terang){const p=new T.PointLight(0xffd08a,0,13);p.position.set(0,3.8,.8);o.add(p);titik.push(p)}sc.add(o);this.keadaan=null;this.perbarui()},
-perbarui(){const dtk=Date.now()/1000|0;if(this.keadaan!==null&&dtk===this.dtk)return;this.dtk=dtk;const on=nyala();if(on===this.keadaan)return;this.keadaan=on;kaca.color.setHex(on?0xffedb5:0x8d867a);cahaya.forEach(o=>o.visible=on);titik.forEach(p=>{p.intensity=.8;p.visible=on})}}}
+perbarui(){const dtk=Date.now()/1000|0;if(this.keadaan!==null&&dtk===this.dtk)return;this.dtk=dtk;const on=nyala(),p0=window.PEMAIN?.position;
+if(p0){const j=o=>{const q=(o.isPointLight?o.parent:o.parent||o).position;return Math.hypot(q.x-p0.x,q.z-p0.z)};
+if(on){cahaya.forEach(o=>o.visible=j(o)<55);const u=[...titik].sort((a,b)=>j(a)-j(b));u.forEach((p,i)=>{p.intensity=.8;p.visible=i<4})}}if(on===this.keadaan)return;this.keadaan=on;kaca.color.setHex(on?0xffedb5:0x8d867a);cahaya.forEach(o=>o.visible=on);if(!on||!p0)titik.forEach((p,i)=>{p.intensity=.8;p.visible=on&&i<4})}}}
 return{buat,nyala}})();
