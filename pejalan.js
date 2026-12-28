@@ -19,7 +19,9 @@ for(let dx=-1;dx<2;dx++)for(let dz=-1;dz<2;dz++){const u=x+dx,v=z+dz;if(!(dx||dz
 const t=g.get(n)+c*(dx&&dz?1.414:1);if(!(t>=g.get(m))){g.set(m,t);dari.set(m,n);masuk([t+h(m),m])}}}return null}
 const PUSAT=[84,156,24,116],diPusat=(x,z)=>x>PUSAT[0]&&x<PUSAT[1]&&z>PUSAT[2]&&z<PUSAT[3];
 const acakPusat=()=>{const u=Math.random();return Math.random()<.5?[u<.5?85.5:154.5,28+Math.random()*84]:[88+Math.random()*64,u<.5?25.5:114.5]};
-const S=new Map(),antre=[];let waktu=0,giliran=JEDA,siap=false,mobil=[],lalu=[];
+const S=new Map(),antre=[];let waktu=0,giliran=JEDA,siap=false,mobil=[],lalu=[],ruteTerakhir=0;
+// Batasi pencarian jalur yang mahal agar NPC tidak monopolize frame CPU.
+const JEDA_RUTE=120;
 const daftar=()=>[...(window.CEK?.uji.PJ||[]).map(o=>o.g),...(window.WARGA_TIMUR||[]).map(w=>w.g),...(window.CEK?.jalanan||[]).filter(g=>g.main==null)];
 const pergi=(s,x,z)=>{s.tuju=[x,z];s.p=null;s.minta=true;antre.push(s)};
 const kaki=(g,a)=>{const k=g.kaki||g.children[0]?.kaki;k?.forEach((q,j)=>q.rotation.x=j?-a:a)};
@@ -36,8 +38,8 @@ depan:(x,z,dx,dz)=>{for(const g of S.keys()){const u=g.position.x-x,v=g.position
 tick(dt,pemain){if(!window.PADAT_N?.())return false;waktu+=dt;
 if((this.c=(this.c||0)-dt)<0){this.c=1;sinkron();const V=(window.CEK?.uji.V||[]).filter(v=>v.m=='jalan').map(v=>v.g.position);mobil=V.filter((p,i)=>!lalu[i]||Math.hypot(p.x-lalu[i][0],p.z-lalu[i][1])>.5);lalu=V.map(p=>[p.x,p.z])}
 if((giliran-=dt)<0){giliran=JEDA;atur()}
-const m=antre.shift(); // satu perhitungan rute per frame
-if(m&&S.get(m.g)===m){const a=dekatSel(m.g.position.x,m.g.position.z),b=dekatSel(...m.tuju);m.p=a>=0&&b>=0?rute(a,b):null;m.minta=false;if(!m.p)m.diam=8}
+const m=performance.now()-ruteTerakhir>=JEDA_RUTE?antre.shift():null;
+if(m&&S.get(m.g)===m){ruteTerakhir=performance.now();const a=dekatSel(m.g.position.x,m.g.position.z),b=dekatSel(...m.tuju);m.p=a>=0&&b>=0?rute(a,b):null;m.minta=false;if(!m.p)m.diam=8}
 for(const s of S.values()){const g=s.g,p=g.position;
 if(!s.p?.length){kaki(g,0);if(!s.minta&&(s.diam-=dt)<0){s.diam=3+Math.random()*6;const[x,z]=s.ke?acakPusat():[s.asal[0]+Math.random()*16-8,s.asal[1]+Math.random()*16-8];pergi(s,x,z)}continue}
 if(g.sapa&&Math.hypot(p.x-pemain.x,p.z-pemain.z)<5)continue;

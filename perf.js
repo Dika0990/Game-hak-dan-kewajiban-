@@ -1,4 +1,4 @@
-// Tahap28: gabung mesh diam per zona 32 m, resolusi adaptif, pengukur performa.
+// Tahap optimasi: gabung mesh diam per zona 32 m, resolusi tetap, pengukur performa.
 // Mesh asli tidak dihapus (collider & gameplay tetap), hanya dipindah ke layer 1 agar tidak digambar.
 window.PERF=(rd,sc)=>{const HP=matchMedia('(pointer:coarse)').matches,T=THREE,SEL=32,asli=new Map(),zona=new Map(),antre=new Set(),larang=new WeakSet();
 const akar=new T.Group();akar.userData.bebas=1;
@@ -42,7 +42,7 @@ if(hit++%60==0){bergerak=[];sc.traverse(o=>{if(o.isMesh&&!asli.has(o)&&!o.userDa
 for(const o of bergerak){if(asli.has(o)||o.userData.lod)continue;const e=o.matrixWorld.elements,g=o.geometry;g.boundingSphere||g.computeBoundingSphere();if(g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()>2.5)continue;const j=d(e[12],e[14]);
 if(j>95&&o.layers.mask===1){o.layers.set(2);jauh.add(o)}else if(j<85&&jauh.has(o)){o.layers.set(0);jauh.delete(o)}}}
 // pengukur
-const F=[];let cpu=0,lalu=0,res=rd.getPixelRatio(),maks=res,cek=0,putar=0,berat=0,ringan=0,kunci=0,ganti=0,siap=false,mati=false,hangat=false;
+const F=[];let cpu=0,lalu=0,cek=0,putar=0,siap=false,mati=false,hangat=false;
 
 const gambar=rd.render.bind(rd);rd.render=(s,c)=>{const t=performance.now();if(lalu&&t-lalu<500)F.push(t-lalu);lalu=t;if(F.length>300)F.shift();
 if(!siap&&window.PADAT_N?.()){siap=true;mulai()}
@@ -50,8 +50,6 @@ if(!mati){jaga();for(const k of antre){const z=zona.get(k);if(t-(z.kapan||0)<600
 if(!mati&&++putar%10==0)saring(c);
 if(!hangat&&zona.size&&!antre.size){hangat=true;rd.compile(s,c)}
 if(putar%120==1)for(const a of document.getAnimations())if(!rd.domElement.parentNode.contains(a.effect?.target)&&a.playState=='running'){a.pause();jeda.add(a)}
-if(ganti){rd.setPixelRatio(ganti);ganti=0}window.RINGAN?.(c);const a=performance.now();gambar(s,c);cpu=cpu*.95+(performance.now()-a)*.05;
-if(t-cek>2000&&F.length>30){cek=t;const U=[...F].sort((a,b)=>a-b),q=x=>U[Math.floor((U.length-1)*x)],med=q(.5);
-// resolusi adaptif: turun hanya bila berat, naik lagi bila ringan
-berat=med>22?berat+1:0;ringan=med<17.5?ringan+1:0;const baru=res; /* kualitas tidak diturunkan otomatis */if(baru!==res){berat=ringan=0;if(baru<res)kunci=t+60000;res=baru;ganti=res}}};
+window.RINGAN?.(c);const a=performance.now();gambar(s,c);cpu=cpu*.95+(performance.now()-a)*.05;
+if(t-cek>2000&&F.length>30){cek=t;/* Resolusi pixel ratio sengaja dipertahankan agar kualitas visual tidak turun. */}};
 return{angka:()=>({cpu:+cpu.toFixed(1),draw:rd.info.render.calls,digabung:asli.size,tri:rd.info.render.triangles,antre:antre.size}),matikan:v=>{mati=v;if(v)for(const o of asli.keys())if(v){for(const o of jauh)o.layers.set(0);jauh.clear();for(const o of asli.keys())o.matrixAutoUpdate=true}akar.visible=!v;for(const o of asli.keys())o.layers.set(v?0:1);if(!v)for(const k of zona.keys())antre.add(k)}}};

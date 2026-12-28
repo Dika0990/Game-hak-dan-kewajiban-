@@ -1,5 +1,5 @@
 // collider otomatis: semua benda diam setinggi badan dipetakan ke grid
-(()=>{const S=.4,K=(x,z)=>Math.floor(x/S)*65536+Math.floor(z/S);let sel=null,awal=null,sc0=null;
+(()=>{const S=.4,K=(x,z)=>Math.floor(x/S)*4096+Math.floor(z/S);let sel=null,awal=null,sc0=null;
 const lantai=(x,z)=>x<-180?0:Math.max(window.LANTAI_KOTA?.(x,z)||0,window.TROTOAR?.(x,z)||0);
 const daftar=sc=>{const L=[],lewat=new Set([window.PEMAIN,...(window.CEK?.uji.V||[]).map(v=>v.g),...(sc.userData.int?.userData.org||[]).map(o=>o.g)]);
 const j=o=>{if(lewat.has(o)||o.userData.orang||o.userData.tembus)return;if(o.isMesh&&o.visible&&!o.isInstancedMesh)L.push(o);o.children.forEach(j)};sc.updateMatrixWorld(true);j(sc);return L};
