@@ -73,6 +73,7 @@ halang.push(new T.Box3(new T.Vector3(96.6,0,64.7),new T.Vector3(99.4,3,65.3)));t
 halang.push(new T.Box3(new T.Vector3(114.5,0,39.55),new T.Vector3(116.7,2.4,40.45)));titik(115,41.5,2.2,'🗑️ Buang sampah',()=>H.pesan('Bagus! Menjaga kebersihan adalah kewajiban kita.'));
 // pedagang
 ['Buah segar, Nak! Bayar dulu baru dimakan.','Antre yang tertib ya, itu kewajiban pembeli.'].forEach((u,i)=>{const g=new T.Group(),b=new T.Group();g.add(b);b.scale.setScalar(AVATAR3D(null,b,[58,59][i],T.Group));g.position.set(80+i*14,0,128);root.add(g);titik(80+i*14,126.5,2,'💬 Sapa pedagang',()=>H.pesan(u))});
+window.KAWASAN?.({T,root,B,bentuk,halang,BANGKU});
 for(const[,a]of kaw){const g=new T.BufferGeometry();['position','normal','color'].forEach((n,i)=>g.setAttribute(n,new T.Float32BufferAttribute(a[i],3)));g.computeBoundingSphere();root.add(new T.Mesh(g,badan))}
 // pejalan kaki, kendaraan, kereta
 const jalur=[[95,36,145,36],[95,104,145,104],[95,36,95,104],[145,36,145,104],[72,13,166,13],[72,127,104,127],[96,70,112,70],[128,40,128,62]];
