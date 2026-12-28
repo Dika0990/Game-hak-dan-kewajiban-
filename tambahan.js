@@ -113,8 +113,8 @@ for(const i of['lt','slT'])$(i)?.style.setProperty('display','none','important')
 const gelap=$('m3d');if(gelap)gelap.style.filter='';
 
 // kartu papan informasi
+window.DENAH=(g,n,siap)=>{const im=new Image();im.onload=()=>{g.drawImage(im,0,0,n,n);g.strokeStyle='#23345c';g.lineWidth=n/40;g.strokeRect(n/80,n/80,n-n/40,n-n/40);siap?.()};im.src=window.PETA_IMG};
 window.PAPAN_INFO=()=>{document.getElementById('papanInfo')?.remove();const d=document.createElement('div');d.id='papanInfo';
-d.style.cssText='position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#10261ccc;font-family:inherit;padding:10px';
-const baris=[['⬆️','Utara','Pusat kota','#1c7ed6'],['⏺️','Tengah','Taman & alun-alun','#2f9e44'],['➡️','Timur','Kanal & perahu wisata','#0c8599'],['⬇️','Selatan','Pasar & stasiun','#e8590c']];
-d.innerHTML='<div style="width:min(560px,96vw);max-height:94vh;overflow:auto;background:#1f4d36;border:6px solid #d9b878;border-radius:18px;padding:12px;color:#23345c;box-shadow:0 10px 30px #0008"><div style="text-align:center;color:#fff4dc;font-size:22px;font-weight:800;margin-bottom:8px">Selamat datang di NEWDIKA</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+baris.map(([i,a,t,w])=>'<div style="background:#fff8e8;border-radius:12px;padding:8px 10px;border-left:8px solid '+w+'"><div style="font-size:13px;color:'+w+';font-weight:800">'+i+' '+a+'</div><div style="font-size:15px;font-weight:700">'+t+'</div></div>').join('')+'</div><div style="color:#fff4dc;text-align:center;font-size:13px;margin:8px 0">Menyeberanglah di zebra cross, ya!</div><button style="display:block;margin:auto;font:inherit;font-weight:800;padding:8px 28px;border:3px solid #23345c;border-radius:30px;background:#ffd43b;color:#23345c">Tutup</button></div>';
-d.querySelector('button').onclick=()=>d.remove();(document.fullscreenElement||document.body).appendChild(d)};
+d.style.cssText='position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:#10261cee';
+const c=document.createElement('canvas');c.width=c.height=1200;c.style.cssText='width:96vmin;height:96vmin';window.DENAH(c.getContext('2d'),1200);
+const b=document.createElement('button');b.textContent='✖';b.style.cssText='position:absolute;right:12px;top:12px;font-size:20px;padding:6px 14px';b.onclick=()=>d.remove();d.append(c,b);(document.fullscreenElement||document.body).appendChild(d)};
