@@ -9,3 +9,9 @@ function buatLangkah(c){let p=0;return buat(c,.09,(t,u)=>{p+=(Math.random()*2-1-
 function suaraLompat(){if(mute)return;try{const c=au();bufLompat=bufLompat||buatLompat(c);putar(bufLompat,.35)}catch{}}
 let kakiKiri=false;
 function suaraLangkah(lari){const n=performance.now();if(mute||n-langkahAkhir<(lari?240:340))return;langkahAkhir=n;try{const c=au();bufLangkah=bufLangkah||buatLangkah(c);kakiKiri=!kakiKiri;putar(bufLangkah,lari?.32:.24,(kakiKiri?.92:1.08)+Math.random()*.08)}catch{}}
+
+// musik & suara berhenti saat game ditinggalkan (Home / pindah aplikasi / layar mati), lanjut saat kembali
+function jedaSuara(){try{if(typeof pemutar!='undefined')pemutar?.pause();if(typeof ac!='undefined')ac?.suspend();document.querySelectorAll('video').forEach(v=>v.pause())}catch{}}
+function lanjutSuara(){try{if(typeof ac!='undefined')ac?.resume();if(typeof kini!='undefined'&&kini)musik(kini)}catch{}}
+document.addEventListener('visibilitychange',()=>document.hidden?jedaSuara():lanjutSuara());
+addEventListener('pagehide',jedaSuara);addEventListener('pageshow',e=>{if(e.persisted)lanjutSuara()});
