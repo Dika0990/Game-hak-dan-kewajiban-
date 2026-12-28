@@ -287,8 +287,25 @@ let petaT=0;const petaImg=new Image();petaImg.src=window.PETA_IMG;
 // gambar = foto tampak atas dunia 3D (x -92..188, z -88..192), diputar seperti referensi
 const KE_PETA=(x,z)=>[(192-z)/280*1600,(x+92)/280*1600];
 const gambarPeta=()=>{const c=q('#peta canvas'),g=c.getContext('2d');if(!petaImg.complete){petaImg.onload=gambarPeta;return}g.drawImage(petaImg,0,0,1600,1600);
-g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font='900 38px sans-serif';
-for(const[n,x,z]of[['Rumahku',-42,-32],['Sekolah',42,-34],['Parkir Sekolah',60,-10],['Pos Satpam',29,-3],['Lapangan',50,32],['Kolam',-15,12],['Ayunan',16,-12],['Seluncur',-18,-10],['Warung',-44,14],['Klinik',-24,111],['Parkir',-6,128],['Pasar',22,110],['Toko',23,90],['Halte',-30,63],['Halte',18,63],['Halte',-25,150],['Halte',20,150],['Halte Sekolah',39,12],['Perumahan',0,160],['Pusat Kota',120,0],['Taman Pusat',120,70],['Pasar Kota',88,135],['Stasiun',130,134],['Sungai',151,70],['Air Terjun',-84,50],['Kantor Polisi',189,32],['Balai Kota',189,70],['Pemadam Kebakaran',189,108]]){let[u,v]=KE_PETA(x,z);v=Math.min(1550,v);g.lineWidth=9;g.strokeStyle='#111';g.strokeText(n,u,v);g.fillStyle='#fff';g.fillText(n,u,v)}
+// Label lokasi: font bulat-tebal, panel hijau-krem, dan penempatan otomatis
+// agar tulisan tidak saling bertumpuk atau keluar dari batas denah.
+g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+g.font='800 34px Trebuchet MS, Arial Rounded MT Bold, system-ui, sans-serif';
+const LABEL_PETA=[
+['Rumahku',-42,-32],['Sekolah',42,-34],['Parkir Sekolah',60,-10],['Pos Satpam',29,-3],['Lapangan',50,32],['Kolam',-15,12],['Ayunan',16,-12],['Seluncur',-18,-10],['Warung',-44,14],['Klinik',-24,111],['Parkir',-6,128],['Pasar',22,110],['Toko',23,90],['Halte',-30,63],['Halte',18,63],['Halte',-25,150],['Halte',20,150],['Halte Sekolah',39,12],['Perumahan',0,160],['Pusat Kota',120,0],['Taman Pusat',120,70],['Pasar Kota',88,135],['Stasiun',130,134],['Sungai',151,70],['Air Terjun',-84,50],
+['Kantor Polisi',189,32],['Balai Kota',189,70],['Pemadam Kebakaran',189,108]
+];
+const kotakLabel=[];
+for(const[n,x,z]of LABEL_PETA){
+ const[a,b]=KE_PETA(x,z),w=Math.min(410,g.measureText(n).width+30),h=54;
+ const opsi=[[0,-48],[0,48],[-w/2-18,0],[w/2+18,0],[-w/2-10,-62],[w/2+10,-62],[-w/2-10,62],[w/2+10,62],[0,-94],[0,94],[-w/2-18,-112],[w/2+18,112]];
+ let pilih=null,skor=Infinity;
+ for(const[dx,dy]of opsi){const cx=Math.max(w/2+8,Math.min(1592-w/2,a+dx)),cy=Math.max(h/2+8,Math.min(1592-h/2,b+dy));const r={l:cx-w/2,t:cy-h/2,r:cx+w/2,b:cy+h/2};let tabrakan=kotakLabel.some(o=>r.l<o.r+8&&r.r>o.l-8&&r.t<o.b+8&&r.b>o.t-8);const s=Math.hypot(cx-a,cy-b)+(tabrakan?100000:0);if(s<skor){skor=s;pilih=r}if(!tabrakan)break}
+ const r=pilih;kotakLabel.push(r);
+ if(Math.hypot((r.l+r.r)/2-a,(r.t+r.b)/2-b)>42){g.strokeStyle='rgba(31,77,54,.8)';g.lineWidth=5;g.beginPath();g.moveTo(a,b);g.lineTo((r.l+r.r)/2,(r.t+r.b)/2);g.stroke()}
+ g.fillStyle='rgba(24,67,46,.94)';g.strokeStyle='#f1dfad';g.lineWidth=4;g.beginPath();g.roundRect(r.l,r.t,w,h,17);g.fill();g.stroke();
+ g.fillStyle='#fff7dc';g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=3;g.fillText(n,(r.l+r.r)/2,(r.t+r.b)/2, w-16);g.shadowBlur=0;
+}
 const [px,pz]=area=='taman'?[pos.x,pos.z]:area=='rumah'?[-42,-29]:[42,-29];let[u,v]=KE_PETA(px,pz);u=Math.max(40,Math.min(1560,u));v=Math.max(90,Math.min(1550,v));
 g.lineWidth=5;g.strokeStyle='#5c0f0f';g.fillStyle='#e8342c';g.beginPath();g.moveTo(u,v);g.bezierCurveTo(u-6,v-16,u-27,v-30,u-27,v-48);g.arc(u,v-48,27,Math.PI,0);g.bezierCurveTo(u+27,v-30,u+6,v-16,u,v);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(u,v-48,10,0,7);g.fill();
 g.textAlign='center';g.font='900 32px sans-serif';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#111';g.strokeText('KAMU',u,v+34);g.fillText('KAMU',u,v+34);
