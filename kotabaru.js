@@ -16,7 +16,7 @@ B(1.6,2.6,.12,0x6b4226,x,1.3,zf);for(const s of[-1,1])B(w/2-2,1.6,.1,0x9fd4ee,x+
 B(118,.1,194,0xbdbab2,125,.01,60);for(let z=-36;z<156;z+=6)B(116,.01,.08,0xa3a099,125,.065,z);
 const jalan=(x0,x1,z0,z1)=>{return;const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2,h=w>d;B(w,.04,d,0x45484f,x,.06,z);for(let i=(h?x0:z0)+2;i<(h?x1:z1);i+=4)B(h?2:.2,.01,h?.2:2,0xffffff,h?i:x,.09,h?z:i);for(const s of[-1,1])B(h?w:.5,.16,h?.5:d,0xd9d6cf,h?x:x+s*(w/2+.25),.08,h?z+s*(d/2+.25):z)};
 jalan(52,76,68,76);jalan(76,164,16,24);jalan(76,164,116,124);jalan(76,84,24,116);jalan(156,164,24,116);
-for(const[x,z]of[[160,70],[120,20],[120,120]])for(let i=-3;i<=3;i+=1.2)x==120?B(4,.02,.6,0xffffff,x,.1,z+i):B(.6,.02,4,0xffffff,x+i,.1,z);
+
 // pusat kota (utara) dan pertokoan (timur taman tetap terbuka)
 const W=[0xd9b46c,0xc7624a,0x5f9ea0,0xe8dcc0,0xb5573f,0x8fb0c4];
 [['HOTEL',17],['PERKANTORAN',24],['MINIMARKET',9],['RESTORAN',11],['PUSAT BISNIS',27],['TOKO BUKU',13],['BANK',15]].forEach(([n,t],i)=>gedung(80+i*13.5,4,11,11,t,W[i%6],n,1));
@@ -69,8 +69,8 @@ const mesin=(x,z)=>{B(1.2,2.2,.9,0xd62828,x,1.1,z,true);B(.9,1.1,.06,0x9fd4ee,x,
 for(let i=0;i<4;i++)titik(80+i*7,132.5,2.6,['🍎 Beli di kios buah','🍞 Beli roti di kios','🍌 Beli pisang','🧃 Beli jus'][i],H.toko);
 titik(107,11,3,'🏪 Belanja di Minimarket',H.mini);titik(120,77,4,'⛲ Lempar harapan',()=>H.pesan('Harapanku: aku mau menjalankan kewajiban sebelum meminta hak.'));
 titik(130,127,4,'🚆 Jadwal kereta',()=>H.pesan('Kereta berikutnya tiba sekitar '+Math.max(1,Math.ceil((40-jam%40)))+' detik lagi.'));
-halang.push(new T.Box3(new T.Vector3(84.6,0,26.7),new T.Vector3(87.4,3,27.3)));titik(86,28.5,3,'🗺️ Papan informasi',()=>window.PAPAN_INFO());
-B(.9,1.1,.9,0x2f9e44,115,.55,40,true);titik(115,41.5,2.2,'🗑️ Buang sampah',()=>H.pesan('Bagus! Menjaga kebersihan adalah kewajiban kita.'));
+halang.push(new T.Box3(new T.Vector3(96.6,0,64.7),new T.Vector3(99.4,3,65.3)));titik(98,66.6,2.6,'🗺️ Papan informasi',()=>window.PAPAN_INFO());
+halang.push(new T.Box3(new T.Vector3(114.5,0,39.55),new T.Vector3(116.7,2.4,40.45)));titik(115,41.5,2.2,'🗑️ Buang sampah',()=>H.pesan('Bagus! Menjaga kebersihan adalah kewajiban kita.'));
 // pedagang
 ['Buah segar, Nak! Bayar dulu baru dimakan.','Antre yang tertib ya, itu kewajiban pembeli.'].forEach((u,i)=>{const g=new T.Group(),b=new T.Group();g.add(b);b.scale.setScalar(AVATAR3D(null,b,[58,59][i],T.Group));g.position.set(80+i*14,0,128);root.add(g);titik(80+i*14,126.5,2,'💬 Sapa pedagang',()=>H.pesan(u))});
 for(const[,a]of kaw){const g=new T.BufferGeometry();['position','normal','color'].forEach((n,i)=>g.setAttribute(n,new T.Float32BufferAttribute(a[i],3)));g.computeBoundingSphere();root.add(new T.Mesh(g,badan))}

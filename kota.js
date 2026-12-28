@@ -10,7 +10,7 @@ B(132,.1,108,0x8fce6a,0,-.04,110);
 for(const [w,d,x,z] of [[112,8,0,72],[112,8,0,140],[8,68,52,106],[8,68,-52,106]]){const hr=w>d;if(0)for(let i=-(hr?w:d)/2+4;i<(hr?w:d)/2-3;i+=6)B(hr?3:.25,.02,hr?.25:3,0xffffff,x+(hr?i:0),.07,z+(hr?0:i))}
 
 for(const [x,z] of [[-4.15,77],[4.15,135]]){B(.2,2.4,.2,0x343a40,x,1.2,z);B(1.2,1.2,.15,0x1c7ed6,x,2.8,z);B(.7,.2,.2,0xffffff,x,2.8,z)}
-for(let i=-3;i<=3;i++)B(2.6,.02,.6,0xffffff,-8,.09,72+i*1.1);
+
 const R3=window.THREE,bulat3=(r,h,w,x,y,z,p=G,rb=r)=>{const m=new R3.Mesh(new R3.CylinderGeometry(r,rb,h,12),new R3.MeshLambertMaterial({color:w}));m.position.set(x,y,z);p.add(m);return m};
 bulat3(.34,2.2,0x3f87ad,-5.5,1.1,64.7);for(const y of[.35,1.9])bulat3(.36,.08,0xffffff,-5.5,y,64.7);bulat3(.09,3.6,0xc9ced4,-5.5,4,64.7);bulat3(.18,.2,0x3f87ad,-5.5,5.9,64.7);
 B(2.4,.1,.1,0x868e96,-6.3,5.4,64.7);B(.1,.4,.1,0x868e96,-7.1,5.2,64.7);B(.6,1.6,.4,0x55565c,-7.1,4.2,64.7);
@@ -20,15 +20,14 @@ const lampu={color:{setHex:h=>sinyal.forEach(([m,w])=>m.material.color.setHex(w=
 const TR=[[-56,26.4,65,68],[32.8,56,65,68],[-56,56,144,147],[56,59,65,147],[-59,-56,65,147],[-48,-4,76,79],[4,48,76,79],[-48,-4,133,136],[4,48,133,136],[-7,-4,79,133],[4,7,79,133],[-48,-45,79,133],[45,48,79,133],[23.4,26.4,1.3,65],[32.8,35.8,7.7,65],[32.8,47.7,7.7,9.5]];
 const JL=[[-56,56,68,76],[-56,56,136,144],[48,56,76,136],[-56,-48,76,136],[-4,4,76,136],[26.4,32.8,1.3,68],[32.8,47.7,1.3,7.7],[56,76,68,76],[76,164,16,24],[76,164,116,124],[76,84,24,116],[156,164,24,116]];
 for(const[x0,x1,z0,z1]of JL)for(let i=TR.length;i--;){const[a,b,d,e]=TR[i],u=Math.max(a,x0),v=Math.min(b,x1),s=Math.max(d,z0),t=Math.min(e,z1);if(v-u<.01||t-s<.01)continue;
-TR.splice(i,1,...[[a,u,d,e],[v,b,d,e],[u,v,d,s],[u,v,t,e]].filter(r=>r[1]-r[0]>.01&&r[3]-r[2]>.01));
-if(x1-x0>z1-z0)for(let z=s+.5;z<t-.4;z+=1.1)B(v-u,.02,.6,0xffffff,(u+v)/2,.12,z+.2);else for(let x=u+.5;x<v-.4;x+=1.1)B(.6,.02,t-s,0xffffff,x+.2,.12,(s+t)/2)}
+TR.splice(i,1,...[[a,u,d,e],[v,b,d,e],[u,v,d,s],[u,v,t,e]].filter(r=>r[1]-r[0]>.01&&r[3]-r[2]>.01));}
 for(const[a,b,d,e]of TR){B(b-a,.18,e-d,0xced4da,(a+b)/2,.09,(d+e)/2);const h=b-a>e-d;for(let i=(h?a:d)+2;i<(h?b:e);i+=2)B(h?.08:b-a,.01,h?e-d:.08,0xadb5bd,h?i:(a+b)/2,.19,h?(d+e)/2:i)}
 // indeks petak 8 m: hasil sama dengan menelusuri seluruh TR, jauh lebih cepat
 const PT=new Map();for(const r of TR)for(let i=Math.floor(r[0]/8);i<=Math.floor(r[1]/8);i++)for(let j=Math.floor(r[2]/8);j<=Math.floor(r[3]/8);j++){const k=i*1000+j;(PT.get(k)||PT.set(k,[]).get(k)).push(r)}
 const trotoar=(x,z)=>{const c=PT.get(Math.floor(x/8)*1000+Math.floor(z/8));if(c)for(const r of c)if(x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3])return .18;return 0};window.TROTOAR=trotoar;window.TR=TR;
 // jalan ke sekolah
 for(const [w,d,x,z] of [[6.4,66.6,29.6,34.7],[21.4,6.4,37,4.5]])0;
-for(const z of[23])for(let i=-2;i<=2;i++)B(.55,.02,2.2,0xffffff,29.6+i*1.2,.12,z);
+
 // rumah warga, pertokoan, pasar, terminal, pohon
 let noRumah=0;const rumah=(x,z)=>{const depan=z>100?-1:1,r=c.RMH.padat(c.RMH.rumah(x,z,depan<0?Math.PI:0,[7,2,9,0,12,5,10][noRumah++%7],9));r.userData.bebas=1;G.add(r);halang.push(new T.Box3(new T.Vector3(x-4.6,0,z-3.8),new T.Vector3(x+4.6,4,z+3.8)))};
 rumah(-42,60,0xffe8cc);
@@ -117,7 +116,7 @@ const siswa=[0,1].flatMap(n=>[0,1,2].map(i=>{const g=warga(i+n,...titikTunggu(n,
 const jalanKe=(o,x,z,dt)=>{const p=o.g.position,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz),l=Math.min(d,2.6*dt);if(d>.05){p.x+=dx/d*l;p.z+=dz/d*l;o.g.rotation.y=Math.atan2(dx,dz)}if(window.DEKAT?.(p)??true)o.g.kaki.forEach((k,j)=>k.rotation.x=d>.05?Math.sin(waktu*9+j*3.14)*.6:0);return d<.3};
 const pintu=()=>{const[x,z,a]=titik(bis.s,bis.r);return[x+Math.cos(a)*2,z-Math.sin(a)*2,a]};
 let giliran=0;
-const REM=7,ZB=[{x:-8,z:72,hx:1.6,hz:4.2,lampu:1},...[16,34,50].map(z=>({x:29.6,z,hx:3.6,hz:1.7}))],SP=[{x:0,z:72,hx:5.5,hz:4.5},{x:0,z:140,hx:5,hz:5}];
+const REM=7,ZB=[{x:-6,z:72,hx:1.6,hz:4.2,lampu:1},...[16,34,50].map(z=>({x:29.6,z,hx:3.6,hz:1.7}))],SP=[{x:0,z:72,hx:5.5,hz:4.5},{x:0,z:140,hx:5,hz:5}];
 const masukKe=(r,Z)=>{const L=panjang(r),out=[];let dlm=true;for(let q_=0;q_<L+.2;q_+=.2){const[x,z]=titik(q_,r),d=Math.abs(x-Z.x)<Z.hx&&Math.abs(z-Z.z)<Z.hz;if(d&&!dlm)out.push(q_%L);dlm=d}return out};
 for(const r of new Set([R0,R1,R2,...V.map(v=>v.r)])){r.zb=ZB.flatMap(Z=>masukKe(r,Z).map(s=>({s,Z})));r.sp=SP.flatMap(Z=>masukKe(r,Z).map(s=>({s,Z})))}
 const aman=Z=>V.every(v=>v.m!='jalan'||v.r.zb.every(e=>{if(e.Z!==Z)return true;const L=panjang(v.r),d=((e.s-v.s)%L+L*1.5)%L-L/2,kc=v.kc||0;return d<-v.p/2-3||(kc<.3?d>v.p/2+.8||d<-v.p/2-1:d>v.p/2+kc*kc/(2*REM)+2.5)}));

@@ -177,7 +177,7 @@ const jk2=new T.Group();jk2.position.set(15,1.15,11);sc.add(jk2);jk2.userData.ge
 // pohon cemara, palem, dan bunga berkelopak
 [[-56,-8],[-52,6],[55,-12],[58,8],[-24,42],[10,-44]].forEach(([x,z])=>RMH.pohon(x,z,1));
 [[-60,30],[60,30],[20,44]].forEach(([x,z])=>RMH.pohon(x,z,2,1.2));
-{const o=new T.Group();o.userData.bebas=1;sc.add(o);for(let i=0;i<22;i++)RMH.bunga(-24+i*2.3,i%2?17.5:-17.5,i,o);for(let i=0;i<36;i++)RMH.bunga(-54+i*3.1,i%2?26:-25.4,i+3,o);for(let i=0;i<6;i++)RMH.bunga(5.6+i,14,i,o);RMH.padat(o)}
+{const o=new T.Group();o.userData.bebas=1;o.userData.tembus=1;sc.add(o);for(let i=0;i<22;i++)RMH.bunga(-24+i*2.3,i%2?17.5:-17.5,i,o);for(let i=0;i<36;i++)RMH.bunga(-54+i*3.1,i%2?26:-25.4,i+3,o);for(let i=0;i<6;i++)RMH.bunga(5.6+i,14,i,o);RMH.padat(o)}
 // tiang bendera & jam sekolah, cerobong rumah, klinik, bengkel, gerobak
 tabung(.1,.1,9,0xadb5bd,52,4.5,-27);kotak(2.2,.7,.06,0xe03131,53.2,8.6,-27);kotak(2.2,.7,.06,0xffffff,53.2,7.9,-27);
 
