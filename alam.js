@@ -58,7 +58,7 @@ for(let x=-108.6;x<-93.2;x+=1.1){const y=lengkung(x);for(const z of[-1.6,0,1.6])
 for(const z of[47.4,52.6]){balok(1.05,.7,.45,1,x,y,z);balok(1.15,.16,.16,0x9a6236,x,y+1.35,z);balok(.18,1.1,.18,0x8a5530,x,y+.85,z)}}
 for(const z of[47.4,52.6]){for(const x of[-109,-101,-93])balok(.7,2,.7,1,x,lengkung(x)+.6,z);padat(-101,z,16,.3)}
 window.AIR=(x,z)=>x<-80&&x>-140&&!(Math.abs(z-166)<2.2)&&!(Math.abs(z-50)<2.4&&x>-110&&x<-92)&&dekatAir(x,z);
-let tl=0;const gerak=ms=>{if(!G.parent)return;requestAnimationFrame(gerak);const p=window.CEK?.posisi();G.visible=!p||p.x>-180;if(!G.visible||ms-tl<(p&&p.x>-20?250:66))return;tl=ms;const t=ms/1000;
+let tl=0;const gerak=ms=>{if(!G.parent)return;requestAnimationFrame(gerak);const p=window.CEK?.posisi();G.visible=!p||p.x>-180;if(!G.visible||ms-tl<(p&&p.x>-20?400:125))return;tl=ms;const t=ms/1000;
 for(const a of air){const P=a.g.attributes.position,C=a.g.attributes.color;for(let i=0;i<P.count;i++){const x=a.asal[i*3],y=a.asal[i*3+1],z=a.asal[i*3+2],w=Math.sin(t*3+x*.9+z*.7+(a.tegak?y:0))*.14;P.setXYZ(i,x+(a.tegak?w*2:0),y+(a.tegak?0:w),z)}
 a.I.forEach(([i,j,n],f)=>{let c=a.tegak?[0x45c6c4,0x6fd8d2,0x2fb5bd][i%3]:W[n>.86?4:n>.55?2:n>.25?1:3];if(a.tegak&&((j-Math.floor(t*9)+i*3)%7+7)%7<2)c=n>.5?0xf2fdff:0xa9e8ea;else if(!a.tegak&&Math.sin(t*2.5-i*.9+n*20)>.975)c=0xbdeeee;
 if(a.busa){const k=f*9;if(Math.hypot(a.asal[k]-a.busa[0],a.asal[k+2]-a.busa[1])<6&&n>.35)c=0xeafcfc}K.setHex(c);for(let k=0;k<3;k++)C.setXYZ(f*3+k,K.r,K.g,K.b)});P.needsUpdate=C.needsUpdate=true}};requestAnimationFrame(gerak)},700);

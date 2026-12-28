@@ -3,7 +3,11 @@ window.KAWASAN=({T,root,B,bentuk,halang,BANGKU})=>{
 const PUTIH=0xeef0f2,BIRU=0x2b5c9e,MERAH=0xc93a2e,KREM=0xe6d7b8,GENTENG=0xc4622d,KACA=0x3f6079,ABU=0x9aa0a6,HITAM=0x23262b,HIJAU=0x7fae4c,KAYU=0x8a5a33;
 const tulis=(t,bg,fg,w,x,y,z)=>{const c=document.createElement('canvas');c.width=512;c.height=80;const q=c.getContext('2d');q.fillStyle=bg;q.fillRect(0,0,512,80);q.fillStyle=fg;q.font='bold 46px sans-serif';q.textAlign='center';q.fillText(t,256,56,490);const m=new T.Mesh(new T.PlaneGeometry(w,w*80/512),new T.MeshBasicMaterial({map:new T.CanvasTexture(c)}));m.position.set(x,y,z);m.rotation.y=-Math.PI/2;root.add(m)};
 const jendela=(x,y,z,n,jarak,bingkai=0xffffff)=>{for(let i=0;i<n;i++){const q=z+(i-(n-1)/2)*jarak;B(.12,2,1.8,bingkai,x,y,q);B(.16,1.7,1.5,KACA,x,y,q);B(.2,1.7,.1,bingkai,x,y,q);B(.2,.1,1.5,bingkai,x,y+.2,q)}};
-const pohon=(x,z)=>{B(.45,2.2,.45,KAYU,x,1.1,z,true);bentuk('p',1.5,1.2,1.5,0x4e8c3a,x,2.8,z);bentuk('p',1.2,1.1,1.2,HIJAU,x,3.8,z);bentuk('p',.8,.8,.8,0x9ccc5f,x,4.6,z);bentuk('s',.9,.2,.9,0x8d7a5c,x,.15,z)};
+const padat_=(x,z,r)=>halang.push(new T.Box3(new T.Vector3(x-r,0,z-r),new T.Vector3(x+r,2.4,z+r)));
+// pohon: bak tanam batu + tanah + rumput, batang bulat berakar, tajuk rimbun menyatu
+const pohon=(x,z)=>{bentuk('s',1.05,.28,1.05,0xd6d2c8,x,.14,z);bentuk('s',.88,.06,.88,0x5a3a24,x,.3,z);for(let i=0;i<6;i++)bentuk('p',.17,.13,.17,HIJAU,x+Math.cos(i*1.047)*.62,.37,z+Math.sin(i*1.047)*.62);
+bentuk('c',.45,.6,.45,KAYU,x,.6,z);bentuk('s',.23,2.4,.23,KAYU,x,1.5,z);padat_(x,z,.23);
+bentuk('p',1.45,1.25,1.45,0x4e9a38,x,3.45,z);for(const[a,b]of[[.85,0],[-.85,0],[0,.85],[0,-.85]])bentuk('p',.95,.85,.95,a?0x3f8530:0x5aa640,x+a,3.05,z+b);bentuk('p',1.05,.95,1.05,0x76bd4c,x,4.35,z)};
 const semak=(x,z)=>{bentuk('p',.55,.55,.55,0x4e8c3a,x,.45,z);bentuk('p',.38,.38,.38,0x9ccc5f,x-.35,.6,z+.25);bentuk('p',.35,.35,.35,HIJAU,x-.3,.4,z-.4)};
 const lampu=(x,z)=>{B(.18,4.6,.18,0x5b6068,x,2.3,z,true);B(.8,.14,.14,0x5b6068,x-.35,4.6,z);B(.5,.22,.4,0xfff1b8,x-.75,4.5,z)};
 const bendera=(x,z)=>{B(1,.4,1,0xd6d2c8,x,.2,z,true);B(.16,8,.16,0xdde1e4,x,4,z);B(.06,.7,2,0xd32f2f,x,7.6,z+1.05);B(.06,.7,2,0xffffff,x,6.9,z+1.05)};
@@ -63,7 +67,9 @@ B(4.4,6,4.4,MERAH,191,13.5,114);B(5,.4,5,PUTIH,191,16.5,114);for(const a of[-1.9
 for(const z of[101,105])B(2,.7,2,0xc8ccd0,190,11,z);
 
 window.PETUGAS?.({T,root,halang});
-B(.6,1,.6,0xe03131,169,.5,93,true);bentuk('p',.4,.3,.4,0xe03131,169,1.15,93);
+// hidran pemadam: kaki, badan bulat, kerah, kubah, mur, dua mulut samping + satu depan bertutup kuning
+{const x=169,z=93,M=0xd62828,G_=0x9d1c1c,K=0xf2c037;bentuk('s',.42,.14,.42,0x8d949c,x,.07,z);bentuk('s',.34,.14,.34,G_,x,.21,z);bentuk('s',.24,.72,.24,M,x,.64,z);bentuk('s',.32,.1,.32,G_,x,1.03,z);bentuk('p',.27,.24,.27,M,x,1.12,z);B(.13,.14,.13,K,x,1.39,z);
+B(.22,.22,.72,M,x,.74,z);for(const s of[-.41,.41])B(.28,.28,.11,K,x,.74,z+s);B(.2,.26,.26,M,x-.27,.66,z);B(.1,.32,.32,K,x-.41,.66,z);padat_(x,z,.42)}
 // hiasan pemisah & tepi jalan
 for(const z of[51,89]){pohon(175,z);pohon(184,z);pohon(191,z);bangku(170,z);semak(172.5,z-.8);semak(172.5,z+.8)}
 for(const z of[15,50,90,125])lampu(168.3,z);B(.8,1.2,.8,0x6c757d,169,.6,57,true);
