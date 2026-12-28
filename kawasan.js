@@ -23,7 +23,7 @@ K(1.5,.25,1.5,0,.12,0);K(1.1,.95,1.1,0,.72,0);K(1.35,.18,1.35,0,1.28,0);C(.4,.55
 const g=new T.BufferGeometry();[['position',P,3],['normal',N,3],['uv',U,2]].forEach(([n,a,k])=>g.setAttribute(n,new T.Float32BufferAttribute(a,k)));const m=new T.Mesh(g,batu);m.position.set(x,0,z);root.add(m);B(.06,.32,.7,0x8a6a2a,x-.57,.78,z);halang.push(new T.Box3(new T.Vector3(x-.75,0,z-.75),new T.Vector3(x+.75,3.3,z+.75)))};
 const bunga=(x,z)=>{B(2,.3,4.8,0x5a3a24,x,.2,z,true);for(const d of[-1.1,1.1])B(.2,.55,5.2,0xc99a63,x+d,.28,z);for(const d of[-2.5,2.5])B(2.4,.55,.2,0xc99a63,x,.28,z+d);for(let i=0;i<10;i++){const q=x+(i%2?.5:-.5),r=z-2+i*.44,c=[0xff4f8b,0xffd43b,0xffffff,0xff6b1a][i%4];B(.07,.55,.07,0x2f7d32,q,.6,r);bentuk('p',.25,.1,.25,0x4caf50,q,.55,r);bentuk('p',.3,.18,.3,c,q,.95,r);bentuk('p',.1,.14,.1,0xffc107,q,1.08,r)}};
 // alas & pagar belakang
-B(37,.16,132,0xced4da,182.5,.08,70);for(let z=6;z<=136;z+=4)B(3,.01,.08,0xadb5bd,165.5,.165,z);B(.08,.01,132,0xadb5bd,167,.165,70);B(5,.04,132,HIJAU,197.5,.18,70);for(let z=16;z<=124;z+=9)pohon(198,z);
+for(let z=16;z<=124;z+=9)pohon(198,z);
 // ---- KANTOR POLISI (utara) ----
 B(12,9,24,PUTIH,189,4.5,32,true);B(13,10.6,7,BIRU,188.5,5.3,32,true);
 for(const y of[4.6,9.1]){B(12.5,.6,24.5,BIRU,189,y,32)}B(13.4,.5,7.4,ABU,188.5,10.85,32);B(11,.2,7,ABU,189,9.45,23);B(11,.2,7,ABU,189,9.45,41);
@@ -41,7 +41,7 @@ B(.9,2,.08,0x1d3f6e,171.6,1.35,37.18);B(.1,.1,.08,0xf2c037,171.3,1.35,37.12);
 B(3.3,.22,3.5,PUTIH,171,3.15,38.8);B(4,.24,4.2,BIRU,171,3.37,38.8);B(3.2,.24,3.4,BIRU,171,3.6,38.8);B(.3,.3,.3,0xe03131,171,3.86,38.8);
 B(.12,.75,3,PUTIH,169.1,3.55,38.8);tulis('POS JAGA','#ffffff','#1d3f7a',3,169.02,3.55,38.8);
 bendera(171,19);
-B(2,.4,.6,PUTIH,172,.9,25);B(.6,.7,.4,BIRU,172.2,1,25);for(const a of[-.8,.8])B(.7,.7,.25,HITAM,172+a,.4,25);
+
 for(const z of[27,37])for(let i=0;i<3;i++)semak(181.3,z+(z<32?-i:i)*1.3);
 // ---- BALAI KOTA (tengah) ----
 B(12,10,28,KREM,189,5,70,true);B(13,.6,29,0xf4ecd8,189,10.2,70);B(12.6,.4,28.6,0xf4ecd8,189,5.2,70);

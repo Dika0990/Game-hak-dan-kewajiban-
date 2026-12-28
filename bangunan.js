@@ -131,7 +131,7 @@ for(const a of[-7,-5.4,-3.8,3.8,5.4,7]){P3(new R.IcosahedronGeometry(.6,0),0x6fa
 return padat(g)}
 const DAUN=[0x6cc04a,0x4fa83d,0x8bd04f];
 function pohon(x,z,jenis=0,s=1,induk=sc){if(DIJALAN(x,z))return new T.Group();
-if(induk===sc&&Math.abs(x)<100&&z<52){if(Math.abs(x+30)<4.2)x=x<-30?-34.2:-25.8;if(x>23.5&&x<35.8)x=x<29.6?23.5:35.8;const a=Math.abs(z);if(a<5)z=z<0?-5.5:5.5;else if(a>18&&a<28)z=Math.sign(z)*17.5}const o=new T.Group();o.position.set(x,0,z);o.scale.setScalar(s);induk.add(o);
+if(induk===sc&&Math.abs(x)<100&&z<52){if(Math.abs(x+30)<4.2)x=x<-30?-34.2:-25.8;if(x>23.5&&x<35.8)x=x<29.6?23.5:35.8;const a=Math.abs(z);if(a<5)z=z<0?-5.5:5.5;else if(a>18&&a<28)z=Math.sign(z)*17.5}if(induk===sc&&window.REL_Z&&x>-150&&x<264&&Math.abs(z-REL_Z(x))<5)return;const o=new T.Group();o.position.set(x,0,z);o.scale.setScalar(s);induk.add(o);
 const batang=(a,b,h,X,Y,Z,rz)=>{const q=P3(new R.CylinderGeometry(a,b,h,6),0x8a5a33,X,Y,Z,o);q.rotation.z=rz||0};
 const K=(w,h,d,c,a,b,e)=>P3(new R.BoxGeometry(w,h,d),c,a,b,e,o);
 if(jenis==1){batang(.25,.4,2.4,0,1.2,0);[0,1,2,3].forEach(i=>P3(new R.ConeGeometry(2-i*.4,1.6,6),i%2?0x4f8a52:0x3f7446,0,2.8+i*.85,0,o))}

@@ -100,8 +100,9 @@ window.REL_Y=x=>2.2*Math.max(0,Math.min(1,(-61-x)/22));
 window.LEWAT=(x,z,r)=>(x>-150&&x<264&&Math.abs(z-REL_Z(x))<r+4)||[[-55,190],[20,196],[100,192],[180,194],[240,198],[270,208]].some(p=>Math.hypot(x-p[0],z-p[1])<r+8);
 setInterval(()=>{const G=window.SCN?.userData.alam,T=window.THREE;if(!G||G.userData.rel)return;G.userData.rel=1;
 const M={},B=(w,h,d,c,x,y,z,ry=0)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M[c]||(M[c]=new T.MeshLambertMaterial({color:c,flatShading:true})));m.position.set(x,y,z);m.rotation.y=ry;G.add(m);return m};
-for(let x=-148;x<262;x+=2){const z=REL_Z(x+1),ry=-Math.atan2(REL_Z(x+2)-REL_Z(x),2),L=2/Math.cos(ry)+.1,p=REL_Y(x),n=REL_Y(x+2),Y=(p+n)/2,rz=Math.atan2(n-p,2);B(L,.08,4,0x8a7b6a,x+1,.1+Y,z,ry).rotation.z=rz;B(.5,.1,3.4,0x6b4a2e,x+1,.18+Y,z,ry).rotation.z=rz;for(const s of[-1,1]){B(L,.14,.2,0x9aa0a8,x+1,.28+Y,z+s,ry).rotation.z=rz;
+const n0=G.children.length;for(let x=-148;x<262;x+=2){const z=REL_Z(x+1),ry=-Math.atan2(REL_Z(x+2)-REL_Z(x),2),L=2/Math.cos(ry)+.1,p=REL_Y(x),n=REL_Y(x+2),Y=(p+n)/2,rz=Math.atan2(n-p,2);B(L,.08,4,0x8a7b6a,x+1,.1+Y,z,ry).rotation.z=rz;B(.5,.1,3.4,0x6b4a2e,x+1,.18+Y,z,ry).rotation.z=rz;for(const s of[-1,1]){B(L,.14,.2,0x9aa0a8,x+1,.28+Y,z+s,ry).rotation.z=rz;
 if(Y>.1){B(L,.35,.3,0x8a5530,x+1,Y-.1,z+s*2.15).rotation.z=rz;B(L,.12,.14,0x9a6236,x+1,Y+1.15,z+s*2.15).rotation.z=rz;B(.18,1.1,.18,0x8a5530,x+1,Y+.6,z+s*2.15)}}}
+window.PB.lebur(G,n0);window.PB.pagar(T,G);
 {const H=2.2,Z=166,Q=(c)=>new T.MeshLambertMaterial({color:c,flatShading:true,side:T.DoubleSide}),add=(g,c,x,y,z)=>{const o=new T.Mesh(g,Q(c));o.position.set(x,y,z);G.add(o);return o};
 for(let x=-132;x<-103;x+=3.6)B(3.6,H,4.4,x%2?0x9a968c:0xaaa59a,x+1.8,H/2,Z);
 for(let x=-75;x<-63;x+=4)B(1,REL_Y(x+.5),3.6,0xaeb0ad,x,REL_Y(x+.5)/2,Z);
