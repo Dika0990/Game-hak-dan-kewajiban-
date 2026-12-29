@@ -96,6 +96,20 @@ jobs:
           }
           EOF
 
+      - name: Pasang ikon aplikasi
+        run: |
+          [ -f logo.png ] || { echo "logo.png belum ada, pakai ikon bawaan"; exit 0; }
+          res=apk-project/android/app/src/main/res
+          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read name icon full <<< "$d"
+            dir=$res/mipmap-$name
+            convert logo.png -resize ${icon}x${icon} $dir/ic_launcher.png
+            convert logo.png -resize ${icon}x${icon} $dir/ic_launcher_round.png
+            inner=$((full * 2 / 3))
+            convert logo.png -resize ${inner}x${inner} -background "#12301c" -gravity center -extent ${full}x${full} $dir/ic_launcher_foreground.png
+          done
+          sed -i 's/#[0-9A-Fa-f]\{6\}/#12301c/' $res/values/ic_launcher_background.xml
+
       - name: Build APK
         working-directory: apk-project/android
         run: |
