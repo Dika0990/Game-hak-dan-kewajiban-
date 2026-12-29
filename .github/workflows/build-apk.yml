@@ -8,7 +8,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -69,6 +69,33 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Layar mendatar dan layar penuh
+        working-directory: apk-project/android
+        run: |
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' app/src/main/AndroidManifest.xml
+          sed -i 's/versionName "1.0"/versionName "1.0.0"/' app/build.gradle
+          cat > app/src/main/java/com/petualangan/hakdankewajiban/MainActivity.java <<'EOF'
+          package com.petualangan.hakdankewajiban;
+
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (!hasFocus) return;
+                  WindowInsetsControllerCompat c =
+                      WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  c.setSystemBarsBehavior(
+                      WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                  c.hide(WindowInsetsCompat.Type.systemBars());
+              }
+          }
+          EOF
+
       - name: Build APK
         working-directory: apk-project/android
         run: |
@@ -82,3 +109,12 @@ jobs:
           path: apk-project/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Terbitkan APK di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp apk-project/android/app/build/outputs/apk/debug/app-debug.apk HakDanKewajiban.apk
+          gh release create "apk-${{ github.run_number }}" HakDanKewajiban.apk \
+            --title "APK versi ${{ github.run_number }}" \
+            --notes "Unduh HakDanKewajiban.apk lalu pasang di HP Android."
