@@ -99,6 +99,7 @@ jobs:
       - name: Pasang ikon aplikasi
         run: |
           [ -f logo.png ] || { echo "logo.png belum ada, pakai ikon bawaan"; exit 0; }
+          command -v convert || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
           res=apk-project/android/app/src/main/res
           for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
             IFS=: read name icon full <<< "$d"
