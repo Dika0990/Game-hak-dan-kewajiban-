@@ -1,4 +1,4 @@
-// Versi 1.1.0 — pelajaran harian: 2 sesi, 30 koin per sesi
+// Versi 1.2.1 — pelajaran harian: 2 sesi, 30 koin per sesi
 window.PELAJARAN=(()=>{
 // format: soal|benar|salah|salah
 const PG=`Hak siswa di sekolah adalah|mendapat pelajaran|membolos|mengganggu teman
@@ -86,4 +86,4 @@ function buka(el,selesai){const s=status();if(s.tolak)return s.tolak;if(el.query
   tombol(kartu('<h3>🎉 Pelajaran selesai!</h3><p>Kamu mendapat +30 koin.</p>'),'Oke',()=>d.remove())};
  if(bacaan&&!s.i){const k=kartu(`<small>Sesi siang · Bacalah dengan teliti</small><h3 style="margin:6px 0">📖 ${bacaan[0]}</h3><p>${bacaan[1]}</p>`);tombol(k,'Saya sudah membaca',()=>tanya(0),8000);tombol(k,'↩️ Keluar',()=>d.remove())}else tanya(s.i)}
 return{status,buka,PG,CR}})();
-document.addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('beforeend','<small style="position:fixed;right:6px;bottom:2px;opacity:.6;z-index:1;pointer-events:none">v1.1.0</small>'));
+document.addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('beforeend','<small style="position:fixed;right:6px;bottom:2px;opacity:.6;z-index:1;pointer-events:none">v1.2.1</small>'));
