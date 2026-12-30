@@ -25,16 +25,17 @@ B(.14,6,.14,0xd0d4da,49,3,-16,true);B(1.6,.55,.05,0xd62828,49.85,5.6,-16);B(1.6,
 for(let x=39;x<=45;x+=1.2)B(.6,.02,3,0xffffff,x,.13,4.5);
 for(const x of[33,49]){B(.14,2.4,.14,0x8d949c,x,1.2,8.4,true);B(1.1,1.1,.08,0xffd43b,x,2.7,8.4).rotation.z=Math.PI/4}
 const rambu=tulisan(3.2);rambu.s.position.set(49,4,8.4);rambu.isi('ZONA SEKOLAH');
-// satpam: tugas Senin–Sabtu 06.00–15.00 WIB
+const papan=JADWAL.halaman(T,G,B,tulisan);papan();
+// satpam: tugas Senin–Sabtu 06.00–15.00
 const S=new T.Group(),badan=new T.Group();G.add(S);S.add(badan);const sk=AVATAR3D(null,badan,41,T.Group);badan.scale.setScalar(sk);S.position.set(37,0,-2);
-const ucap=tulisan(4.6),fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',hourCycle:'h23'});
-let t=0,cek=0,tugas=false,jam=0,arah=1,sapa='';
+const ucap=tulisan(6);
+let t=0,cek=0,tugas=false,lama='',arah=1,sapa='';
 return{tick(dt,p,area){if(area!='taman')return;t+=dt;cek-=dt;
-if(cek<0){cek=1;const b=Object.fromEntries(fmt.formatToParts(void 0!=null?new Date(Date.UTC(2027,0,4,DEV.jam-7)):new Date()).map(x=>[x.type,x.value]));jam=+b.hour;tugas=b.weekday!='Sun'&&jam>=6&&jam<15}
+if(cek<0){cek=1;papan();const f=JADWAL.fase(),m=JADWAL.menit();tugas=!!JADWAL.kini().getDay()&&m>=345&&m<900;if(f!=lama){lama=f;sapa=''}}
 const dekat=Math.hypot(p.x-S.position.x,p.z-S.position.z)<7,[k,l]=badan.kaki,[a,c]=badan.tangan;let jalan=0;
 a.rotation.x=c.rotation.x=k.rotation.x=l.rotation.x=0;
 if(!dekat&&Math.hypot(p.x-S.position.x,p.z-S.position.z)>10)sapa='';
-if(dekat){S.rotation.y=Math.atan2(p.x-S.position.x,p.z-S.position.z);c.rotation.x=-2.4+Math.sin(t*7)*.25;if(!sapa)sapa=p.z<0?(tugas?'Hati-hati di jalan, ya, Nak.':'Sudah mau pulang? Hati-hati, ya.'):!tugas?'Maaf, Nak, sekolah sudah tutup.':jam<7?'Selamat pagi, Nak. Silakan masuk.':jam<12?'Halo, Nak. Silakan masuk.':'Selamat siang, Nak. Silakan masuk.';ucap.isi(sapa)}
+if(dekat){S.rotation.y=Math.atan2(p.x-S.position.x,p.z-S.position.z);c.rotation.x=-2.4+Math.sin(t*7)*.25;if(!sapa)sapa=JADWAL.sapa(p.z>=0);ucap.isi(sapa)}
 else if(tugas){jalan=1;S.position.x+=arah*1.3*dt;if(S.position.x>47)arah=-1;if(S.position.x<37)arah=1;S.rotation.y=arah*Math.PI/2;ucap.isi('Satpam')}
 else{const dx=34.5-S.position.x,dz=-1.2-S.position.z,d=Math.hypot(dx,dz);if(d>.1){jalan=1;S.position.x+=dx/d*Math.min(d,1.3*dt);S.position.z+=dz/d*Math.min(d,1.3*dt);S.rotation.y=Math.atan2(dx,dz)}else S.rotation.y=Math.sin(t*.4)*.5;ucap.isi('Satpam')}
 if(tugas&&!dekat)S.position.z+=(-2-S.position.z)*Math.min(1,dt);

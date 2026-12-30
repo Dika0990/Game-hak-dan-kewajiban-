@@ -105,7 +105,7 @@ const jam=()=>new Date().getHours();
 const buat=(jenis,s,v,dmg,w,h,p,warna,henti,buka)=>{const g=new T.Group();G.add(g);KENDARAAN(jenis,g,w,h,p,warna);return{jenis,s,v,dmg,p,g,henti,buka,diam:0,akhir:-1,r:R0,m:'jalan',k:0}};
 const V=[buat('taksi',60,9,15,2.4,1.6,4.2,0xe03131,[],[5,23]),buat('sport',230,9,15,2.4,1.6,4.2,0x7048e8,[],[6,20]),buat('motor88',150,12,8,.7,.9,2,0x2f9e44,[],[5,23]),buat('skuter',300,11,8,.7,.9,2,0x343a40,[],[6,19]),buat('bus',120,7,25,2.8,3,8,0x1c7ed6,[77,249],[5,22]),buat('sekolah',5,7,25,2.8,3,8,0xfcc419,[22,174,372],[6,17])];
 V[1].r=V[3].r=R1;V[5].r=[[-52,72],[28.1,72],[28.1,3],[46,3],[46,6],[31.1,6],[31.1,72],[52,72],[52,140],[-52,140]];V[1].s=100;V[3].s=220;
-[-36,-24,-15,-8,14,24].forEach((x,i)=>{const v=V[[5,4,1,3,0,2][i]];v.park=x;const h=new Date().getHours();if(h<v.buka[0]||h>=v.buka[1]){v.m='parkir';v.k=1}B(v.jenis=='motor'?4:6,.03,10,0x868e96,x,.05,128)});
+[-36,-24,-15,-8,14,24].forEach((x,i)=>{const v=V[[5,4,1,3,0,2][i]];v.park=x;const h=new Date().getHours();if(v.jenis=='sekolah'?!/berangkat|pulang/.test(JADWAL.fase()):h<v.buka[0]||h>=v.buka[1]){v.m='parkir';v.k=1}B(v.jenis=='motor'?4:6,.03,10,0x868e96,x,.05,128)});
 for(const[j,s,r]of[['polisi',95,R0],['box',180,R0],['pickup',260,R0],['suv',330,R0],['sedan',34,R1],['biru',170,R1]].filter(a=>!window.HEMAT||!['box','pickup','suv','biru'].includes(a[0]))){const v=buat(j,s,8,12,2.4,1.8,4.4,0,[],[0,24]);v.r=r;V.push(v)}
 const antar=buat('sekolah',2,7,25,2.8,3,8,0xfcc419,[2,79],[0,24]);antar.r=R2;V.push(antar);
 const SUPIR={taksi:52,sport:50,bus:54,sekolah:71,ambulans:37,polisi:41,box:39,pickup:43,suv:58,sedan:60,biru:47};
@@ -129,16 +129,23 @@ const Z=ZB.find(Z=>Z.lampu?Math.abs(x-Z.x)<1&&Math.abs(prev[0]-Z.x)<1&&(prev[1]-
 if(Z&&Math.hypot(p.x-prev[0],p.z-prev[1])<(Z.lampu?.2:1.2)&&!o.jalan){const t=waktu%20,ok=Z.lampu?t>13.2&&t<15&&aman(Z):(Z.tunggu=waktu,aman(Z));if(!ok){o.g.rotation.y=Math.atan2(x-p.x,z-p.z)+Math.sin(waktu*3)*.8;o.g.kaki.forEach(k=>k.rotation.x=0);p.y=trotoar(p.x,p.z);continue}o.jalan=1}
 if(jalanKe(o,x,z,dt)){o.i=(o.i+1)%o.j.length;o.jalan=0}p.y=trotoar(p.x,p.z)}};
 const isiBus=()=>siswa.filter(o=>o.m=='bus').length;
-const hidupSiswa=dt=>{giliran-=dt;const berhenti=bis.m=='jalan'&&bis.diam>0,[dx,dz,a]=pintu();let antre=0;
+const SEK=[42,-29],tunggu=o=>o.pulang?[39+(o.n*3+o.i)*1.2,10]:titikTunggu(o.n,o.i);
+const lihat=(o,m)=>{o.m=m;o.g.visible=m!='rumah'&&m!='sekolah'&&m!='bus';o.g.rotation.z=0};
+let awal=true;
+const hidupSiswa=dt=>{giliran-=dt;const berhenti=bis.m=='jalan'&&bis.diam>0,[dx,dz,a]=pintu(),f=JADWAL.fase();let antre=0;
 for(const o of siswa){const p=o.g.position;p.y=0;
-if(o.m=='tunggu'){if(berhenti&&HENTI[bis.akhir]===o.n&&isiBus()<KAP){o.m='antre';continue}const[x,z]=titikTunggu(o.n,o.i);if(!jalanKe(o,x,z,dt))continue;
-if(o.i==2){o.g.rotation.y=o.n?Math.PI:0;p.y=.25;o.g.kaki.forEach(k=>k.rotation.x=-1.4)}else{o.g.rotation.y=o.i?-Math.PI/2:Math.PI/2;o.g.rotation.x=0;o.g.rotation.z=Math.sin(waktu*3+o.i*3)*.05;o.g.tangan?.forEach((t,j)=>t.rotation.x=j==o.i?Math.sin(waktu*5)*.7:0)}}
-else if(o.m=='antre'){o.g.rotation.z=0;if(!berhenti){o.m='tunggu';continue}bis.diam=Math.max(bis.diam,1);const k=antre++;if(jalanKe(o,dx-Math.sin(a)*k*1.3,dz-Math.cos(a)*k*1.3,dt)&&!k&&giliran<0){o.m='naik';o.t=0;giliran=1}}
-else if(o.m=='naik'){bis.diam=Math.max(bis.diam,1);o.t+=dt;p.set(dx-Math.cos(a)*o.t*1.5,Math.min(.6,o.t),dz+Math.sin(a)*o.t*1.5);if(o.t>.8){o.m='bus';o.g.visible=false}}
-else if(o.m=='bus'){if(berhenti&&bis.akhir==174&&giliran<0){giliran=1.2;o.m='turun';o.t=0;o.g.visible=true;p.set(dx,.6,dz)}if(berhenti&&bis.akhir==174)bis.diam=Math.max(bis.diam,1)}
-else if(o.m=='turun'){o.t+=dt;p.set(dx,Math.max(0,.6-o.t),dz);if(o.t>.7)o.m='sekolah'}
-else if(o.m=='sekolah'){if(jalanKe(o,42,-29,dt)){o.m='belajar';o.t=45;o.g.visible=false}}
-else if(o.m=='belajar'){o.t-=dt;if(o.t<0){o.m='tunggu';o.g.visible=true;p.set(ASAL[o.n][0],0,ASAL[o.n][1])}}}};
+if(awal){const di=f=='belajar'||f=='istirahat'||f=='pulang';o.pulang=f=='rapat';lihat(o,di?'sekolah':'rumah');p.set(...[ASAL[o.n][0],0,ASAL[o.n][1]])}
+if(f=='tutup'){o.pulang=false;if(o.m!='rumah')lihat(o,'rumah');continue}
+const turunDi=o.pulang?(o.n?372:22):174,naikDi=o.pulang?174:(o.n?372:22);
+if(o.m=='rumah'){if(f=='berangkat'){o.pulang=false;p.set(ASAL[o.n][0],0,ASAL[o.n][1]);lihat(o,'tunggu')}}
+else if(o.m=='sekolah'){if(f=='pulang'||f=='rapat'){o.pulang=true;p.set(SEK[0],0,SEK[1]);lihat(o,'tunggu')}else if(f=='berangkat'&&o.pulang){lihat(o,'rumah')}else{o.g.visible=f=='istirahat';if(o.g.visible){const u=waktu*.5+o.n*3+o.i*2;jalanKe(o,31+Math.cos(u)*4,-15+Math.sin(u)*4,dt)}}}
+else if(o.m=='tunggu'){if(berhenti&&bis.akhir==naikDi&&isiBus()<KAP){o.m='antre';continue}const[x,z]=tunggu(o);if(jalanKe(o,x,z,dt)){o.g.rotation.y=Math.PI;o.g.rotation.z=Math.sin(waktu*3+o.i*3)*.05}}
+else if(o.m=='antre'){o.g.rotation.z=0;if(!berhenti){o.m='tunggu';continue}bis.diam=Math.max(bis.diam,1);const n=antre++;if(jalanKe(o,dx-Math.sin(a)*n*1.3,dz-Math.cos(a)*n*1.3,dt)&&!n&&giliran<0){o.m='naik';o.t=0;giliran=1}}
+else if(o.m=='naik'){bis.diam=Math.max(bis.diam,1);o.t+=dt;p.set(dx-Math.cos(a)*o.t*1.5,Math.min(.6,o.t),dz+Math.sin(a)*o.t*1.5);if(o.t>.8)lihat(o,'bus')}
+else if(o.m=='bus'){if(berhenti&&bis.akhir==turunDi){bis.diam=Math.max(bis.diam,1);if(giliran<0){giliran=1.2;o.t=0;lihat(o,'turun');p.set(dx,.6,dz)}}}
+else if(o.m=='turun'){o.t+=dt;p.set(dx,Math.max(0,.6-o.t),dz);if(o.t>.7)o.m='jalan'}
+else if(o.m=='jalan'){const t=o.pulang?ASAL[o.n]:SEK;if(jalanKe(o,t[0],t[1],dt))lihat(o,o.pulang?'rumah':'sekolah')}}
+awal=false};
 // kondisi badan
 let air=100,demam=false,kebal=0,waktu=0,cekSakit=60,rawat=0,daftar=false,naik=null;
 const simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},baca=k=>{try{return localStorage.getItem(k)}catch{return null}};
@@ -173,18 +180,19 @@ const gerakPintu=dt=>{const a=aksiPintu;a.t+=dt;const t=a.t,s=(u,v)=>Math.max(0,
 const k=s(0,.7),j=s(1.4,3);pos.set(a.x+(-24-a.x)*k,0,t<1.4?a.z+(depan-a.z)*k:depan+(ujung-depan)*j);c.P.rotation.y=a.masuk?0:Math.PI;
 const buka=s(.7,1.4)-s(3,3.7);daun.forEach((e,i)=>e.rotation.y=(i?1:-1)*(a.masuk?-1:1)*buka*1.6*-1);
 c.P.tangan[1].rotation.x=t>.7&&t<1.4?-1.4:c.P.tangan[1].rotation.x;if(t>=3.7)aksiPintu=null};
-let wc=null;const titikWC=[[-504,-3,'Siram kloset'],[-501.5,-.5,'Sikat lantai'],[-498,-3.3,'Lap wastafel'],[-495.5,1,'Buang sampah WC']];
-const panelWC=()=>{let d=q('#wcTugas');if(!d){d=document.createElement('div');d.id='wcTugas';d.style.cssText='position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:5;background:#fff;color:#23345c;border:2px solid #ff922b;border-radius:10px;padding:5px 10px;font-size:13px;white-space:nowrap;pointer-events:none';el.append(d)}d.hidden=!wc;if(wc)d.textContent='🧽 Bersihkan WC sekolah: '+wc.size+'/4'};
-const belajar=()=>{if(wc)return pesan('Selesaikan dulu tugas membersihkan WC.');if(baca('hkSekolah')==hari)return pesan('Pelajaran hari ini sudah selesai.');const h=void 0??jam(),m=void 0!=null?0:new Date().getMinutes();if(h<7||h>=15)return pesan('Kelas buka pukul 07.00–15.00.');
-if(h>7||m>30){wc=null;panelWC();return kotak('Bu Guru: Kamu terlambat. Tugasmu membersihkan WC sekolah.',[['Siap, Bu',()=>pesan('Pergi ke toilet di lorong sekolah.')]])}
-raih('hadir');simpan('hkSekolah',hari);c.tambahKoin(8);pesan('Tepat waktu! Selamat belajar. +8 koin')};
+let wc=null;const titikWC=[[-504,-3,'Bersihkan WC']];
+const panelWC=()=>{let d=q('#wcTugas');if(!d){d=document.createElement('div');d.id='wcTugas';d.style.cssText='position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:5;background:#fff;color:#23345c;border:2px solid #ff922b;border-radius:10px;padding:5px 10px;font-size:13px;white-space:nowrap;pointer-events:none';el.append(d)}d.hidden=!wc;if(wc)d.textContent='🧽 Bersihkan WC sekolah: '+wc.size+'/1'};
+let kunciWC='';
+const belajar=()=>{if(wc)return pesan('Selesaikan dulu tugas membersihkan WC.');const s=PELAJARAN.status();if(s.tolak)return pesan(s.tolak);
+if(s.telat&&baca('hkBersih')!=s.kunci){kunciWC=s.kunci;wc=new Set();panelWC();return kotak('Bu Guru: Kamu terlambat. Bersihkan WC dulu.',[['Siap, Bu',()=>pesan('Pergi ke toilet di lorong sekolah.')]])}
+PELAJARAN.buka(el,n=>{raih('hadir');c.tambahKoin(n)})};
 const dekat=(x,z,r)=>Math.hypot(pos.x-x,pos.z-z)<r;
 const periksa=()=>{if(!daftar)return pesan('Daftar dulu di meja resepsionis.');const s=(demam?'demam':air<30?'kurang minum':'sehat')+', kesehatan '+Math.round(c.hp());const tunggu=Math.ceil((rawat-waktu)/1);if(tunggu>0)return pesan('Perawatan berikutnya '+tunggu+' dtk lagi.');if(!demam&&air>=30&&c.hp()>=100)return pesan('Dokter: kamu sehat.');const biaya=Math.min(10,koin());kotak('Dokter: kondisimu '+s+'. Biaya rawat '+biaya+' koin.',[['Rawat',()=>{c.tambahKoin(-biaya);demam=false;simpan('hkDemam',0);air=100;c.nyawa(30);rawat=waktu+90;daftar=false;pesan('Perawatan selesai, kondisimu membaik.')}],['Batal']])};
 return{posisi:()=>pos,boleh,minum(){air=Math.min(100,air+45)},
 pintu:()=>!!aksiPintu,aksi(){if(aksiPintu)return null;if(naik)return naik.diam>0?['⬇️ Turun bus',()=>{const[x,z,a]=titik(naik.s,naik.r);naik=null;c.pakai(null);c.P.visible=true;pos.set(x-Math.cos(a)*5.5,0,z+Math.sin(a)*5.5)}]:null;
-{const a=c.area();if(a=='wc'&&wc){const i=titikWC.findIndex(([x,z],n)=>!wc.has(n)&&dekat(x,z,1.3));if(i>=0)return['🧽 '+titikWC[i][2],()=>{wc.add(i);c.sfx('benar');if(wc.size<4){panelWC();return pesan('Bagus, lanjutkan!')}wc=null;panelWC();simpan('hkSekolah',hari);c.tambahKoin(2);raih('hadir');kotak('WC sudah bersih! Kamu boleh melanjutkan kegiatan sekolah. +2 koin',[['Oke',()=>{}]])}]}
+{const a=c.area();if(a=='wc'&&wc){const i=titikWC.findIndex(([x,z],n)=>!wc.has(n)&&dekat(x,z,1.3));if(i>=0)return['🧽 '+titikWC[i][2],()=>{wc.add(i);c.sfx('benar');if(wc.size<titikWC.length){panelWC();return pesan('Bagus, lanjutkan!')}wc=null;panelWC();simpan('hkBersih',kunciWC);c.tambahKoin(2);kotak('WC sudah bersih! Sekarang kembali ke kelas dan ikuti pelajaran. +2 koin',[['Oke',()=>{}]])}]}
 if(a=='kelas4'||a=='kelas5'||a=='kelas6'){const[x,u]={kelas4:[-540,-312],kelas5:[-580,-292],kelas6:[-620,-287]}[a];return dekat(x,7.2,2)?['🚪 Ke lorong',()=>{c.pindah('lorong');pos.set(u,0,2.4);c.pijak()}]:null}
-if(a=='lorong'){for(const[x,t,r]of PINTU_L)if(dekat(x,-3,1.8))return['🚪 '+t,()=>{if(r=='sekolah'||r=='wc')return c.pindah(r);pesan(r=='guru'?'Ruang guru hanya untuk guru.':'Maaf, ini bukan kelasmu!')}];for(const[x,n]of[[-312,4],[-292,5],[-287,6]])if(dekat(x,3.6,1.6))return['🚪 KELAS '+n,()=>c.pindah('kelas'+n)];if(dekat(-300,3.6,1.8))return['🚪 Keluar sekolah',()=>c.pindah('taman')];return null}
+if(a=='lorong'){for(const[x,t,r]of PINTU_L)if(dekat(x,-3,1.8))return['🚪 '+t,()=>{if(r=='sekolah'||r=='wc')return c.pindah(r);if(r=='guru'&&/istirahat|pulang|rapat/.test(JADWAL.fase()))return c.pindah(r);pesan(r=='guru'?'Ruang guru bisa dikunjungi saat istirahat dan jam pulang.':'Maaf, ini bukan kelasmu!')}];for(const[x,n]of[[-312,4],[-292,5],[-287,6]])if(dekat(x,3.6,1.6))return['🚪 KELAS '+n,()=>c.pindah('kelas'+n)];if(dekat(-300,3.6,1.8))return['🚪 Keluar sekolah',()=>c.pindah('taman')];return null}
 if(a=='guru'||a=='kelas1'||a=='kelas2'||a=='wc'){const[x,d]={guru:[-360,8],kelas1:[-420,8],kelas2:[-460,8],wc:[-500,5]}[a];return dekat(x,d-.8,2)?['🚪 Ke lorong',()=>c.pindah('lorong')]:null}}
 if(c.area()=='sekolah')return dekat(-200,-9,3.5)?['📚 Ikut pelajaran',belajar]:undefined;
 if(c.area()!='taman')return;
@@ -203,7 +211,8 @@ const fase=waktu%20,merah=fase>13,kuning=fase>11.5&&!merah;lampu.color.setHex(me
 const orangJalan=[pos,...PJ.map(o=>o.g.position),...siswa.filter(o=>o.g.visible).map(o=>o.g.position),...(c.area()=='taman'?c.jalanan.map(g=>g.position):[])];
 for(const Z of ZB)Z.orang=orangJalan.some(p=>diZebra(Z,p.x,p.z));if(!window.PEJALAN?.tick(dt,pos))hidupPejalan(dt);
 const maju_=(v,u)=>{const a=v.g.rotation.y,x=u.g.position.x-v.g.position.x,z=u.g.position.z-v.g.position.z,f=x*Math.sin(a)+z*Math.cos(a),l=x*Math.cos(a)-z*Math.sin(a);return f>0&&f<(u.p+v.p)/2+2&&Math.abs(l)<2.2};
-V.forEach((v,iv)=>{const h=jam(),aktif=h>=v.buka[0]&&h<v.buka[1],L=panjang(v.r);let x,z,a,maju=0;
+V.forEach((v,iv)=>{const h=jam(),sk=v.jenis=='sekolah',aktif=sk?/berangkat|pulang/.test(JADWAL.fase())||(v===bis&&siswa.some(o=>/tunggu|antre|naik|bus|turun/.test(o.m))):h>=v.buka[0]&&h<v.buka[1],L=panjang(v.r);let x,z,a,maju=0;
+if(v===antar){v.g.visible=aktif;v.m=aktif?'jalan':'parkir';if(!aktif)return}
 if(v.m=='jalan'){if(v.diam>0)v.diam-=dt;
 const ke=q_=>((q_-v.s)%L+L)%L;let laju=v.v,jarak=1e9,antreK=false;
 const batas=d=>{d=Math.max(0,d);jarak=Math.min(jarak,d);laju=Math.min(laju,Math.sqrt(2*REM*d))};

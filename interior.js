@@ -26,10 +26,12 @@ if(tema=='l'){for(const[x,t]of[[-12,'KELAS 4'],[8,'KELAS 5'],[13,'KELAS 6'],[0,'
 if(tema=='w'){for(const x of[-2.5,2.5]){B(1.4,1.1,.06,0xadb5bd,x,2,d-.07);B(1.2,.9,.08,0xcfeeff,x,2,d-.08);B(1.2,.2,.6,0xffffff,x,1,d-.35);B(.2,.3,.2,0xf783ac,x+.4,1.25,d-.3)}K(w-.7,0,.6,.6,1.2);for(const x of[-2.5,2.5])K(x,d-.35,1.2,.6,1.2);B(.6,.8,.6,0x2f9e44,w-.7,.4,0)}}}
 if(!G.userData.org){const O=G.userData.org=[];const buat=(x,z,id,peran,ry,k=1)=>{const g=new T.Group(),b=new T.Group();g.add(b);b.scale.setScalar(AVATAR3D(null,b,id,T.Group)*k);g.position.set(x,0,z);g.rotation.y=ry;G.add(g);O.push({g,b,peran,x,n:O.length})};
 for(const[cx,z,id]of[[-420,-5.8,5],[-460,-5.8,9],[-540,-5.8,5],[-580,-5.8,9],[-620,-5.8,5],[-200,-9.4,11]])buat(cx,z,id,'guru',0);
-for(const cx of[-420,-460,-540,-580,-620])for(const a of[-5,0,5])for(const z of[-1.5,1.8])buat(cx+a,z,[0,1,3,8,12,19][(a+5)/5*2+(z>0)],'murid',Math.PI,.75);
+for(const cx of[-200,-420,-460,-540,-580,-620])for(const a of[-5,0,5])for(const z of[-1.5,1.8])buat(cx+a,z,[0,1,3,8,12,19][(a+5)/5*2+(z>0)],'murid',Math.PI,.75);
 [2,14,16].forEach((id,i)=>buat(-365+i*5,1.8,id,'kantor',Math.PI))}
-const b_=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),jm=void 0??+b_.hour,hr=void 0!=null||b_.weekday!='Sun',t=performance.now()/1000;
-const ajar=hr&&jm>=7&&jm<13;for(const o of G.userData.org){const a=o.b.tangan[1];o.g.visible=Math.abs(pos.x-o.x)<19&&(o.peran=='kantor'?hr&&(jm>=6&&jm<7||jm>=13&&jm<15):o.peran=='guru'?hr&&jm>=6&&jm<13:ajar);if(!o.g.visible)continue;
-if(o.peran=='guru'){const tulis=ajar&&t%12<6;o.g.position.x=o.x+Math.sin(t*.35+o.n)*3;o.g.rotation.y=tulis?Math.PI:0;a.rotation.x=tulis?-2+Math.sin(t*8)*.2:-.5-Math.max(0,Math.sin(t*3))*.6}else a.rotation.x=-.8+Math.sin(t*(o.peran=='murid'?4:2)+o.n)*.15}
+const f=JADWAL.fase(),t=performance.now()/1000,ajar=f=='belajar',ada=f!='tutup';
+for(const o of G.userData.org){const a=o.b.tangan[1];let x=o.x,diGuru=o.peran=='guru'&&!ajar;
+if(o.peran=='guru'){o.z??=o.g.position.z;if(diGuru)x=-365+(o.n%3)*5;o.g.position.set(x,0,diGuru?(o.n<3?-1.6:5.6):o.z)}
+o.g.visible=Math.abs(pos.x-x)<19&&(o.peran=='murid'?ajar:ada);if(!o.g.visible)continue;
+if(o.peran=='guru'&&!diGuru){const tulis=t%12<6;o.g.position.x=o.x+Math.sin(t*.35+o.n)*3;o.g.rotation.y=tulis?Math.PI:0;a.rotation.x=tulis?-2+Math.sin(t*8)*.2:-.5-Math.max(0,Math.sin(t*3))*.6}else{if(diGuru)o.g.rotation.y=o.n<3?0:Math.PI;a.rotation.x=-.8+Math.sin(t*(o.peran=='murid'?4:2)+o.n)*.15}}
 if(!G.userData.rapi&&performance.now()>(G.userData.mulai||(G.userData.mulai=performance.now()+3000))){G.userData.rapi=1;const L=[];sc.traverse(o=>{if(o.userData.label&&o.parent===sc||o.userData.label&&o.parent&&!o.parent.userData.orang){const p=new T.Vector3(),s=new T.Vector3();o.getWorldPosition(p);o.getWorldScale(s);if(p.x>-150&&s.x>0)L.push({o,p,s})}});for(let i=1;i<L.length;i++){const a=L[i];for(let j=0;j<i;j++){const b=L[j];if(Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z)<(a.s.x+b.s.x)/2&&Math.abs(a.p.y-b.p.y)<(a.s.y+b.s.y)/2){const d=b.p.y+(a.s.y+b.s.y)/2+.1-a.p.y;a.p.y+=d;a.o.position.y+=d}}}}
 for(const R of G.children)if(R.userData.x!=null)R.visible=Math.abs(pos.x-R.userData.x)<19};

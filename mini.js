@@ -125,7 +125,7 @@ const gerakKaki=(g,t,a)=>{if(!(window.DEKAT?.(g.position)??true))return;const s=
 const P=orang(AV[pilihan]);
 const npc=[];(malam?[[1,0,3,1,0,2],[2,1,0,0,1,4]]:[[0,0,2,0,0,1],[1,1,5,1,0,3],[2,2,1,2,1,0],[3,0,4,3,0,5],[0,1,7,0,0,2]]).forEach((a,i)=>{const g=orang(a,malam?1.2:.85);g.position.set(-24+i*11,0,i%2?-2:2);npc.push(g)});
 const lansia=[-8,8].map((x,i)=>{const g=orang([1,0,i*3,1,1,i+2],1.15);g.position.set(x,0,-4.6);g.kaki.forEach(k=>k.rotation.x=-1.4);return g});
-[['rumah',[[2,0,3,1,1,1],[0,1,2,0,0,3]],[196,-6,204,-4]],['sekolah',[[1,0,0,0,1,2],[3,1,5,2,0,4],[0,2,7,0,0,0]],[-212,2,-188,3,-194,-9]]].forEach(([t,a,q])=>a.forEach((v,i)=>{if(malam&&t=='sekolah'&&i)return;const g=orang(v,i||t=='sekolah'?.85:1.15);g.position.set(q[i*2],0,q[i*2+1])}));
+[['rumah',[[2,0,3,1,1,1],[0,1,2,0,0,3]],[196,-6,204,-4]]].forEach(([t,a,q])=>a.forEach((v,i)=>{if(malam&&t=='sekolah'&&i)return;const g=orang(v,i||t=='sekolah'?.85:1.15);g.position.set(q[i*2],0,q[i*2+1])}));
 // jalan & rumah tambahan
 [-23,23].forEach(z=>kotak(140,.04,4,0xf3dcaa,0,.025,z));kotak(4,.04,100,0xf3dcaa,-30,.035,0);
 const rumahKecil=(x,z,i,ry)=>RMH.rumah(x,z,ry,i,9);
@@ -263,7 +263,7 @@ if(Math.abs(pos.x+200)<6&&pos.z<-5.5)return['📺 Tonton video',bukaVideo];
 const teman=benda.find(o=>o.bicara&&!o.sudah&&dk(o.mesh.position.x,o.mesh.position.z,2.6));if(teman)return['💬 Bicara',()=>teman.ambil(teman)];
 if(area=='taman'){for(const [x,z,r=0,h=.72] of BANGKU.concat(BANGKU_B))if(dk(x,z,2.6)&&!window.BANGKU_TERISI?.(x,z))return['🪑 Duduk',()=>{pakai={j:'duduk',x,z:z+(r?-1.3:1.3),bz:z+(r?.05:-.05),r,h}}];
 if(dk(16,-11,4))return['🎠 Ayunan',()=>{pakai={j:'ayun',x:16,z:-7};raih('ayun')}];
-if(dk(-42,-27,4))return['🚪 Masuk rumah',()=>pindah('rumah')];if(dk(42,-29,4))return['🚪 Masuk sekolah',()=>pindah('sekolah')]}
+if(dk(-42,-27,4))return['🚪 Masuk rumah',()=>pindah('rumah')];if(dk(42,-29,4))return['🚪 Masuk sekolah',()=>JADWAL.buka()?pindah('sekolah'):pesan('Pintu sekolah terkunci. '+JADWAL.sapa(true))]}
 else if(dk(DUNIA[area].x,DUNIA[area].z+DUNIA[area].d-.5,2.8))return['🚪 Ke luar',()=>pindah('taman')];
 for(const [a,x,z,r,n,f] of TITIK.concat(TITIK_B))if(a==area&&dk(x,z,r))return[n,f];
 if(area=='taman'){const w=[...npc,...jalanan].find(g=>dk(g.position.x,g.position.z,2));if(w)return['👋 Sapa',()=>sapa(w)]}
@@ -381,7 +381,7 @@ const geser=kam.set(cx,cy,cz).sub(tuju).add(fokus);sinar.origin.copy(fokus);sina
 const J=window.JK??jauh;window.JK=J+(jauh-J)*Math.min(1,dt*(jauh<J?18:4));geser.copy(sinar.direction).multiplyScalar(window.JK).add(fokus);const fv=luar?65:78;if(cam.fov!=fv){cam.fov=fv;cam.updateProjectionMatrix()}const kl=!!window.DI_KLINIK,fp=pos.x<-180||kl;const nr=fp?.2:luar?.7:.1;if(cam.near!=nr){cam.near=nr;cam.updateProjectionMatrix()}if(kl&&!dulu)yaw=Math.PI;dulu=kl;P.visible=!kl;if(fp){const mx=P.position.x,mz=P.position.z,my=pos.y+2,p_=pitch-.45,cp_=Math.cos(p_);cam.position.set(mx,my,mz);if(cam.near!=.1){cam.near=.1;cam.updateProjectionMatrix()}cam.lookAt(mx-Math.sin(yaw)*cp_,my-Math.sin(p_),mz-Math.cos(yaw)*cp_)}else{cam.position.copy(geser);cam.lookAt(fokus.x,fokus.y+naik*(luar?24:8),fokus.z);const n=Math.max(.1,cam.position.distanceTo(fokus)*.5);if(Math.abs(cam.near-n)>.15){cam.near=n;cam.updateProjectionMatrix()}}
 // keterangan hanya untuk yang dekat
 if((cekTeks-=dt)<=0){cekTeks=.2;const dekat=[];for(const s_ of teks){if(s_.userData.tetap_||!s_.parent)continue;s_.getWorldPosition(titik);const d=Math.hypot(titik.x-pos.x,titik.z-pos.z);s_.visible=false;if(d<(s_.scale.x>2.5?15:8))dekat.push([d,s_])}dekat.sort((a,b)=>a[0]-b[0]).slice(0,misi=='hak'||misi=='pilah'?3:1).forEach(x=>x[1].visible=true)}
-LP.perbarui();ZS.tick(dt,pos,area);KB.tick(dt,pos,area);const mal=fase=='malam',l=Math.min(1,dt*1.2);warnaT.setHex(luar?LANGIT[fase]:0xffe8c2);sc.background.lerp(warnaT,luar?l:1);sc.fog.color.copy(sc.background);hemi.intensity+=((luar&&mal?.4:.85)-hemi.intensity)*l;mat_.intensity+=((mal?.2:.55)-mat_.intensity)*l;jendela.emissive.lerp(warnaT.setHex(mal?0xffd43b:0),l);
+LP.perbarui();ZS.tick(dt,pos,area);if(!JADWAL.buka()&&JADWAL.DALAM.test(area)){pindah('taman');pesan('Sekolah ditutup dan dikunci.')}KB.tick(dt,pos,area);const mal=fase=='malam',l=Math.min(1,dt*1.2);warnaT.setHex(luar?LANGIT[fase]:0xffe8c2);sc.background.lerp(warnaT,luar?l:1);sc.fog.color.copy(sc.background);hemi.intensity+=((luar&&mal?.4:.85)-hemi.intensity)*l;mat_.intensity+=((mal?.2:.55)-mat_.intensity)*l;jendela.emissive.lerp(warnaT.setHex(mal?0xffd43b:0),l);
 const lewat_=toko&&toko.pilih>=0?(performance.now()-toko.t)/900:2;DAGANG.forEach(([,,,o],i)=>{const a=lewat_<1&&toko.pilih==i,u=a?Math.sin(lewat_*Math.PI):0;o.position.y=1.5+u*1.1;o.rotation.y=a?lewat_*Math.PI*4:0;o.scale.setScalar(1+u*.8)});
 kilau.forEach((k,j)=>{k.visible=lewat_<1&&toko.sukses;if(k.visible){const s=j/10*6.283;k.position.set(X(toko.pilih)+Math.cos(s)*lewat_,2.1+Math.sin(s)*lewat_,15)}});
 ikan.forEach(f=>{f.a+=f.v*dt;f.g.position.set(-15+Math.cos(f.a)*f.r,.17,12+Math.sin(f.a)*f.r);f.g.rotation.y=Math.atan2(-Math.sin(f.a)*f.v,Math.cos(f.a)*f.v);f.e.rotation.z=Math.sin(t*9+f.r)*.5});
