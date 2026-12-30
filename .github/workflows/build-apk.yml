@@ -6,6 +6,11 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '.github/**'
+      - 'unduh.html'
+      - 'trailer.mp4'
+      - 'trailer-poster.jpg'
 
 permissions:
   contents: write
@@ -46,6 +51,8 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='apk-project' \
+            --exclude='trailer.mp4' \
+            --exclude='trailer-poster.jpg' \
             ./ apk-project/www/
 
           cd apk-project
