@@ -160,20 +160,26 @@ const daun=[-1,1].map(s=>{const e=new T.Group();e.position.set(-24+s*2,0,100);PI
 H(4,.4,-24,100);let aksiPintu=null;
 const tanda=(t,x,y,z,k=.5)=>{nama(t,x,y,z);G.children.at(-1).scale.setScalar(k)};
 const ruang=(x,w,d,lantai_,dinding)=>{B(w*2,.1,d*2,lantai_,x,0,0);B(w*2,8,.2,dinding,x,4,-d-.1);for(const s of[-1,1])B(.2,8,d*2,dinding,x+s*(w+.1),4,0);B(w*2,1.1,.06,0x4f8f9a,x,.55,-d+.02)};
-const meja=(x,z,monitor)=>{halang.push(new T.Box3(new T.Vector3(x-.4,0,z+.65),new T.Vector3(x+.4,1.4,z+1.35)));P_(2,.12,1,0xc98d52,x,1,z);for(const s of[-.85,.85])B(.14,1,.8,0x8d5f36,x+s,.5,z);B(.8,.1,.7,0x3a3f47,x,.6,z+1);B(.8,.8,.1,0x3a3f47,x,1,z+1.35);if(monitor){B(.8,.55,.08,0x222831,x,1.45,z-.2);B(.7,.45,.02,0x9fd4ee,x,1.45,z-.15)}else B(.5,.06,.4,0xffffff,x,1.1,z)};
+const meja=(x,z,monitor)=>{halang.push(new T.Box3(new T.Vector3(x-.4,0,z+.65),new T.Vector3(x+.4,1.4,z+1.35)));P_(2,.12,1,0xc98d52,x,1,z);for(const s of[-.85,.85])B(.14,1,.8,0x8d5f36,x+s,.5,z);const k=monitor?0x2b3038:0x1c6fb0;B(.8,.1,.7,k,x,.6,z+1);B(.8,.55,.1,k,x,1.12,z+1.35);for(const i of[-.33,.33]){for(const j of[-.27,.27])B(.08,.6,.08,0x3a3f47,x+i,.3,z+1+j);B(.08,.4,.08,0x3a3f47,x+i,.8,z+1.35)}if(monitor){B(.8,.55,.08,0x222831,x,1.45,z-.2);B(.7,.45,.02,0x9fd4ee,x,1.45,z-.15);B(.1,.15,.1,0x222831,x,1.13,z-.2);B(.7,.05,.25,0x3a3f47,x,1.09,z+.2)}else{B(.5,.06,.4,0xffffff,x-.2,1.09,z);B(.35,.09,.45,0xd9534f,x+.5,1.1,z)}};
 // lorong: loker biru, pintu kelas, tangga
 ruang(-300,16,4,0xe9ecef,0xf1f3f5);
 const PINTU_L=[[-311,'KELAS 1','kelas1',0xe8590c],[-305,'KELAS 2','kelas2',0xe8590c],[-299,'KELAS 3','sekolah',0x1c4e99],[-293,'RUANG GURU','guru',0x8d5f36],[-287,'TOILET','wc',0x2b8a3e]];
 for(const[x,t,,w]of PINTU_L){B(2,3,.16,w,x,1.5,-3.95);B(.7,.9,.05,0xbfe3ff,x,2.1,-3.85);tanda(t,x,3.5,-3.8,.33);for(const s of[1.6,2.5])if(x+s<-286){P_(.8,2.4,.6,0x1c7ed6,x+s,1.2,-3.7);B(.5,.08,.05,0x0b4f8a,x+s,2,-3.38)}}
 // ruang guru
 ruang(-360,12,8,0xf0e2c4,0xe9e4d4);for(const x of[-365,-360,-355])for(const z of[0,3.6])meja(x,z,true);
-P_(5,.15,2,0x8d5f36,-357,1,-4);for(const x of[-359,-357,-355])for(const z of[-5.5,-2.5])B(.8,1.2,.6,0x6b4226,x,.6,z);
+P_(5,.15,2,0x8d5f36,-357,1,-4);for(const x of[-359,-357,-355]){for(const z of[-5.1,-2.9]){const o=z<-4?-.3:.3;B(.7,.1,.6,0x6b4226,x,.6,z);B(.7,.7,.1,0x6b4226,x,1,z+o);for(const i of[-.28,.28])for(const j of[-.22,.22])B(.08,.6,.08,0x4a2e1a,x+i,.3,z+j)}B(.5,.03,.35,0xffffff,x,1.09,-4)}for(const x of[-359.3,-354.7])for(const z of[-4.6,-3.4])B(.14,.95,.14,0x6b4226,x,.48,z);
 for(const x of[-367.5,-364.8]){P_(2.4,3,.7,0x8d5f36,x,1.5,-7.5);for(let k=0;k<12;k++)B(.25,.55,.1,[0xd9534f,0x1c7ed6,0x2f9e44,0xf2b134][k%4],x-.9+(k%6)*.36,1+(k>5)*1,-7.1);B(.3,.5,.3,0xffd43b,x,3.3,-7.5)}
 B(3,1.6,.08,0xffffff,-360.5,2.4,-7.9);B(.1,3,.1,0xadb5bd,-362.6,1.5,-7);B(.9,.3,.05,0xd62828,-362.1,2.85,-7);B(.9,.3,.05,0xffffff,-362.1,2.55,-7);tanda('RUANG GURU',-355,3.3,-7.85,.45);P_(3,.9,1.1,0xe8d8bc,-353,.45,5);P_(.6,1.6,.6,0xf1f3f5,-352,.8,-6);B(.5,.6,.5,0x74c0fc,-352,1.9,-6);
 // kelas 1 dan 2
 for(const[x,n]of[[-420,1],[-460,2],[-540,4],[-580,5],[-620,6]]){ruang(x,12,8,0xc9925a,0xf8e9c8);B(8,2,.1,0x1f4d38,x-1,2.2,-7.9);B(2.6,1.6,.12,0xffffff,x+5,2.2,-7.9);tanda('KELAS '+n,x,3.7,-7.8,.4);P_(2.4,1,1,0xc98d52,x+5,.5,-5.5);for(const a of[-5,0,5])for(const z of[-2.5,.8])meja(x+a,z)}
 // toilet
-ruang(-500,8,5,0xdbe9f4,0xf8f9fa);for(const x of[-504,-501.5]){B(.15,2.4,2.4,0x74c0fc,x+1.2,1.2,-3.8);P_(.8,.6,1,0xffffff,x,.3,-4.2);B(.8,.9,.3,0xffffff,x,.7,-4.8)}for(const x of[-498,-496]){P_(1.2,.9,.7,0xdfe6ee,x,.45,-4.5);B(1,1,.05,0x9fd4ee,x,2,-4.95)}tanda('TOILET',-497,3.4,-4.85,.4);
+ruang(-500,8,5,0xdbe9f4,0xf8f9fa);
+for(let i=0;i<16;i++)for(let j=0;j<10;j++)if((i+j)%2)B(1,.02,1,0xa9cbe0,-507.5+i,.06,-4.5+j);
+for(let i=0;i<16;i++)B(.96,.9,.04,i%2?0x4a8ba8:0x8fb5b0,-507.5+i,1.55,-4.97);
+for(const x of[-505.4,-502.8,-500.2]){B(.15,2.3,2.2,0x14608f,x,1.25,-3.9);B(.2,.1,2.2,0xadb5bd,x,2.45,-3.9)}
+for(const x of[-504.1,-501.5]){P_(.8,.6,.9,0xf1f3f5,x,.3,-4.2);B(.85,.1,.95,0x343a40,x,.65,-4.2);B(.6,.03,.65,0x4dabf7,x,.72,-4.2);B(.85,.9,.3,0xf1f3f5,x,1,-4.8);B(.2,.08,.15,0x495057,x,1.5,-4.8);const e=new T.Group();e.position.set(x-1.15,0,-2.8);e.rotation.y=-1.1;G.add(e);B(1.1,2,.1,0x4a93b8,.55,1.3,0,e);B(.12,.12,.2,0xffd43b,.95,1.3,0,e)}
+for(const x of[-498,-496]){B(.3,.8,.3,0xced4da,x,.4,-4.55);P_(1.2,.2,.8,0xffffff,x,.9,-4.5);B(.8,.03,.45,0x4dabf7,x,1.02,-4.45);B(.1,.3,.1,0x343a40,x,1.15,-4.8);B(.1,.08,.3,0x343a40,x,1.3,-4.65);B(.15,.25,.15,0x2f9e44,x+.45,1.13,-4.75);B(1.2,1.4,.06,0x343a40,x,2.4,-4.94);B(1,1.2,.04,0x9fd4ee,x,2.4,-4.89)}
+P_(.9,.8,.8,0x2b8a3e,-493.8,.4,-4.3);B(1,.12,.9,0x1b5e2a,-493.8,.86,-4.3);tanda('TOILET',-497,3.6,-4.85,.4);
 {const GS=new T.Group();GS.userData.bebas=1;sc.add(GS);[...G.children].filter(o=>o.position.x<-250).forEach(o=>GS.add(o))}
 const bukaPintu=masuk=>{aksiPintu={masuk,t:0,x:pos.x,z:pos.z};c.sfx(masuk?'lanjut':'kembali')};
 const gerakPintu=dt=>{const a=aksiPintu;a.t+=dt;const t=a.t,s=(u,v)=>Math.max(0,Math.min(1,(t-u)/(v-u))),depan=a.masuk?98.4:101.6,ujung=a.masuk?102.6:97.4;
